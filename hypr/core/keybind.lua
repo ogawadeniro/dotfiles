@@ -7,7 +7,6 @@ local programs = require("core.programs")
 
 local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 
--- local closeWindowBind = hl.bind(mainMod .. " + C", hl.dsp.window.close())
 -- hyprlandを終了する
 hl.bind(mainMod .. " + M",
     hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
@@ -15,34 +14,37 @@ hl.bind(mainMod .. " + M",
 -- == ウィンドウ操作系
 -- ウィンドウを閉じる
 hl.bind(mainMod .. " + C", hl.dsp.window.close())
--- -- ウィンドウフロート切り替え
-hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
+
 -- フルスクリーンに切り替え
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen_state({ internal = 2, client = 2, action = "toggle" }))
--- 疑似ウィンドウ切り替え
-hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
+-- ウィンドウフロートに切り替え
+hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
+-- 疑似ウィンドウに切り替え
+-- hl.bind(mainMod .. " + P", hl.dsp.window.pseudo()) -- イマイチ使いどころない
+
 -- 分割の水平/垂直切り替え
 hl.bind(mainMod .. " + d", hl.dsp.layout("togglesplit")) -- dwindle only
+
 -- フォーカスするウィンドウを移動
--- hl.bind(mainMod .. " + Tab", hl.dsp.window.cycle_next())
+hl.bind("ALT + Tab", hl.dsp.window.cycle_next())
 hl.bind(mainMod .. " + h", hl.dsp.focus({ direction = "left" }))
 hl.bind(mainMod .. " + l", hl.dsp.focus({ direction = "right" }))
 hl.bind(mainMod .. " + k", hl.dsp.focus({ direction = "up" }))
 hl.bind(mainMod .. " + j", hl.dsp.focus({ direction = "down" }))
+
 -- ウィンドウ移動
 hl.bind(mainMod .. " + SHIFT + h", hl.dsp.window.move({ direction = "left" }))
 hl.bind(mainMod .. " + SHIFT + l", hl.dsp.window.move({ direction = "right" }))
 hl.bind(mainMod .. " + SHIFT + k", hl.dsp.window.move({ direction = "up" }))
 hl.bind(mainMod .. " + SHIFT + j", hl.dsp.window.move({ direction = "down" }))
+-- マウスでウィンドウ移動
+hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
+
 -- ウィンドウリサイズ
 hl.bind("SUPER + CTRL + Right", hl.dsp.window.resize({ x = 20, y = 0, relative = true }), { repeating = true })
 hl.bind("SUPER + CTRL + Left", hl.dsp.window.resize({ x = -20, y = 0, relative = true }), { repeating = true })
 hl.bind("SUPER + CTRL + Up", hl.dsp.window.resize({ x = 0, y = -20, relative = true }), { repeating = true })
 hl.bind("SUPER + CTRL + Down", hl.dsp.window.resize({ x = 0, y = 20, relative = true }), { repeating = true })
-
--- Move/resize windows with mainMod + LMB/RMB and dragging
--- hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
--- hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
 -- == アプリケーションを開く系
 -- ターミナルを開く
@@ -107,7 +109,7 @@ hl.bind("Print", hl.dsp.exec_cmd('grim -g "$(slurp)" ~/ScreenShots/$(date +%Y%m%
 -- waybarの設定を更新する
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd("pkill waybar && waybar & disown"))
 
--- hyprlockを起動する
+-- wlogoutを起動する
 hl.bind(mainMod .. " + X", hl.dsp.exec_cmd("pkill wlogout; wlogout"))
 
 -- 通知センタートグル

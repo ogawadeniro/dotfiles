@@ -6,19 +6,19 @@
 hl.config({
     general = {
         --gaps_in          = 0,
-        gaps_in       = 2,
-        gaps_out      = 0,
+        gaps_in          = 2,
+        gaps_out         = 0,
         --border_size      = 1,
-        border_size   = 1,
-        col           = {
+        border_size      = 0,
+        col              = {
             active_border   = { colors = { "rgba(cc33ff99)", "rgba(cc33ff77)" }, angle = 20 },
             inactive_border = "rgba(7733aa44)",
         },
         -- Set to true to enable resizing windows by clicking and dragging on borders and gaps
-        -- resize_on_border = true,
+        resize_on_border = true,
         -- Please see https://wiki.hypr.land/Configuring/Advanced-and-Cool/Tearing/ before you turn this on
-        allow_tearing = false,
-        layout        = "dwindle",
+        allow_tearing    = false,
+        layout           = "dwindle",
     },
 
     decoration = {
