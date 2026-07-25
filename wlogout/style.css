@@ -8,20 +8,18 @@ window {
 button {
     background-color: rgba(49, 50, 68, 0.6);
     color: #cdd6f4;
-    border: 2px solid #cdd6f4;
-    border-radius: 15px;
-    margin: 10px;
+    border: 2px solid rgb(99, 100, 118);
+    border-radius: 50px;
+    margin: 25px;
     background-repeat: no-repeat;
     background-position: center;
     background-size: 25%;
     font-size: 18px;
-    /* アイコンの大きさ */
     transition: all 0.3s ease;
     box-shadow: none;
 }
 
-/* ボタンにカーソルを乗せたとき（ホバー） */
-/* button:hover, */
+/* ボタンにカーソルを乗せたとき */
 button:focus {
     background-color: rgba(203, 166, 247, 0.6);
     color: #cdd6f4;
