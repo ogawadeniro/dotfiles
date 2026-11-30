@@ -43,7 +43,7 @@ local function setup_nvimtree()
             -- float を有効化する
             float = {
                 enable = true,
-                quit_on_focus_loss = true, -- ツリー外を非表示（フォーカスが外れたら閉じる）
+                quit_on_focus_loss = false, -- ツリー外を非表示（フォーカスが外れたら閉じる）
                 open_win_config = {
                     title = " Nvim Tree ",
                     title_pos = "center",
