@@ -24,7 +24,7 @@ local install_parsers = {
     "terraform",
     "gitignore",
     "zsh",
-    "tmux",
+    --"tmux",
     "java",
     "html",
     "typescript",
