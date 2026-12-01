@@ -28,33 +28,10 @@ local function setup_nvimtree()
     local treeapi = require('nvim-tree.api')
     local icons = require("assets.icons")
 
-    local gheight = vim.api.nvim_list_uis()[1].height
-    local gwidth = vim.api.nvim_list_uis()[1].width
-    local MIN_WIDTH = 40
-    local MIN_HEIGHT = 15
-    local width = math.max(math.floor(gwidth / 2), MIN_WIDTH)
-    local height = math.max(math.floor(gheight * 3 / 4), MIN_HEIGHT)
-    local row = gheight - height
-    local col = gwidth - width
-
     ---@type nvim_tree.config
     local opts = {
         view = {
-            -- float を有効化する
-            float = {
-                enable = true,
-                quit_on_focus_loss = false, -- ツリー外を非表示（フォーカスが外れたら閉じる）
-                open_win_config = {
-                    title = " Nvim Tree ",
-                    title_pos = "center",
-                    relative = "editor",
-                    width = width,
-                    height = height,
-                    row = row,
-                    col = col,
-                },
-
-            },
+            width = 30,
         },
         renderer = {
             group_empty = false,
@@ -135,11 +112,11 @@ local function setup_nvimtree()
 end
 setup_nvimtree()
 
-vim.api.nvim_create_autocmd('VimResized', {
-    callback = function()
-        setup_nvimtree()
-    end
-})
+-- vim.api.nvim_create_autocmd('VimResized', {
+--     callback = function()
+--         setup_nvimtree()
+--     end
+-- })
 
 -- highlihght settings
 vim.cmd("hi NvimTreeGitDirty guifg=#f39c12")
