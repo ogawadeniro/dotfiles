@@ -1,3 +1,16 @@
+-- blink.cmp更新時にビルドする。
+-- ビルドされない場合、以下実行して手動でビルドする。
+-- cd ~/.local/share/nvim/site/pack/core/opt/blink.cmp && cargo build --release
+vim.api.nvim_create_autocmd('PackChanged', { -- pack.addより前じゃないと動かない？
+    callback = function(ev)
+        if ev.data.spec.name == 'blink.cmp' and (ev.data.kind == 'install' or ev.data.kind == 'update') then
+            vim.notify('blink.cmpのビルドを開始します...', vim.log.levels.INFO)
+            require('blink.cmp').build():pwait()
+            vim.notify('blink.cmpのビルドが完了しました!', vim.log.levels.INFO)
+        end
+    end,
+})
+
 vim.pack.add({
     { src = "https://github.com/rafamadriz/friendly-snippets" },
     {
@@ -100,7 +113,4 @@ local opts = {
 
 -- 初期化
 local cmp = require('blink.cmp')
---アップデート時にビルドが走る(ビルドされない場合、以下実行して手動でビルドする。)
--- cd ~/.local/share/nvim/site/pack/core/opt/blink.cmp && cargo build --release
-cmp.build():pwait()
 cmp.setup(opts)
