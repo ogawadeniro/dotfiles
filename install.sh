@@ -32,17 +32,46 @@ create_link() {
     fi
 }
 
-create_link "$HOME/.dotfiles/ghostty" "$HOME/.config/ghostty"
-create_link "$HOME/.dotfiles/nvim" "$HOME/.config/nvim"
-create_link "$HOME/.dotfiles/tmux" "$HOME/.config/tmux"
-create_link "$HOME/.dotfiles/zsh" "$HOME/.config/zsh"
-create_link "$HOME/.dotfiles/opencode" "$HOME/.config/opencode"
-create_link "$HOME/.dotfiles/fontconfig" "$HOME/.config/fontconfig"
-create_link "$HOME/.dotfiles/waybar" "$HOME/.config/waybar"
-create_link "$HOME/.dotfiles/kitty" "$HOME/.config/kitty"
-create_link "$HOME/.dotfiles/hypr" "$HOME/.config/hypr"
-create_link "$HOME/.dotfiles/fastfetch" "$HOME/.config/fastfetch"
-create_link "$HOME/.dotfiles/wlogout" "$HOME/.config/wlogout"
-create_link "$HOME/.dotfiles/swaync" "$HOME/.config/swaync"
-create_link "$HOME/.dotfiles/git/.gitconfig" "$HOME/.gitconfig"
-create_link "$HOME/.dotfiles/git/.git_commit_template" "$HOME/.git_commit_template"
+install_common() {
+    create_link "$HOME/.dotfiles/ghostty" "$HOME/.config/ghostty"
+    create_link "$HOME/.dotfiles/nvim" "$HOME/.config/nvim"
+    create_link "$HOME/.dotfiles/tmux" "$HOME/.config/tmux"
+    create_link "$HOME/.dotfiles/zsh" "$HOME/.config/zsh"
+    create_link "$HOME/.dotfiles/opencode" "$HOME/.config/opencode"
+    create_link "$HOME/.dotfiles/fontconfig" "$HOME/.config/fontconfig"
+}
+
+install_arch() {
+    create_link "$HOME/.dotfiles/waybar" "$HOME/.config/waybar"
+    create_link "$HOME/.dotfiles/kitty" "$HOME/.config/kitty"
+    create_link "$HOME/.dotfiles/hypr" "$HOME/.config/hypr"
+    create_link "$HOME/.dotfiles/fastfetch" "$HOME/.config/fastfetch"
+    create_link "$HOME/.dotfiles/wlogout" "$HOME/.config/wlogout"
+    create_link "$HOME/.dotfiles/swaync" "$HOME/.config/swaync"
+    create_link "$HOME/.dotfiles/git/.gitconfig" "$HOME/.gitconfig"
+    create_link "$HOME/.dotfiles/git/.git_commit_template" "$HOME/.git_commit_template"
+}
+
+install_ubuntu() {
+    :
+}
+
+install() {
+    echo "一般シンボリックリンクを作成します。"
+    install_common
+
+    # ディストリビューションを判定し、専用のリンクを作成する
+    distro_id=$(. /etc/os-release && echo "$ID")
+    echo "${distro_id}専用シンボリックリンクを作成します。"
+    case "$distro_id" in
+    ubuntu)
+        install_ubuntu
+        ;;
+    arch)
+        install_arch
+        ;;
+    esac
+    echo "完了"
+}
+
+install
