@@ -1,0 +1,22 @@
+{
+    "$schema": "https://opencode.ai/v2/cli.json",
+    "theme": {
+        "name": "catppuccin-macchiato"
+    },
+    "keybinds": {
+        "leader": "ctrl+x",
+        "prompt.editor": "<leader>e"
+    },
+    "attention": {
+        "notifications": true
+    },
+    "diffs": {
+        "wrap": "word"
+    },
+    "session": {
+        "sidebar": "auto",
+        "scrollbar": false,
+        "thinking": "hide"
+    },
+    "animations": true
+}
