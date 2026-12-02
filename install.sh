@@ -39,6 +39,7 @@ install_common() {
     create_link "$HOME/.dotfiles/zsh" "$HOME/.config/zsh"
     create_link "$HOME/.dotfiles/nvim" "$HOME/.config/nvim"
     create_link "$HOME/.dotfiles/tmux" "$HOME/.config/tmux"
+    create_link "$HOME/.dotfiles/herdr" "$HOME/.config/herdr"
     create_link "$HOME/.dotfiles/fontconfig" "$HOME/.config/fontconfig"
     create_link "$HOME/.dotfiles/git/.gitconfig" "$HOME/.gitconfig"
     create_link "$HOME/.dotfiles/git/.git_commit_template" "$HOME/.git_commit_template"
