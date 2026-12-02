@@ -18,3 +18,11 @@ vim.api.nvim_create_user_command('PackClean', function()
         vim.pack.del(unused)
     end
 end, { desc = '未使用（非アクティブ）のプラグインを一括削除する' })
+
+
+-- カレントディレクトリをランタイムパスに追加する。(プラグイン開発時などに使う)
+vim.api.nvim_create_user_command("AddCwdRtp", function()
+    local cwd = vim.fn.getcwd()
+    vim.opt.runtimepath:append(cwd)
+    print(cwd .. "をランタイムパスに追加したよ")
+end, {})
