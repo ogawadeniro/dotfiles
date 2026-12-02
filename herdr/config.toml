@@ -1,0 +1,13 @@
+onboarding = false
+[keys]
+prefix = "ctrl+j"
+
+[ui]
+status_indicators = "dots"
+
+[ui.toast]
+delivery = "herdr"
+
+[theme]
+name = "catppuccin"
+auto_switch = false
