@@ -49,7 +49,7 @@ import_plugins("core")
 import_plugins("custom")
 
 -- プラグイン設定読み込み(外部プラグインの設定)
--- import_plugins("plugins", { "translator" })
+-- import_plugins("plugins", { "" })
 import_plugins("plugins")
 
 -- 言語設定読み込み(言語に関する設定)
