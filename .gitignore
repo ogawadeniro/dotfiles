@@ -5,4 +5,6 @@ zsh/.chpwd-recent-dirs
 opencode/node_modules
 opencode/package-lock.json
 opencode/package.json
-
+opencode/service.json
+herdr/*
+!herdr/config.toml
