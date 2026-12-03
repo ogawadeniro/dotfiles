@@ -6,6 +6,12 @@ navigate_workspace_up = ["k", "up"]
 next_agent = "prefix+a"
 previous_agent = "prefix+shift+a"
 
+[[keys.command]]
+key = "prefix+shift+l"
+type = "pane"
+command = "lazygit"
+description = "launch lazygit"
+
 [ui]
 status_indicators = "dots"
 
