@@ -224,7 +224,7 @@ vim.keymap.set("n", "<leader>;", "", {
 -- ------------------------------------------------------------------------------
 -- かな移動
 -- ------------------------------------------------------------------------------
-local move_prefix = { f = "gf", F = "gF", t = "gt", T = "gT" }
+local move_prefix = { f = "gf", F = "gF" }
 local char_maps = {
     { ".", "。" }, { ",", "、" },
     { "a", "あ" }, { "i", "い" }, { "u", "う" }, { "e", "え" }, { "o", "お" },
@@ -318,6 +318,14 @@ local switchBuff = function(switching_key)
             vim.notify("バッファ切り替えがブロックされたよ", vim.log.levels.WARN, { title = "switchBuff" }) -- warning
             return
         end
+    end
+
+    -- リストされていないバッファとターミナルは切り替えをブロックする
+    local listed = vim.opt.buflisted:get()
+    local terminal = vim.opt.buftype:get() == "terminal"
+    if (not listed) or terminal then
+        vim.notify("バッファ切り替えがブロックされたよ", vim.log.levels.WARN, { title = "switchBuff" }) -- warning
+        return
     end
 
     -- switch buffer
