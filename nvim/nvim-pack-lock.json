@@ -10,7 +10,7 @@
       "src": "https://github.com/b0o/SchemaStore.nvim"
     },
     "blink.cmp": {
-      "rev": "775f04214f163b3f8e0f0e464b5b437a363485e4",
+      "rev": "548789e0c5c799405d78fca3c89b2f855c1e5d10",
       "src": "https://github.com/saghen/blink.cmp"
     },
     "blink.compat": {
@@ -18,7 +18,7 @@
       "src": "https://github.com/saghen/blink.compat"
     },
     "blink.lib": {
-      "rev": "5c8115d95a46aaaf5097fb375d9ef934de0da8d4",
+      "rev": "e53ebc7dbb1794c97788c85c7c6100c0403ff586",
       "src": "https://github.com/saghen/blink.lib"
     },
     "bufferline.nvim": {
@@ -51,7 +51,7 @@
       "src": "https://github.com/rafamadriz/friendly-snippets"
     },
     "gitsigns.nvim": {
-      "rev": "68ba77c0a12f4b9527fa74fb6be9a34358a88bf3",
+      "rev": "3a807e2df9b8cf65997d49d41842d6229b484eed",
       "src": "https://github.com/lewis6991/gitsigns.nvim"
     },
     "hlchunk.nvim": {
@@ -87,7 +87,7 @@
       "src": "https://github.com/williamboman/mason.nvim"
     },
     "mini.nvim": {
-      "rev": "e20f228837f8c18e5df54305f801d85f18142b73",
+      "rev": "41f859362ec0a777e7510cb9e9540c1baa3b171a",
       "src": "https://github.com/nvim-mini/mini.nvim"
     },
     "namu.nvim": {
@@ -135,7 +135,7 @@
       "src": "https://github.com/ogawadeniro/nvim-translator"
     },
     "nvim-tree.lua": {
-      "rev": "5e2baa1eac757e25d707e926348524e7ae3b2b81",
+      "rev": "63b7330372413763319678e97cd8fba525d64994",
       "src": "https://github.com/nvim-tree/nvim-tree.lua"
     },
     "nvim-treesitter": {
@@ -144,11 +144,11 @@
       "version": "'main'"
     },
     "nvim-typing": {
-      "rev": "f5e948a6428b0646ca0a4e9e0991d5493a1485f2",
+      "rev": "fb6b6a5cb290c041ccfff6b8a1e6333a1a2e9b6a",
       "src": "https://github.com/ogawadeniro/nvim-typing"
     },
     "nvim-web-devicons": {
-      "rev": "0dc0cfb0c6858041174a53c7aa4adaf65e994b3c",
+      "rev": "55ded669f2adc8bbf486a2f1a4c27e25d67f0e5e",
       "src": "https://github.com/nvim-tree/nvim-web-devicons"
     },
     "peek.nvim": {
@@ -158,6 +158,10 @@
     "plenary.nvim": {
       "rev": "74b06c6c75e4eeb3108ec01852001636d85a932b",
       "src": "https://github.com/nvim-lua/plenary.nvim"
+    },
+    "rfc-browser": {
+      "rev": "cb62714726356771b036ecb1442272644e3f51d4",
+      "src": "https://github.com/ogawadeniro/rfc-browser"
     },
     "rustaceanvim": {
       "rev": "b7ca983c6ec88c94cf25e5deaad96df9a68b9a98",
@@ -183,6 +187,10 @@
     "which-key.nvim": {
       "rev": "3aab2147e74890957785941f0c1ad87d0a44c15a",
       "src": "https://github.com/folke/which-key.nvim"
+    },
+    "xml2lua": {
+      "rev": "b0d2b0b156b4e66078da2dc4b31d978daa69b3ef",
+      "src": "https://github.com/manoelcampos/xml2lua"
     }
   }
 }
