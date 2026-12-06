@@ -294,7 +294,7 @@ local switchBuff = function(switching_key)
     }
     -- validate switching key
     local is_valid = false
-    for key, value in pairs(buf_switching_cmds) do
+    for key, _ in pairs(buf_switching_cmds) do
         if key == switching_key then
             is_valid = true
             break
@@ -303,21 +303,6 @@ local switchBuff = function(switching_key)
     if is_valid == false then
         vim.notify("invalid argument. switching key must be next or prev", vim.log.levels.ERROR, { title = "switchBuff" })
         return
-    end
-
-    -- block buffer switching on specified buffer
-    local block_table = {
-        "bufctl_bufnr",
-        "fim_input_bufnr",
-        "fim_selector_bufnr",
-        "eim_main_bufnr",
-    }
-    for i = 1, #block_table do
-        local block_bufnr = block_table[i]
-        if vim.fn.exists("g:" .. block_bufnr) and (vim.fn.bufnr() == vim.g[block_bufnr]) then
-            vim.notify("バッファ切り替えがブロックされたよ", vim.log.levels.WARN, { title = "switchBuff" }) -- warning
-            return
-        end
     end
 
     -- リストされていないバッファとターミナルは切り替えをブロックする
