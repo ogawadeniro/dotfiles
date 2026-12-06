@@ -19,6 +19,7 @@ local install_parsers = {
     "cpp",
     "yaml",
     "json",
+    "xml",
     "bash",
     "hcl",
     "terraform",
@@ -94,15 +95,7 @@ vim.api.nvim_create_autocmd('FileType', {
         -- イベントからファイルタイプ取得
         local ft = e.match
         -- ファイルタイプから言語を取得
-        local lang
-        -- イベントで受け取ったファイルタイプが、ファイルタイプとパーサーの対応表に存在したらそのパーサを指定する
-        -- 一致しなかった場合はファイルタイプ名と同じパーサを指定する(大体はこっち)
-        if ft_parser_compat[ft] ~= nil then
-            -- 対応表は文字列キーのテーブルなので、そちらから引く
-            lang = ft_parser_compat[ft]
-        else
-            lang = ft
-        end
+        local lang = ft_parser_compat[ft] or ft
         -- treesitter有効化
         local success = pcall(vim.treesitter.start, e.buf, lang)
         if success == false then
