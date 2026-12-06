@@ -46,7 +46,7 @@ local own_parsers = {
 local ft_parser_compat = {
     ["sh"] = "bash",
     ["jsonc"] = "json",
-    ["typescriptreact"] = "tsc"
+    ["typescriptreact"] = "tsx" -- ファイルタイプに対応するパーサ名(tscではなくtsx)
 }
 
 -- treesitterを有効にするファイルタイプ名のリスト
@@ -98,7 +98,8 @@ vim.api.nvim_create_autocmd('FileType', {
         -- イベントで受け取ったファイルタイプが、ファイルタイプとパーサーの対応表に存在したらそのパーサを指定する
         -- 一致しなかった場合はファイルタイプ名と同じパーサを指定する(大体はこっち)
         if ft_parser_compat[ft] ~= nil then
-            lang = filetypes[ft]
+            -- 対応表は文字列キーのテーブルなので、そちらから引く
+            lang = ft_parser_compat[ft]
         else
             lang = ft
         end
