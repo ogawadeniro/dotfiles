@@ -639,7 +639,20 @@ blankwindow {
 
 /* 明るさスライダーをクイックボタンと同じ行に配置(負のmarginで重ねる) */
 .widget-backlight {
-    margin-top: -45px;
-    margin-bottom: 45px;
+    margin-top: -48px;
+    margin-bottom: 48px;
     margin-left: 160px;
+}
+
+/* 明るさスライダーのトラックを角丸長方形にする */
+.widget-backlight scale trough {
+    min-height: 14px;
+    border-radius: 7px;
+    background: rgba(49, 50, 68, 0.9);
+    border: 1px solid var(--noti-border-color);
+}
+
+.widget-backlight scale highlight {
+    border-radius: 7px;
+    background: #89b4fa;
 }
