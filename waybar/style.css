@@ -55,7 +55,8 @@ window#waybar {
 #bluetooth,
 #battery,
 #clock,
-#tray {
+#tray,
+#custom-notification {
     margin: 0 4px;
 }
 
@@ -79,7 +80,8 @@ window#waybar {
 #custom-media-next:hover,
 #clock:hover,
 #battery:hover,
-#tray:hover {
+#tray:hover,
+#custom-notification:hover {
     font-weight: 700;
     border-radius: 10px;
     margin-top: 1px;
@@ -162,4 +164,28 @@ window#waybar {
     border-radius: 5px;
     /* background: alpha(@highlight, 1); */
     background: alpha(@foreground, 0.9);
+}
+
+/* swaync通知インジケータ */
+#custom-notification {
+    padding: 0 2px;
+}
+
+/* 通知あり */
+#custom-notification.notification {
+    color: #89b4fa;
+}
+
+/* DND中 */
+#custom-notification.dnd-notification,
+#custom-notification.dnd-none {
+    color: #f9e2af;
+}
+
+/* 抑制中 */
+#custom-notification.inhibited-notification,
+#custom-notification.inhibited-none,
+#custom-notification.dnd-inhibited-notification,
+#custom-notification.dnd-inhibited-none {
+    color: #f38ba8;
 }
