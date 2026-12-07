@@ -640,10 +640,12 @@ blankwindow {
 /* 明るさスライダーをクイックボタンと同じ行に配置(負のmarginで重ねる) */
 /* アイコンとスライダーを囲う角丸長方形の背景 */
 .widget-backlight {
-    margin-top: -42px;
-    margin-bottom: 42px;
-    margin-left: 160px;
-    padding: 4px 10px;
+    margin-top: -40px;
+    margin-bottom: 40px;
+    margin-left: 192px; /* 右寄せ */
+    margin-right: 8px;
+    padding: 0 10px;
+    min-height: 38px; /* ボタンと同じ高さ(40px)にする */
     border-radius: 20px;
     background: rgba(49, 50, 68, 0.9);
     border: 1px solid var(--noti-border-color);
@@ -652,4 +654,23 @@ blankwindow {
 /* スライダーの塗り部分をボタンと同じマウベに */
 .widget-backlight scale highlight {
     background: #cba6f7;
+}
+
+/* スライダーのトラックを少し太く、つまみを小さく */
+.widget-backlight scale trough {
+    min-height: 8px;
+    border-radius: 9999px; /* 左右の端を完全な半円に */
+}
+
+.widget-backlight scale highlight {
+    border-radius: 9999px;
+}
+
+.widget-backlight scale slider {
+    min-width: 12px;
+    min-height: 12px;
+    margin: 0;
+    background: #cdd6f4;
+    border-radius: 100%;
+    box-shadow: none;
 }
