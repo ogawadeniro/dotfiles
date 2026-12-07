@@ -53,8 +53,8 @@
         }
     },
     "widgets": [
-        "menubar#dnd",
         "title",
+        "menubar#dnd",
         "buttons-grid",
         "volume",
         "backlight",
@@ -70,7 +70,7 @@
                 "position": "right",
                 "actions": [
                     {
-                        "label": "󰖔",
+                        "label": "",
                         "type": "toggle",
                         "active": false,
                         "command": "sh -c '[[ $SWAYNC_TOGGLE_STATE == true ]] && swaync-client -dn || swaync-client -df'",
