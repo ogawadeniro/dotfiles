@@ -640,8 +640,8 @@ blankwindow {
 /* 明るさスライダーをクイックボタンと同じ行に配置(負のmarginで重ねる) */
 /* アイコンとスライダーを囲う角丸長方形の背景 */
 .widget-backlight {
-    margin-top: -39px;
-    margin-bottom: 39px;
+    margin-top: -40px;
+    margin-bottom: 40px;
     margin-left: 192px; /* 右寄せ */
     margin-right: 8px;
     padding: 0 10px;
