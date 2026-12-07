@@ -98,7 +98,8 @@
         },
         "backlight": {
             "label": "󰃠",
-            "device": "intel_backlight"
+            "device": "intel_backlight",
+            "min": 1
         },
         "mpris": {
             "blacklist": [],
