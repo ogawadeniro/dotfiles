@@ -22,11 +22,28 @@ MISSING=0
 # ------------------------------------------------------------------------------
 # ログ出力
 # ------------------------------------------------------------------------------
-info() { printf '\033[36m==> %s\033[0m\n' "$*"; }
+# 端末以外や NO_COLOR 指定時は色を付けない
+if [ -t 1 ] && [ -z "${NO_COLOR:-}" ]; then
+    C_RESET=$'\033[0m'
+    C_CYAN=$'\033[36m'
+    C_YELLOW=$'\033[33m'
+    C_RED=$'\033[31m'
+    C_BOLD_GREEN=$'\033[1;32m'
+    C_BOLD_RED=$'\033[1;31m'
+else
+    C_RESET=""
+    C_CYAN=""
+    C_YELLOW=""
+    C_RED=""
+    C_BOLD_GREEN=""
+    C_BOLD_RED=""
+fi
+
+info() { printf '%s==> %s%s\n' "$C_CYAN" "$*" "$C_RESET"; }
 log() { printf '%s\n' "$*"; }
-warn() { printf '\033[33m警告: %s\033[0m\n' "$*" >&2; }
+warn() { printf '%s警告: %s%s\n' "$C_YELLOW" "$*" "$C_RESET" >&2; }
 die() {
-    printf '\033[31mエラー: %s\033[0m\n' "$*" >&2
+    printf '%sエラー: %s%s\n' "$C_RED" "$*" "$C_RESET" >&2
     exit 1
 }
 
@@ -464,9 +481,10 @@ install_herdr_plugins() {
 # ------------------------------------------------------------------------------
 # 確認
 # ------------------------------------------------------------------------------
-ok() { printf 'OK   %s\n' "$*"; }
+# OKは緑、NGは赤で表示する
+ok() { printf '%sOK%s   %s\n' "$C_BOLD_GREEN" "$C_RESET" "$*"; }
 ng() {
-    printf 'NG   %s\n' "$*" >&2
+    printf '%sNG%s   %s\n' "$C_BOLD_RED" "$C_RESET" "$*" >&2
     MISSING=1
 }
 
