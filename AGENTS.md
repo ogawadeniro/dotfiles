@@ -2,6 +2,11 @@
 
 個人用 dotfiles (zsh, nvim, tmux, ghostty, opencode, hypr, waybar, kitty, fastfetch, wlogout, swaync, fontconfig, git)
 
+## このリポジトリでのgitブランチに関する注意
+
+`~/.config/*` の多くは `~/.dotfiles/*` への symlink のため、ブランチ切り替えが**ライブ設定の切り替え**になる。
+未マージの機能を残したまま別作業をする場合は worktree を検討する。
+
 ## インストール
 
 ```sh
@@ -62,10 +67,12 @@
 - ペインリサイズ: `prefix Left/Right/Up/Down` で 1 セル (C- で入れ替え)
 - 読み込み順: `tmux.conf` → `core.conf` → `keybind.conf` → `status.conf`
 - Catppuccin テーマは手動 clone (TPM 不使用):
+
   ```sh
   git clone -b v2.3.0 https://github.com/catppuccin/tmux.git ~/.config/tmux/plugins/catppuccin/tmux
   # ↑ ~/.dotfiles/tmux/plugins/ 配下に展開される（.gitignore 対象）
   ```
+
 - `plugins/` は `.gitignore` 対象。色定義は `palet.conf` に集約。`status.conf` が `source -F` で参照
 
 ## OpenCode
@@ -109,4 +116,3 @@ hypr/ を編集（`~/.config/hypr/` へ symlink）。
 ## Fontconfig
 
 - `fonts.conf`: Noto Sans/Serif CJK JP, BIZ UD Gothic, JetBrainsMono Nerd Font Propo をフォールバック設定
-
