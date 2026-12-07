@@ -25,6 +25,9 @@ require("core.autostart")
 
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
+-- IM系はHyprlandの子プロセスにのみ効く。
+-- systemd/D-Bus起動のサービス(ポータル等)向けには
+-- ~/.config/environment.d/90-im.conf でも同じ値を設定している
 hl.env("GTK_IM_MODULE", "fcitx")
 hl.env("QT_IM_MODULE", "fcitx")
 hl.env("XMODIFIERS", "@im=fcitx")
