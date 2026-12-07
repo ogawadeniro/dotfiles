@@ -633,6 +633,13 @@ blankwindow {
 
 /* 3個目: DND(月) */
 .widget-menubar.quick button:last-child label {
-    padding: 0 7px 0 0;
+    padding: 0 3.5px 0 0;
     margin: 0;
+}
+
+/* 明るさスライダーをクイックボタンと同じ行に配置(負のmarginで重ねる) */
+.widget-backlight {
+    margin-top: -45px;
+    margin-bottom: 45px;
+    margin-left: 160px;
 }
