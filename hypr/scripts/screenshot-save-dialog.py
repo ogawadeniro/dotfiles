@@ -45,6 +45,7 @@ entry {
     border: 1px solid #515264;
     border-radius: 8px;
     padding: 6px 8px;
+    min-height: 24px; /* ボタンと高さを揃える */
     box-shadow: none;
 }
 entry:focus {
@@ -55,8 +56,8 @@ entry:focus {
 entry > text > selection,
 entry > text > selection:focus-within,
 entry selection {
-    background-color: #3c8fa4;
-    color: #f0f0f0;
+    background-color: transparent;
+    color: #cdd6f4;
 }
 
 button {
@@ -66,6 +67,7 @@ button {
     border: 1px solid #515264;
     border-radius: 8px;
     padding: 6px 16px;
+    min-height: 24px;
     box-shadow: none;
     text-shadow: none;
 }
@@ -84,14 +86,14 @@ button.suggested-action {
 button.suggested-action:hover { background-color: #6c90e3; }
 button.suggested-action label { color: #111224; }
 
-/* 参照はサブアクセント(紫) */
+/* 参照は保存と同じPrimaryカラー */
 button.secondary {
-    background-color: #9b59b6;
-    border-color: #9b59b6;
-    color: #f0f0f0;
+    background-color: #7ca0f3;
+    border-color: #7ca0f3;
+    color: #111224;
 }
-button.secondary:hover { background-color: #af7ac5; }
-button.secondary label { color: #f0f0f0; }
+button.secondary:hover { background-color: #6c90e3; }
+button.secondary label { color: #111224; }
 """.encode()
 
 
