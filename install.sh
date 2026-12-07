@@ -45,6 +45,7 @@ install_common() {
     create_link "$HOME/.dotfiles/git/.git_commit_template" "$HOME/.git_commit_template"
     create_link "$HOME/.dotfiles/opencode" "$HOME/.config/opencode"
     create_link "$HOME/.dotfiles/fastfetch" "$HOME/.config/fastfetch"
+    create_link "$HOME/.dotfiles/environment.d" "$HOME/.config/environment.d"
 }
 
 # ディストリビューション専用シンボリックリンク作成
