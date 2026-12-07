@@ -3,9 +3,36 @@
 ドットファイルたちを一括管理するためのリポジトリだよ  
 完全に個人用だよ  
 
-`./ubuntu_install.sh` または `./arch_install.sh` を実行すると、`~/.config/` 以下に symlink を張るよ  
+`./install.sh` を実行すると、`~/.config/` 以下に symlink を張るよ  
 
 以下、各ツールが依存している外部ツールやセットアップ方法について記載するよ  
+
+---
+
+# 依存外部ツールの一括インストール
+
+`./install_dependencies.sh` で、このリポジトリの設定が使う外部ツールをまとめてインストールできるよ。
+
+```sh
+./install_dependencies.sh             # 依存ツールをインストール
+./install_dependencies.sh --check     # 導入済みか確認だけする
+./install_dependencies.sh --dry-run   # 実行内容を表示するだけ
+./install_dependencies.sh --no-desktop  # Hyprland/waybarなどのデスクトップ環境ツールを除外
+./install_dependencies.sh --no-optional # tldr/rbenvなどの任意ツールを除外
+```
+
+- Arch Linux: `pacman` とAURヘルパー（無ければ `yay-bin` をビルド）を使う
+- Ubuntu/Debian: `apt` と公式インストーラ（Neovim/Herdr/OpenCode/Deno/Nerd Font）を使う
+- リポジトリに無いパッケージは警告してスキップするので、環境によって全部は入らないことがあるよ
+- DiscordのWebhook URLだけは秘密情報なので、スクリプトでは設定しない（手動で設定する）
+
+### 手動で必要なもの
+
+| もの | 用途 |
+|---|---|
+| **Discord Webhook URL** | Herdrの完了通知。`herdr plugin config-dir dotfiles.agent-discord-notify` 配下の `.env` に設定 |
+| **Bizin Gothic NF**（任意） | `fontconfig` の等幅フォント第一候補。`~/.local/share/fonts` に手動配置 |
+| **Ubuntuの追加リポジトリ**（任意） | Ghostty / Google Chrome / Vicinae など、aptに無いものは別途リポジトリ追加が必要 |
 
 ---
 
@@ -15,7 +42,13 @@
 
 | ツール | 用途 |
 |---|---|
-| **Nerd Font** | イカしたアイコンを表示 |
+| **git** | 設定の取得、zsh/Herdrプラグインのclone |
+| **curl** / **wget** | 公式インストーラ、プラグイン取得 |
+| **unzip** / **tar** | Nerd FontやNeovimの展開 |
+| **Nerd Font** (JetBrainsMono Nerd Font) | イカしたアイコンを表示 |
+| **Noto Sans/Serif CJK JP** | 日本語表示 |
+| **Noto Color Emoji** | 絵文字表示 |
+| **Bizin Gothic NF**（任意） | 等幅フォントの第一候補 |
 
 ---
 
@@ -25,6 +58,8 @@
 
 | ツール | 用途 |
 |---|---|
+| **zsh** | シェル本体 |
+| **git** | `zsh/helpers.zsh` がプラグインを初回cloneするため |
 | **zoxide** | ディレクトリ移動補完 |
 | **fzf** | ファジーファインダ。履歴検索, fzf-tab など |
 | **eza** | ls をかっこよくする |
@@ -78,6 +113,7 @@ fi
 
 | 要件 | 備考 |
 |---|---|
+| **git / curl / wget / unzip** | `vim.pack` のプラグイン取得、Masonのツール取得 |
 | **tree-sitter-cli** | Nvim 0.12+ で Treesitter パーサインストールに必要 |
 | **rust, cargo** | rust-analyzer, rustfmt |
 | **npm / Node.js** | mason-lspconfig, prettier, markdownlint |
@@ -85,6 +121,8 @@ fi
 | **make + C compiler** | telescope-fzf-native などのビルドに必要 |
 | **Python + pip** | pylsp, black |
 | **imagemagick** | 画像表示 |
+| **JDK** | JavaのLSP（jdtls）に必要 |
+| **ripgrep / fd** | Telescopeの検索高速化（zshと共通） |
 
 ## 言語設定したいときやること
 
@@ -108,50 +146,159 @@ filetypeのautocmdに対象ファイルタイプ追加する。
 
 # Tmux
 
-特になし  
+## 必要外部ツール
+
+| ツール | 用途 |
+|---|---|
+| **tmux** | 本体 |
+| **git** | Catppuccinテーマの手動cloneに使用 |
+| **wl-clipboard** | Linuxでクリップボードコピーする場合 |
+
+> `tmux/keybind.conf` のコピーは `pbcopy`（macOS向け）になっているよ。  
+> Linuxでは `wl-copy` に読み替える必要がある。
 
 ---
 
 # Ghostty
 
-特になし  
+## 必要外部ツール
+
+| ツール | 用途 |
+|---|---|
+| **ghostty** | ターミナル本体 |
 
 ---
 
 # OpenCode
 
-特になし  
+## 必要外部ツール
+
+| ツール | 用途 |
+|---|---|
+| **opencode** | 本体（公式インストーラで導入） |
 
 ---
 
 # Kitty
 
-特になし  
+## 必要外部ツール
+
+| ツール | 用途 |
+|---|---|
+| **kitty** | ターミナル本体 |
+
+---
+
+# Herdr
+
+## 必要外部ツール
+
+| ツール | 用途 |
+|---|---|
+| **herdr** | 本体（公式インストーラで導入） |
+| **Node.js 18+** | `agent-discord-notify` プラグインの実行 |
+| **git / curl** | プラグインの取得 |
+| **lazygit** | Herdrのキーバインドから起動 |
+| **Discord**（サービス） | 完了通知のWebhook。URLは手動設定 |
+
+Herdrプラグインは `herdr/plugins.list` と `herdr/install-plugins.sh` で管理しているよ。  
+DiscordのWebhook URLは `herdr plugin config-dir dotfiles.agent-discord-notify` 配下の `.env` に置く（git管理外）。
 
 ---
 
 # Hyprland (Arch)
 
+## 必要外部ツール
+
 | ツール | 用途 |
 |---|---|
-| **hyprlock** | ロック画面 |
+| **hyprland** | コンポジタ本体 |
 | **hyprpaper** | 壁紙 |
+| **hyprlock** | ロック画面 |
 | **hypridle** | アイドル管理 |
+| **hyprshutdown** | シャットダウンメニュー |
+| **waybar** | ステータスバー |
+| **wlogout** | ログアウトメニュー |
+| **swaync** | 通知デーモン・通知センター |
+| **thunar** | ファイルマネージャ |
+| **ghostty** | ターミナル |
+| **google-chrome-stable** | ブラウザ |
+| **vicinae** | ランチャー |
+| **fcitx5 / fcitx5-mozc** | 日本語入力 |
+| **fcitx5-gtk / fcitx5-qt / fcitx5-configtool** | 入力メソッドの各ツールキット対応と設定 |
+| **grim / slurp** | スクリーンショット |
+| **wl-clipboard** | クリップボード（`wl-copy`） |
+| **zenity / GTK4 / python-gobject** | スクリーンショットの保存ダイアログ |
+| **brightnessctl** | 画面輝度調整 |
+| **playerctl** | メディアキー・再生情報 |
+| **pipewire / wireplumber** | 音声（`wpctl`） |
+| **NetworkManager** | ネットワーク（`nmcli` / `nmtui`） |
+| **bluez / bluetui** | Bluetooth |
+| **bottom** | システムモニタ（`btm`） |
+| **zscroll** | waybarの再生中テロップ |
+| **libcanberra** | 通知音（`canberra-gtk-play`） |
+| **libnotify** | デスクトップ通知（`notify-send`） |
+| **xdg-desktop-portal-hyprland** | スクリーンショット等のポータル |
+| **fastfetch** | シェル起動時のシステム情報表示 |
+
+AUR: `google-chrome`, `vicinae-bin`, `wlogout`, `zscroll-git`
 
 ---
 
 # waybar / wlogout / swaync (Arch)
 
-特になし  
+## waybar
+
+| ツール | 用途 |
+|---|---|
+| **NetworkManager** | ネットワークモジュール（クリックで `nmtui`） |
+| **bluez / bluetui** | Bluetoothモジュール（クリックで `bluetui`） |
+| **brightnessctl** | 輝度モジュール |
+| **playerctl** | メディアモジュール |
+| **pipewire / wireplumber** | 音量モジュール（`wpctl`） |
+| **bottom** | CPU/メモリクリックで `btm` |
+| **ghostty** | `btm` / `nmtui` / `bluetui` の起動先 |
+| **wlogout** | 電源ボタン |
+| **zscroll** | 再生中テロップ |
+| **libcanberra** | 通知音 |
+
+## wlogout
+
+| ツール | 用途 |
+|---|---|
+| **wlogout** | メニュー本体 |
+| **hyprlock** | ロック |
+| **systemctl** | サスペンド / ハイバネート / 再起動 / シャットダウン |
+
+## swaync
+
+| ツール | 用途 |
+|---|---|
+| **swaync** | 通知デーモン・通知センター本体 |
+| **libnotify** | `notify-send` からの通知受け取り |
 
 ---
 
 # fastfetch
 
-特になし  
+## 必要外部ツール
+
+| ツール | 用途 |
+|---|---|
+| **fastfetch** | システム情報の表示 |
 
 ---
 
 # fontconfig
 
-特になし  
+## 必要外部ツール
+
+| ツール | 用途 |
+|---|---|
+| **fontconfig** | フォント設定本体（`fc-cache` / `fc-list`） |
+| **Noto Sans/Serif CJK JP** | 日本語フォント |
+| **Noto Color Emoji** | 絵文字フォント |
+| **JetBrainsMono Nerd Font** | 等幅・アイコン用 |
+| **Bizin Gothic NF**（任意） | 等幅フォントの第一候補。手動配置 |
+
+フォントを追加したら `fc-cache -f` でキャッシュを更新するよ。
