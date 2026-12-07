@@ -18,22 +18,81 @@ from gi.repository import Gdk, Gio, GLib, Gtk  # noqa: E402
 APP_ID = "com.rogawa.ScreenshotSaveDialog"
 MAX_W, MAX_H = 800, 450  # プレビューの最大サイズ
 
-# Catppuccin Mocha ベースの簡易スタイル
-CSS = b"""
-window { background-color: #1e1e2e; color: #cdd6f4; }
+# Vimのカラースキームを参考にした簡易スタイル
+CSS = """
+/* Vimのカラースキーム(assets/palet.lua)を参考にした配色 */
+window {
+    background-color: #212234; /* mono[6] */
+    color: #cdd6f4;            /* fg */
+}
 label { color: #cdd6f4; }
-label.dim { color: #a6adc8; }
-label.title { font-size: 1.2rem; font-weight: bold; color: #cba6f7; }
+label.dim { color: #818294; }  /* mono[0] */
+label.title { font-size: 1.2rem; font-weight: bold; color: #7ca0f3; } /* blue */
 label.error { color: #f38ba8; }
-.preview { background-color: #181825; border-radius: 10px; padding: 4px; }
-entry { background-color: #313244; color: #cdd6f4; border-radius: 8px; padding: 6px 8px; }
-entry:focus { box-shadow: 0 0 0 2px #cba6f7; }
-button { background-color: #313244; color: #cdd6f4; border-radius: 8px; padding: 6px 16px; }
-button:hover { background-color: #45475a; }
-button.suggested-action { background-color: #cba6f7; color: #1e1e2e; font-weight: bold; }
-button.suggested-action:hover { background-color: #d7b8f9; }
 label.warn { color: #f9e2af; }
-"""
+
+.preview {
+    background-color: #111224; /* mono[7] */
+    border: 1px solid #313244;
+    border-radius: 10px;
+    padding: 4px;
+}
+
+entry {
+    background-color: #313244;
+    background-image: none;
+    color: #cdd6f4;
+    border: 1px solid #515264;
+    border-radius: 8px;
+    padding: 6px 8px;
+    box-shadow: none;
+}
+entry:focus {
+    border-color: #7ca0f3;
+    box-shadow: 0 0 0 2px rgba(124, 160, 243, 0.35);
+}
+/* 選択文字はVimのVisualと同じ色に */
+entry > text > selection,
+entry > text > selection:focus-within,
+entry selection {
+    background-color: #3c8fa4;
+    color: #f0f0f0;
+}
+
+button {
+    background-color: #313244;
+    background-image: none;
+    color: #cdd6f4;
+    border: 1px solid #515264;
+    border-radius: 8px;
+    padding: 6px 16px;
+    box-shadow: none;
+    text-shadow: none;
+}
+button:hover { background-color: #414254; }
+button:active { background-color: #515264; }
+button:focus { box-shadow: 0 0 0 2px rgba(124, 160, 243, 0.35); }
+button label { color: #cdd6f4; }
+
+/* Primary(保存)はVimの青 */
+button.suggested-action {
+    background-color: #7ca0f3;
+    border-color: #7ca0f3;
+    color: #111224;
+    font-weight: bold;
+}
+button.suggested-action:hover { background-color: #6c90e3; }
+button.suggested-action label { color: #111224; }
+
+/* 参照はサブアクセント(紫) */
+button.secondary {
+    background-color: #9b59b6;
+    border-color: #9b59b6;
+    color: #f0f0f0;
+}
+button.secondary:hover { background-color: #af7ac5; }
+button.secondary label { color: #f0f0f0; }
+""".encode()
 
 
 def build_preview(image_path):
@@ -118,6 +177,7 @@ def main():
         dir_label.add_css_class("dim")
         dir_entry = Gtk.Entry(text=default_dir, hexpand=True)
         browse_button = Gtk.Button(label="参照")
+        browse_button.add_css_class("secondary")
         dir_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6, hexpand=True)
         dir_box.append(dir_entry)
         dir_box.append(browse_button)
