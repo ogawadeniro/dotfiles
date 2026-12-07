@@ -53,8 +53,8 @@
         }
     },
     "widgets": [
+        "menubar#dnd",
         "title",
-        "dnd",
         "buttons-grid",
         "volume",
         "backlight",
@@ -65,16 +65,27 @@
         "notifications": {
             "vexpand": true
         },
+        "menubar#dnd": {
+            "buttons#dnd": {
+                "position": "right",
+                "actions": [
+                    {
+                        "label": "󰖔",
+                        "type": "toggle",
+                        "active": false,
+                        "command": "sh -c '[[ $SWAYNC_TOGGLE_STATE == true ]] && swaync-client -dn || swaync-client -df'",
+                        "update-command": "swaync-client -D"
+                    }
+                ]
+            }
+        },
         "title": {
             "text": "Notifications",
             "clear-all-button": true,
             "button-text": "Clear All"
         },
-        "dnd": {
-            "text": "Do Not Disturb"
-        },
         "volume": {
-            "label": "Volume",
+            "label": "󰕾",
             "show-per-app": true,
             "show-per-app-icon": true,
             "show-per-app-label": false,
@@ -82,7 +93,7 @@
             "empty-list-label": "再生中のアプリなし"
         },
         "backlight": {
-            "label": "Brightness",
+            "label": "󰃠",
             "device": "intel_backlight"
         },
         "mpris": {

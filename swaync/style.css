@@ -586,3 +586,41 @@ blankwindow {
 .widget-slider scale highlight {
     background-color: #89b4fa;
 }
+
+/* ===== DND(お休みモード)の丸アイコンボタン ===== */
+/* menubar#dnd ウィジェットを右上の丸ボタンとして使う */
+.widget-menubar.dnd {
+    margin: 8px 8px 0 8px;
+    padding: 0;
+}
+
+.widget-menubar.dnd > .menu-button-bar > .widget-menubar-container button {
+    min-width: 38px;
+    min-height: 38px;
+    padding: 0;
+    margin: 0;
+    border: 1px solid var(--noti-border-color);
+    border-radius: 9999px;
+    background: transparent;
+    color: var(--text-color);
+    font-size: 20px;
+    box-shadow: none;
+}
+
+.widget-menubar.dnd > .menu-button-bar > .widget-menubar-container button:hover {
+    background: var(--noti-bg-hover);
+}
+
+/* DND ONのときはマウベで塗る */
+.widget-menubar.dnd > .menu-button-bar > .widget-menubar-container button.toggle:checked {
+    background: rgba(203, 166, 247, 0.85);
+    border-color: transparent;
+    color: #1e1e2e;
+}
+
+/* 音量・明るさのラベルをアイコンとして見せる */
+.widget-volume > box > label,
+.widget-backlight > label {
+    font-size: 1.35rem;
+    margin-right: 6px;
+}
