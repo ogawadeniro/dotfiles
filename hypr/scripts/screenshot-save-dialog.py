@@ -56,8 +56,11 @@ entry:focus {
 entry > text > selection,
 entry > text > selection:focus-within,
 entry selection {
-    background-color: transparent;
-    color: #cdd6f4;
+    /* 選択範囲が分かるグレー */
+    background-color: #616274;
+    background-image: none;
+    color: #f0f0f0;
+    border-radius: 3px;
 }
 
 button {
@@ -91,6 +94,7 @@ button.secondary {
     background-color: #7ca0f3;
     border-color: #7ca0f3;
     color: #111224;
+    font-weight: bold;
 }
 button.secondary:hover { background-color: #6c90e3; }
 button.secondary label { color: #111224; }
@@ -141,7 +145,7 @@ def main():
         provider = Gtk.CssProvider()
         provider.load_from_data(CSS)
         Gtk.StyleContext.add_provider_for_display(
-            Gdk.Display.get_default(), provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION
+            Gdk.Display.get_default(), provider, 900
         )
 
         root = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
@@ -283,9 +287,15 @@ def main():
         dir_entry.connect("activate", lambda _e: do_save())
 
         win.present()
-        name_entry.grab_focus()
-        stem_length = len(default_name.rsplit(".", 1)[0]) if "." in default_name else len(default_name)
-        name_entry.select_region(0, stem_length)
+
+        def focus_name_entry():
+            # 実体化後でないと選択が反映されないことがある
+            name_entry.grab_focus()
+            stem_length = len(default_name.rsplit(".", 1)[0]) if "." in default_name else len(default_name)
+            name_entry.select_region(0, stem_length)
+            return False
+
+        GLib.timeout_add(150, focus_name_entry)
 
     app.connect("activate", on_activate)
     app.run([])

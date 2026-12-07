@@ -1,18 +1,31 @@
 #!/usr/bin/env bash
 # Printキーから呼ばれるスクリーンショットスクリプト
-# モード選択 → 撮影 → 保存先選択 → クリップボードコピー & 通知
+# 通常: モード選択 → 撮影 → 保存先選択 → クリップボードコピー & 通知
+# quick: 全画面を撮影 → デフォルトの保存先へ保存
 set -euo pipefail
 
 save_dir="$HOME/ScreenShots"
 mkdir -p "$save_dir"
 
+# 引数が quick なら全画面を即保存(モード選択・保存ダイアログなし)
+quick=0
+if [[ "${1:-}" == "quick" ]]; then
+    quick=1
+fi
+
 # ------------------------------------------------------------------
-# 1. 撮影モードをvicinaeのdmenuで選択
+# 1. 撮影モードを選択(quickは全画面固定)
 # ------------------------------------------------------------------
-mode="$(printf 'ウィンドウ\n画面\n範囲選択\n' | vicinae dmenu \
-    -n 'スクリーンショット' -p '撮影モードを選択' \
-    --no-footer --no-quick-look)" || exit 0
-[[ -n "${mode:-}" ]] || exit 0 # Escでキャンセル
+if [[ $quick -eq 1 ]]; then
+    mode="画面"
+else
+    mode="$(printf 'ウィンドウ\n画面\n範囲選択\n' | vicinae dmenu \
+        -n 'スクリーンショット' -p '撮影モードを選択' \
+        --no-footer --no-quick-look)" || exit 0
+    [[ -n "${mode:-}" ]] || exit 0 # Escでキャンセル
+    # モード選択ダイアログの閉じアニメーションが撮影に映らないよう待つ
+    sleep 0.25
+fi
 
 # ------------------------------------------------------------------
 # 2. 一時ファイルに撮影
@@ -64,6 +77,7 @@ for c in clients:
     # slurp -r: 用意した矩形の中からクリックで1つ選ぶ
     geometry="$(slurp -r <<<"$boxes")" || exit 0
     [[ -n "${geometry:-}" ]] || exit 0
+    sleep 0.1 # 選択オーバーレイの閉じアニメーション対策
     grim -g "$geometry" "$tmp"
     ;;
 画面)
@@ -72,7 +86,9 @@ for c in clients:
     ;;
 範囲選択)
     # slurpで範囲選択(-dで寸法表示)
-    grim -g "$(slurp -d)" "$tmp"
+    region="$(slurp -d)" || exit 0
+    sleep 0.1 # 選択オーバーレイの閉じアニメーション対策
+    grim -g "$region" "$tmp"
     ;;
 esac
 
@@ -86,16 +102,21 @@ esac
 # 3. 保存先・ファイル名を選択(デフォルトはタイムスタンプ)
 # ------------------------------------------------------------------
 default_name="$(date +%Y%m%d_%H%M%S).png"
-dialog="$HOME/.config/hypr/scripts/screenshot-save-dialog.py"
-if python3 -c 'import gi; gi.require_version("Gtk", "4.0")' >/dev/null 2>&1 && [[ -f "$dialog" ]]; then
-    # プレビュー付きGTK4ダイアログ
-    dest="$(python3 "$dialog" "$tmp" "$save_dir" "$default_name")" || exit 0
+if [[ $quick -eq 1 ]]; then
+    # quickはデフォルトの保存先にそのまま保存
+    dest="$save_dir/$default_name"
 else
-    # python-gobjectが無い場合はzenityにフォールバック
-    dest="$(GDK_DEBUG=no-portals zenity --file-selection --save \
-        --title='スクリーンショットを保存' \
-        --filename="$save_dir/$default_name" \
-        --file-filter='PNG 画像 | *.png')" || exit 0
+    dialog="$HOME/.config/hypr/scripts/screenshot-save-dialog.py"
+    if python3 -c 'import gi; gi.require_version("Gtk", "4.0")' >/dev/null 2>&1 && [[ -f "$dialog" ]]; then
+        # プレビュー付きGTK4ダイアログ
+        dest="$(python3 "$dialog" "$tmp" "$save_dir" "$default_name")" || exit 0
+    else
+        # python-gobjectが無い場合はzenityにフォールバック
+        dest="$(GDK_DEBUG=no-portals zenity --file-selection --save \
+            --title='スクリーンショットを保存' \
+            --filename="$save_dir/$default_name" \
+            --file-filter='PNG 画像 | *.png')" || exit 0
+    fi
 fi
 
 [[ -n "${dest:-}" ]] || exit 0             # 空出力はキャンセル扱い
