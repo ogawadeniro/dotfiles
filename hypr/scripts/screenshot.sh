@@ -86,10 +86,17 @@ esac
 # 3. 保存先・ファイル名を選択(デフォルトはタイムスタンプ)
 # ------------------------------------------------------------------
 default_name="$(date +%Y%m%d_%H%M%S).png"
-dest="$(GDK_DEBUG=no-portals zenity --file-selection --save \
-    --title='スクリーンショットを保存' \
-    --filename="$save_dir/$default_name" \
-    --file-filter='PNG 画像 | *.png')" || exit 0
+dialog="$HOME/.config/hypr/scripts/screenshot-save-dialog.py"
+if python3 -c 'import gi; gi.require_version("Gtk", "4.0")' >/dev/null 2>&1 && [[ -f "$dialog" ]]; then
+    # プレビュー付きGTK4ダイアログ
+    dest="$(python3 "$dialog" "$tmp" "$save_dir" "$default_name")" || exit 0
+else
+    # python-gobjectが無い場合はzenityにフォールバック
+    dest="$(GDK_DEBUG=no-portals zenity --file-selection --save \
+        --title='スクリーンショットを保存' \
+        --filename="$save_dir/$default_name" \
+        --file-filter='PNG 画像 | *.png')" || exit 0
+fi
 
 [[ -n "${dest:-}" ]] || exit 0             # 空出力はキャンセル扱い
 [[ "$dest" = /* ]] || dest="$HOME/$dest"   # 念のため絶対パスにそろえる

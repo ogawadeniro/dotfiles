@@ -135,3 +135,14 @@ hl.window_rule({
     move  = "20 monitor_h-120",
     float = true,
 })
+
+-- スクリーンショット保存ダイアログはフローティングで中央に表示
+hl.window_rule({
+    name   = "screenshot-save-dialog",
+    match  = { class = "^com\\.rogawa\\.ScreenshotSaveDialog$" },
+
+    float   = true,
+    center  = true,
+    size    = "860 680",
+    opacity = "1.0 override",
+})
