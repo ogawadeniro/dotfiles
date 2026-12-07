@@ -587,18 +587,18 @@ blankwindow {
     background-color: #89b4fa;
 }
 
-/* ===== DND(お休みモード)の丸アイコンボタン ===== */
-/* menubar#dnd ウィジェットを右上の丸ボタンとして使う */
-.widget-menubar.dnd {
+/* ===== クイック設定の丸アイコンボタン ===== */
+/* menubar#quick ウィジェットを丸ボタンの横並びとして使う */
+.widget-menubar.quick {
     margin: 8px 8px 0 8px;
     padding: 0;
 }
 
-.widget-menubar.dnd > .menu-button-bar > .widget-menubar-container button {
+.widget-menubar.quick > .menu-button-bar > .widget-menubar-container button {
     min-width: 38px;
     min-height: 38px;
     padding: 0;
-    margin: 0;
+    margin: 0 4px;
     border: 1px solid var(--noti-border-color);
     border-radius: 9999px;
     background: transparent;
@@ -607,26 +607,32 @@ blankwindow {
     box-shadow: none;
 }
 
-.widget-menubar.dnd > .menu-button-bar > .widget-menubar-container button:hover {
+.widget-menubar.quick > .menu-button-bar > .widget-menubar-container button:hover {
     background: var(--noti-bg-hover);
 }
 
-/* DND ONのときはマウベで塗る */
-.widget-menubar.dnd > .menu-button-bar > .widget-menubar-container button.toggle:checked {
+/* トグルONのときはマウベで塗る */
+.widget-menubar.quick > .menu-button-bar > .widget-menubar-container button.toggle:checked {
     background: rgba(203, 166, 247, 0.85);
     border-color: transparent;
     color: #1e1e2e;
 }
 
-/* 音量・明るさのラベルをアイコンとして見せる */
-.widget-volume > box > label,
+/* 明るさラベルをアイコンとして見せる */
 .widget-backlight > label {
     font-size: 1.35rem;
     margin-right: 6px;
 }
 
-/* グリフの右側ベアリング分を補正して円の中心に寄せる */
-.widget-menubar.dnd > .menu-button-bar > .widget-menubar-container button label {
+/* アイコンの右側ベアリング分を補正して円の中心に寄せる */
+/* 1個目: Wi-Fi */
+.widget-menubar.quick button:first-child label {
+    padding: 0 8px 0 0;
+    margin: 0;
+}
+
+/* 3個目: DND(月) */
+.widget-menubar.quick button:last-child label {
     padding: 0 7px 0 0;
     margin: 0;
 }

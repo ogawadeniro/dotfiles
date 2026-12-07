@@ -54,9 +54,7 @@
     },
     "widgets": [
         "title",
-        "menubar#dnd",
-        "buttons-grid",
-        "volume",
+        "menubar#quick",
         "backlight",
         "mpris",
         "notifications"
@@ -65,10 +63,24 @@
         "notifications": {
             "vexpand": true
         },
-        "menubar#dnd": {
-            "buttons#dnd": {
-                "position": "right",
+        "menubar#quick": {
+            "buttons#quick": {
+                "position": "left",
                 "actions": [
+                    {
+                        "label": "󰖩",
+                        "type": "toggle",
+                        "active": true,
+                        "command": "sh -c '[[ $SWAYNC_TOGGLE_STATE == true ]] && nmcli radio wifi on || nmcli radio wifi off'",
+                        "update-command": "sh -c 'nmcli radio wifi | grep -q enabled && echo true || echo false'"
+                    },
+                    {
+                        "label": "󰂯",
+                        "type": "toggle",
+                        "active": true,
+                        "command": "sh -c '[[ $SWAYNC_TOGGLE_STATE == true ]] && bluetoothctl power on || bluetoothctl power off'",
+                        "update-command": "sh -c 'bluetoothctl show | grep -q Powered:.yes && echo true || echo false'"
+                    },
                     {
                         "label": "",
                         "type": "toggle",
@@ -84,14 +96,6 @@
             "clear-all-button": true,
             "button-text": "Clear All"
         },
-        "volume": {
-            "label": "󰕾",
-            "show-per-app": true,
-            "show-per-app-icon": true,
-            "show-per-app-label": false,
-            "expand-per-app": false,
-            "empty-list-label": "再生中のアプリなし"
-        },
         "backlight": {
             "label": "󰃠",
             "device": "intel_backlight"
@@ -101,39 +105,6 @@
             "autohide": true,
             "show-album-art": "always",
             "loop-carousel": true
-        },
-        "buttons-grid": {
-            "buttons-per-row": 4,
-            "actions": [
-                {
-                    "label": "󰖩",
-                    "type": "toggle",
-                    "active": true,
-                    "command": "sh -c '[[ $SWAYNC_TOGGLE_STATE == true ]] && nmcli radio wifi on || nmcli radio wifi off'",
-                    "update-command": "sh -c 'nmcli radio wifi | grep -q enabled && echo true || echo false'"
-                },
-                {
-                    "label": "󰂯",
-                    "type": "toggle",
-                    "active": true,
-                    "command": "sh -c '[[ $SWAYNC_TOGGLE_STATE == true ]] && bluetoothctl power on || bluetoothctl power off'",
-                    "update-command": "sh -c 'bluetoothctl show | grep -q Powered:.yes && echo true || echo false'"
-                },
-                {
-                    "label": "󰕾",
-                    "type": "toggle",
-                    "active": true,
-                    "command": "sh -c '[[ $SWAYNC_TOGGLE_STATE == true ]] && wpctl set-mute @DEFAULT_AUDIO_SINK@ 0 || wpctl set-mute @DEFAULT_AUDIO_SINK@ 1'",
-                    "update-command": "sh -c 'wpctl get-volume @DEFAULT_AUDIO_SINK@ | grep -q MUTED && echo false || echo true'"
-                },
-                {
-                    "label": "󰍬",
-                    "type": "toggle",
-                    "active": true,
-                    "command": "sh -c '[[ $SWAYNC_TOGGLE_STATE == true ]] && wpctl set-mute @DEFAULT_AUDIO_SOURCE@ 0 || wpctl set-mute @DEFAULT_AUDIO_SOURCE@ 1'",
-                    "update-command": "sh -c 'wpctl get-volume @DEFAULT_AUDIO_SOURCE@ | grep -q MUTED && echo false || echo true'"
-                }
-            ]
         }
     }
 }
