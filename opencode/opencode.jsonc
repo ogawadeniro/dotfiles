@@ -1,20 +1,99 @@
 {
     "$schema": "https://opencode.ai/config.json",
     "default_agent": "plan",
-    "agent": {},
-    "permission": {
-        "bash": {
-            "*": "allow",
-            "rm -rf *": "deny",
-            "sudo *": "deny"
+    "agents": {
+        "build": {
+            "model": "opencode-go/deepseek-v4.1-flash#high"
         },
-        "edit": {
-            "/tmp/**": "allow",
-            "~/work/develop/**": "allow"
+        "plan": {
+            "model": "opencode-go/deepseek-v4-pro#high"
         },
-        "read": {
-            "~/.git_commit_template": "allow"
+        "explore": {
+            "model": "opencode-go/deepseek-v4.1-flash#low"
+        },
+        "general": {
+            "model": "opencode-go/deepseek-v4-pro#high"
+        },
+        "compaction": {
+            "model": "opencode-go/deepseek-v4.1-flash#high"
+        },
+        "title": {
+            "model": "opencode-go/deepseek-v4.1-flash#low"
+        },
+        "summary": {
+            "model": "opencode-go/deepseek-v4.1-flash#low"
+        },
+        "reviewer": {
+            "description": "Review changes for correctness, regressions, and missing tests",
+            "mode": "subagent",
+            "model": "opencode-go/deepseek-v4.1-flash#low",
+            "permissions": [
+                {
+                    "action": "edit",
+                    "resource": "*",
+                    "effect": "deny"
+                },
+                {
+                    "action": "shell",
+                    "resource": "*",
+                    "effect": "deny"
+                },
+                {
+                    "action": "shell",
+                    "resource": "git diff *",
+                    "effect": "allow"
+                },
+                {
+                    "action": "shell",
+                    "resource": "git status *",
+                    "effect": "allow"
+                },
+                {
+                    "action": "shell",
+                    "resource": "git log *",
+                    "effect": "allow"
+                },
+                {
+                    "action": "subagent",
+                    "resource": "*",
+                    "effect": "deny"
+                }
+            ]
         }
     },
-    "lsp": true
+    "permissions": [
+        {
+            "action": "shell",
+            "resource": "rm -rf *",
+            "effect": "deny"
+        },
+        {
+            "action": "shell",
+            "resource": "sudo *",
+            "effect": "deny"
+        }
+    ],
+    "formatter": true,
+    "lsp": true,
+    "experimental": {
+        "todo": true,
+        "subagent_depth": 2
+    },
+    "watcher": {
+        "ignore": [
+            "**/node_modules/**",
+            "**/.git/**",
+            "**/.cache/**",
+            "**/dist/**",
+            "**/target/**",
+            "**/zsh/plugins/**",
+            "**/tmux/plugins/**",
+            "**/herdr/plugins/**",
+            "herdr/*.log",
+            "herdr/*.sock*",
+            "herdr/session.json",
+            "herdr/session-snapshots/**",
+            "herdr/plugins.json"
+        ]
+    }
 }
