@@ -18,6 +18,7 @@ require("mason-lspconfig").setup({
         "clangd",        -- c, cpp
         "jdtls",         -- java
         "rust_analyzer", -- rustaceanivmで必須。nvim-lsp-configでは設定しない
+        "gopls",         -- go
         "html",          -- html
         "cssls",         -- css
         "bashls",        -- bash, sh, zsh...
@@ -88,6 +89,15 @@ local server_opts = {
     },
     -- java
     jdtls = {},
+    -- go
+    gopls = {
+        settings = {
+            gopls = {
+                gofumpt = true,
+                completeUnimported = true, -- 未importのパッケージも補完候補に出す
+            }
+        }
+    },
     -- html
     html = {},
     -- css

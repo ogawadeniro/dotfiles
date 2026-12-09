@@ -15,6 +15,7 @@ local install_parsers = {
     -- ↑ここまではnvimデフォルトでパーサが存在する
     -- ↓ここからはrequire("nvim-treesitter").install()などでパーサをインストールする
     "rust",
+    "go",
     "python",
     "cpp",
     "yaml",

@@ -17,7 +17,7 @@ local formatters_by_ft = {
     bash = { "shfmt" },
     zsh = { "shfmt" },
     sh = { "shfmt" },
-    toml = { "taplo" }
+    toml = { "taplo" },
 }
 local exclude_auto_install = { "rustfmt" }
 
