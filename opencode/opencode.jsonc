@@ -6,13 +6,13 @@
             "model": "opencode-go/deepseek-v4.1-flash#high"
         },
         "plan": {
-            "model": "opencode-go/deepseek-v4-pro#high"
+            "model": "opencode-go/deepseek-v4.1-flash#high"
         },
         "explore": {
             "model": "opencode-go/deepseek-v4.1-flash#low"
         },
         "general": {
-            "model": "opencode-go/deepseek-v4-pro#high"
+            "model": "opencode-go/deepseek-v4.1-flash#high"
         },
         "compaction": {
             "model": "opencode-go/deepseek-v4.1-flash#high"
