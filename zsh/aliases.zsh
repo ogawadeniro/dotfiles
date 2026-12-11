@@ -53,6 +53,6 @@ alias rmv=/usr/bin/rm
 alias vim="nvim"
 alias grep='rg --color=auto'
 alias diff='diff --color=auto'
-alias df='dif -h'
+alias df='df -h'
 alias dot="cd ${HOME}/.dotfiles && nvim"
 alias glog=git log --oneline --all --decorate -15 -p
