@@ -17,9 +17,6 @@ fi
 # == rmをラップして、削除したファイルをゴミ箱に入れるようにする
 rm_wrap() {
     local trash_dir="${HOME}/.local/share/Trash/files"
-    if [ ! -e trash_dir ]; then
-        mkdir -p ${trash_dir}
-    fi
     mkdir -p "$trash_dir"
     for item in "$@"; do
         if [ -e "$item" ]; then
@@ -34,7 +31,7 @@ rm_wrap() {
                     if [ $? -eq 0 ]; then
                         echo "Moved to ${trash_dir}: ${item}"
                     else
-                        echo "\e[31mFailed to trash: $item"
+                        printf '\033[31mFailed to trash: %s\033[0m\n' "$item" >&2
                     fi
                     break
                 fi
@@ -42,7 +39,7 @@ rm_wrap() {
                 suffix="_${i}"
             done
         else
-            echo "\e[31mrm_wrap:\e[0m cannot remove '$item': No such file or directory" >&2
+            printf '\033[31mrm_wrap: cannot remove %s: No such file or directory\033[0m\n' "$item" >&2
         fi
     done
 }
