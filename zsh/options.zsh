@@ -16,5 +16,10 @@ setopt AUTOCD
 setopt NOBEEP
 setopt NUMERIC_GLOB_SORT
 
+# cdでディレクトリスタックを自動更新（重複なし・表示なし）
+setopt AUTO_PUSHD
+setopt PUSHD_IGNORE_DUPS
+setopt PUSHD_SILENT
+
 # -- completion --
 setopt GLOB_DOTS
