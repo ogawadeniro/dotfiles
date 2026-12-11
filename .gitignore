@@ -20,3 +20,6 @@ herdr/plugins/github-installations/
 
 # 秘密情報を含むプラグイン設定だけ個別にignore
 herdr/plugins/config/dotfiles.agent-discord-notify/.env
+
+# 個人用TODO（ローカル管理）
+TODO.md
