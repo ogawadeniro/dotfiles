@@ -1,0 +1,32 @@
+/* ReGreetをhyprlockの雰囲気に寄せるCSS */
+/* 細部は regreet --demo + GTK Inspector で調整する */
+
+window {
+    color: rgba(240, 240, 240, 0.8);
+    font-family: "Bizin Gothic NF";
+}
+
+#clock {
+    color: rgba(240, 240, 240, 0.8);
+    font-size: 64px;
+    font-weight: bold;
+}
+
+label {
+    color: rgba(240, 240, 240, 0.8);
+}
+
+entry {
+    background-color: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(204, 51, 255, 0.8);
+    border-radius: 9999px;
+    padding: 8px 16px;
+    color: rgba(240, 240, 240, 0.9);
+}
+
+button {
+    background-color: rgba(204, 51, 255, 0.25);
+    border: 1px solid rgba(204, 51, 255, 0.8);
+    border-radius: 12px;
+    color: #f0f0f0;
+}

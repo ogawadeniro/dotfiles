@@ -8,5 +8,6 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("fcitx5 -d")
     hl.exec_cmd("vicinae server")
     hl.exec_cmd("waybar")
-    hl.exec_cmd("hyprlock --immediate-render")
+    -- ログインはReGreet。hyprlockはhypridle/手動ロックで起動する
+    hl.exec_cmd("hypridle")
 end)

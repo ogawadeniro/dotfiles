@@ -116,3 +116,6 @@ hl.bind(mainMod .. " + X", hl.dsp.exec_cmd("pkill -x wlogout || wlogout"))
 
 -- 通知センタートグル
 hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("swaync-client -t"))
+
+-- 手動で画面ロック
+hl.bind(mainMod .. " + ALT + L", hl.dsp.exec_cmd("hyprlock"))

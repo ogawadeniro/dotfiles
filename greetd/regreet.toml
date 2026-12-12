@@ -1,0 +1,31 @@
+# ReGreetの見た目設定
+skip_selection = false
+
+[background]
+# install.sh が hypr/bg_images/ramu_chan.png をコピーする
+path = "/etc/greetd/background.png"
+fit = "Cover"
+
+[GTK]
+application_prefer_dark_theme = true
+# Bizin Gothic NFはinstall.shでシステムフォントにもコピーする
+font_name = "Bizin Gothic NF 14"
+theme_name = "Adwaita"
+icon_theme_name = "Adwaita"
+cursor_theme_name = "Adwaita"
+
+[commands]
+reboot = ["systemctl", "reboot"]
+poweroff = ["systemctl", "poweroff"]
+
+[appearance]
+greeting_msg = "Welcome back, りょうま"
+
+[widget.clock]
+# hyprlockに近い時刻＋日付表示
+format = "%H:%M%n%Y/%m/%d(%a)"
+resolution = "500ms"
+label_width = 300
+justification = "center"
+valign = "center"
+halign = "center"

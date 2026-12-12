@@ -1,0 +1,9 @@
+# greetd + ReGreet のgreeter設定
+# 実体は /etc/greetd/config.toml に配置する
+[terminal]
+vt = 1
+
+[default_session]
+# Cage上でReGreetを起動し、ReGreetが認証後にHyprlandセッションを開始する
+command = "dbus-run-session cage -s -mlast -d -- regreet"
+user = "greeter"
