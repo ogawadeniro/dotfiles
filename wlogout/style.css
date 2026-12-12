@@ -1,22 +1,17 @@
-/* Catppuccin Mocha + neon cyan/magenta */
+/* Catppuccin Mocha + Hibernate purple */
 @define-color bg rgba(8, 14, 22, 0.82);
 @define-color glass rgba(16, 28, 40, 0.72);
-@define-color line rgba(127, 231, 255, 0.24);
-@define-color line-strong #7fe7ff;
+@define-color accent #cba6f7;
+@define-color accent-line rgba(203, 166, 247, 0.45);
+@define-color accent-soft rgba(203, 166, 247, 0.16);
 @define-color fg #d8f6ff;
-@define-color neon #7fe7ff;
-@define-color magenta #ff7edb;
-@define-color warn #ffe08a;
-@define-color error #ff6b81;
-@define-color purple #cba6f7;
-@define-color orange #ffb86c;
 
-/* 画面全体: 深いネイビー + 上方向のシアングロー */
+/* 画面全体: 深いネイビー + 上方向のパープルグロー */
 window {
     background-color: @bg;
     background-image: linear-gradient(
         to bottom,
-        rgba(127, 231, 255, 0.10),
+        rgba(203, 166, 247, 0.10),
         transparent 60%
     );
     font-family: "Bizin Gothic NF", "JetBrainsMono Nerd Font Propo", sans-serif;
@@ -26,76 +21,30 @@ window {
 button {
     background-color: @glass;
     color: @fg;
-    border: 1px solid @line;
+    border: 1px solid @accent-line;
     border-radius: 50px;
     margin: 25px;
     background-repeat: no-repeat;
-    background-position: center;
-    background-size: 25%;
+    /* アイコンを上寄せ・小さめにしてテキストと重ならないようにする */
+    background-position: center 15%;
+    background-size: 14%;
     font-size: 18px;
     font-weight: bold;
     transition: all 160ms ease-out;
-    box-shadow: 0 0 0 0 rgba(127, 231, 255, 0);
+    box-shadow: 0 0 0 0 rgba(203, 166, 247, 0);
 }
 
 button:hover,
 button:focus {
-    background-color: rgba(127, 231, 255, 0.14);
-    border-color: @line-strong;
-    color: #eaffff;
-    text-shadow: 0 0 8px rgba(127, 231, 255, 0.8);
-    box-shadow: 0 0 18px rgba(127, 231, 255, 0.28);
+    background-color: @accent-soft;
+    border-color: @accent;
+    color: #f5edff;
+    text-shadow: 0 0 8px rgba(203, 166, 247, 0.8);
+    box-shadow: 0 0 18px rgba(203, 166, 247, 0.30);
 }
 
 button:active {
-    background-color: rgba(127, 231, 255, 0.22);
-}
-
-/* アクションごとの差し色 */
-#lock {
-    border-color: rgba(127, 231, 255, 0.45);
-}
-
-#logout {
-    border-color: rgba(255, 126, 219, 0.45);
-}
-
-#suspend {
-    border-color: rgba(255, 224, 138, 0.45);
-}
-
-#hibernate {
-    border-color: rgba(203, 166, 247, 0.45);
-}
-
-#reboot {
-    border-color: rgba(255, 184, 108, 0.45);
-}
-
-#shutdown {
-    border-color: rgba(255, 107, 129, 0.45);
-}
-
-/* 危険系はホバーでも色を変える */
-#logout:hover,
-#logout:focus {
-    background-color: rgba(255, 126, 219, 0.14);
-    border-color: @magenta;
-    box-shadow: 0 0 18px rgba(255, 126, 219, 0.28);
-}
-
-#shutdown:hover,
-#shutdown:focus {
-    background-color: rgba(255, 107, 129, 0.14);
-    border-color: @error;
-    box-shadow: 0 0 18px rgba(255, 107, 129, 0.28);
-}
-
-#reboot:hover,
-#reboot:focus {
-    background-color: rgba(255, 184, 108, 0.14);
-    border-color: @orange;
-    box-shadow: 0 0 18px rgba(255, 184, 108, 0.28);
+    background-color: rgba(203, 166, 247, 0.24);
 }
 
 /* アイコン画像割り当て */
