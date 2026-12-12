@@ -111,8 +111,8 @@ hl.bind("SUPER + Print", hl.dsp.exec_cmd("~/.config/hypr/scripts/screenshot.sh")
 -- waybarの設定を更新する
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd("pkill waybar && waybar & disown"))
 
--- wlogoutの表示/非表示をトグルする
-hl.bind(mainMod .. " + X", hl.dsp.exec_cmd("~/.config/hypr/scripts/wlogout-toggle.sh"))
+-- wlogoutを起動する
+hl.bind(mainMod .. " + X", hl.dsp.exec_cmd("pkill wlogout; wlogout"))
 
 -- 通知センタートグル
 hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("swaync-client -t"))
