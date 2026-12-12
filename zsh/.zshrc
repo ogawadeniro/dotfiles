@@ -143,3 +143,5 @@ fi
 if [ -x "$(command -v fastfetch)" ]; then
     fastfetch
 fi
+
+. "$HOME/.local/share/../bin/env"
