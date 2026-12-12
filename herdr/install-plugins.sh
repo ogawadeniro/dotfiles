@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# herdr/plugins.list に書かれたHerdrプラグインをインストール/更新する
+# herdr/plugins.list に書かれたHerdrプラグインと、エージェント統合をインストール/更新する
 set -euo pipefail
 
 if ! command -v herdr >/dev/null 2>&1; then
@@ -20,3 +20,7 @@ done < "$list"
 
 # 既存のGitHub管理プラグインを更新
 herdr plugin update --yes
+
+# opencode 連携（エージェント状態報告 + TUI セッション報告）をインストール/更新
+# 冪等なので、既に current なら何も変更しない
+herdr integration install opencode

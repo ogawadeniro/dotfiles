@@ -79,7 +79,9 @@
 
 - 設定は `~/.dotfiles/opencode/` を編集（`{ubuntu,arch}_install.sh` が `~/.config/opencode/` へ symlink）
 - `opencode.jsonc`: `default_agent = "plan"`、日本語応答指定、bash permission は `*` allow で `rm -rf *` / `sudo *` のみ deny
-- `tui.jsonc`: テーマ `catppuccin-macchiato`、leader `ctrl+x`、editor_open `<leader>e`
+- `cli.json`: TUI 設定。テーマ `catppuccin-macchiato`、leader `ctrl+x`、prompt.editor `<leader>e`
+- opencode 2.0 で TUI 設定は `tui.jsonc` から `cli.json` に統合済み。`tui.jsonc` は herdr が生成するので `.gitignore` 対象で編集しない
+- herdr 連携: `herdr integration install opencode` が `plugins/herdr-agent-state.js`・`herdr-tui-session.js`・`herdr-opencode/`・`tui.jsonc` を生成（すべて `.gitignore` 対象）。`herdr/install-plugins.sh` で再現
 - npm 依存 `@opencode-ai/plugin` あり
 
 ## Ghostty

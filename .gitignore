@@ -21,5 +21,11 @@ herdr/plugins/github-installations/
 # 秘密情報を含むプラグイン設定だけ個別にignore
 herdr/plugins/config/dotfiles.agent-discord-notify/.env
 
+# opencode × herdr 連携（herdr integration install opencode が生成する）
+opencode/plugins/herdr-agent-state.js
+opencode/herdr-tui-session.js
+opencode/herdr-opencode/
+opencode/tui.jsonc
+
 # 個人用TODO（ローカル管理）
 TODO.md
