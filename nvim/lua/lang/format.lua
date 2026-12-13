@@ -10,7 +10,7 @@ local formatters_by_ft = {
     -- json = { "prettier" },
     markdown = { "prettier" },
     make = { "mbake" },
-    python = { "black" },
+    python = { "black", lsp_format = "never" },
     c = { "clang-format" },
     rust = { "rustfmt" },
     bash = { "shfmt" },
@@ -85,7 +85,7 @@ conform.setup({
     },
     -- 保存時にフォーマットするかどうか
     format_on_save = {
-        lsp_fallback = true,
+        lsp_format = "fallback",
         async = false,
         timeout_ms = 1000,
     },

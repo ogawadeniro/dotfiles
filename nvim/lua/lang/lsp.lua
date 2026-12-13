@@ -82,7 +82,17 @@ local server_opts = {
         },
     },
     -- python
-    pylsp = {},
+    pylsp = {
+        settings = {
+            pylsp = {
+                plugins = {
+                    -- フォーマットは conform + black に統一する
+                    autopep8 = { enabled = false },
+                    yapf = { enabled = false },
+                },
+            },
+        },
+    },
     -- clangd
     clangd = {},
     -- cmake
@@ -231,7 +241,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
     callback = function(e)
         -- lsp系
         map(e.buf, "n", "K", "vim.lsp.buf.hover({border='rounded',max_width=100})", "シンボルの情報を表示")
-        map(e.buf, "n", "gf", "vim.lsp.buf.format()", "コードをフォーマット")
+        map(e.buf, "n", "gf", "require('conform').format({ async = true })", "コードをフォーマット")
         map(e.buf, "n", "gd", "vim.lsp.buf.definition()", "定義元へジャンプ")
         map(e.buf, "n", "gt", "vim.lsp.buf.type_definition()", "型定義へジャンプ")
         -- map(e.buf, "n", "gD", "vim.lsp.buf.declaration()", "宣言元へジャンプ()") --多くのLSPでは未定義なので基本definition()を使えばいい
