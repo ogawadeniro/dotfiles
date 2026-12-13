@@ -334,13 +334,38 @@ local function stat_lsp()
         return STAT_NA
     end
 
+    -- 起動中・インデックス中は進捗を優先表示する
+    local status = vim.trim(vim.lsp.status())
+    if status ~= "" then
+        local percentage = status:match("(%d+)%%")
+        local label = #clients == 1 and clients[1].name or "LSP"
+        if percentage then
+            -- statusline では % が特殊文字なので %% にする
+            return "󰒋 " .. label .. " " .. percentage .. "%%"
+        end
+        -- メッセージに含まれる % もエスケープする
+        local message = (vim.fn.strcharpart(status, 0, 20):gsub("%%", "%%%%"))
+        return "󰒋 " .. message
+    end
+
     local names = {}
     for _, client in ipairs(clients) do
-        table.insert(names, client.name)
+        local name = client.name
+        if not client.initialized then
+            name = name .. "…"
+        end
+        table.insert(names, name)
     end
 
     return table.concat(names, ",")
 end
+
+-- LSPの進捗が来るたびにステータスラインを更新する
+vim.api.nvim_create_autocmd("LspProgress", {
+    callback = function()
+        vim.cmd("redrawstatus")
+    end,
+})
 
 ---@return string
 local function stat_formatter()
