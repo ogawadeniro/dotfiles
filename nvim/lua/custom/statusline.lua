@@ -274,10 +274,8 @@ local function stat_fpath()
     local path = vim.fn.expand("%:~:.")
     if path == "" then return "[No Name]" end
 
-    -- ディレクトリ部分を短縮
-    path = string.gsub(path, "([^/][^/]?[^/]?).-/", "%1/")
-
-    return path
+    -- マルチバイトを壊さないように pathshorten を使う（各ディレクトリを3文字に短縮）
+    return vim.fn.pathshorten(path, 3)
 end
 
 -- カーソル位置を表す文字列を取得
