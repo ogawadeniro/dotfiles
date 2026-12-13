@@ -31,6 +31,7 @@ require("mason-lspconfig").setup({
         "taplo",         -- toml
         -- tool系
         "neocmake",      -- cmake (neocmakelsp)
+        "autotools_ls",  -- makefile
         "dockerls",      -- dockerfile
         "ansiblels",     -- ansisble
         "terraformls",   -- terafform
@@ -86,6 +87,8 @@ local server_opts = {
     clangd = {},
     -- cmake
     neocmake = {},
+    -- makefile
+    autotools_ls = {},
     -- java
     jdtls = {},
     -- go
