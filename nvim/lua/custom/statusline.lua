@@ -7,7 +7,7 @@ local colors = require("assets.palet")
 local STAT_NA = "-"
 -- ハイライトリセット文字列
 local HL_RESET = "%*"
-local hl_ns_id = vim.api.nvim_create_namespace("statusline_hl")
+local hl_ns_id = 0
 local hl_cache = {}
 --セパレータ例:    
 
