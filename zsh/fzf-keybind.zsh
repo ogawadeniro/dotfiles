@@ -33,9 +33,22 @@ zle -N fzf-select-history
 
 # Ctrl+bで移動履歴を辿れる
 function fzf-cdr() {
-    local selected_dir=$(cdr -l | awk '{ print $2 }' | fzf --reverse)
-    if [ -n "$selected_dir" ]; then
-        BUFFER="cd ${selected_dir}"
+    local selected_dir
+    # cdr -l は "番号  ~/path" 形式なので、番号を除去し ~ を $HOME に展開して絶対パスにする
+    selected_dir=$(
+        cdr -l |
+            sed -E 's/^[0-9]+[[:space:]]+//' |
+            while IFS= read -r dir; do
+                print -r -- "${dir/#\~/$HOME}"
+            done |
+            fzf --reverse \
+                --preview 'if [[ -d {} ]]; then eza --icons --group-directories-first --long --color=always -- {}; else print -- "(not a directory)"; fi' \
+                --preview-window 'right:60%'
+    )
+
+    if [[ -n "$selected_dir" ]]; then
+        # スペース入りパスでも壊れないようにクォートする
+        BUFFER="cd ${(q)selected_dir}"
         zle accept-line
     fi
     zle clear-screen
