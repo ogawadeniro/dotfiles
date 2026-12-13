@@ -348,7 +348,7 @@ local function stat_lsp()
     -- 起動中・インデックス中は固定幅のスピナーを表示する
     if spinner_active then
         local label = #clients == 1 and clients[1].name or "LSP"
-        return "󰒋 " .. label .. " " .. spinner_frames[spinner_index]
+        return label .. " " .. spinner_frames[spinner_index]
     end
 
     local names = {}
