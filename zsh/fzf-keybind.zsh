@@ -3,9 +3,9 @@
 # ------------------------------------------------------------------------------
 
 # == キーバインド読み込み
-if [[ -f /usr/share/doc/fzf/examples/key-bindings.zsh ]]; then
-    source /usr/share/doc/fzf/examples/key-bindings.zsh
-    source /usr/share/doc/fzf/examples/completion.zsh
+# NOTE: Arch では examples 配下に無いため、fzf 本体のシェル統合を使う（0.48+）
+if command -v fzf >/dev/null 2>&1; then
+    source <(fzf --zsh)
 fi
 
 # ファイル検索コマンド設定(隠しファイル表示)
