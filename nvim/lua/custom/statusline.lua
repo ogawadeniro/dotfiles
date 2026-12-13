@@ -612,7 +612,7 @@ StatusLine = function()
         create_component("fpath", stat_fpath() .. " "),
 
         -- 中央
-        "%<%#StatustatineNC#%=",
+        "%<%#StatusLineNC#%=",
 
         -- 右ステータス
         create_component("diag", stat_diagnostics()),
