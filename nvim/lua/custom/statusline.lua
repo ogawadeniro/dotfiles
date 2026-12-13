@@ -470,11 +470,24 @@ end
 
 ---@return string
 local function stat_treesitter()
-    if (vim.treesitter.get_node() == nil) then
-        return opts.ts.disp_str.disable
+    local bufnr = vim.api.nvim_get_current_buf()
+    local active = vim.b[bufnr].sl_treesitter_active
+
+    if active == nil then
+        local ok, node = pcall(vim.treesitter.get_node)
+        active = ok and node ~= nil
+        vim.b[bufnr].sl_treesitter_active = active
     end
-    return opts.ts.disp_str.enable
+
+    return active and opts.ts.disp_str.enable or opts.ts.disp_str.disable
 end
+
+-- バッファの状態が変わったら treesitter 判定キャッシュを捨てる
+vim.api.nvim_create_autocmd({ "FileType", "BufEnter" }, {
+    callback = function(ev)
+        vim.b[ev.buf].sl_treesitter_active = nil
+    end,
+})
 
 ---@return table<vim.diagnostic.Severity, string>
 local function stat_diagnostics()
