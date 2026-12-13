@@ -106,6 +106,10 @@ if [ -z "$SSH_AUTH_SOCK" ]; then
     export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket"
 fi
 
+# herdr の環境変数（ファイルが存在する場合のみ読み込む）
+# NOTE: 以前は ~/.local/share/../bin/env という回りくどいパスだったので整理
+[[ -f "$HOME/.local/bin/env" ]] && . "$HOME/.local/bin/env"
+
 # opencode
 export PATH=/home/rogawa/.opencode/bin:$PATH
 
@@ -143,5 +147,3 @@ fi
 if [ -x "$(command -v fastfetch)" ]; then
     fastfetch
 fi
-
-. "$HOME/.local/share/../bin/env"
