@@ -335,8 +335,34 @@ for codepoint = 0xEE06, 0xEE0B do
     table.insert(spinner_frames, vim.fn.nr2char(codepoint))
 end
 local spinner_index = 1
-local spinner_active = false
+local spinner_visible = false
 local progress_tokens = {}
+
+-- 起動が落ち着くまでスピナーを出し続ける時間
+local SPINNER_SETTLE_MS = 2000
+
+local function has_uninitialized_client()
+    for _, client in ipairs(vim.lsp.get_clients({ bufnr = 0 })) do
+        if not client.initialized then
+            return true
+        end
+    end
+    return false
+end
+
+local settle_timer = vim.uv.new_timer()
+
+local function schedule_spinner_stop()
+    settle_timer:stop()
+    settle_timer:start(SPINNER_SETTLE_MS, 0, vim.schedule_wrap(function()
+        if next(progress_tokens) == nil and not has_uninitialized_client() then
+            spinner_visible = false
+            vim.cmd("redrawstatus")
+        else
+            schedule_spinner_stop()
+        end
+    end))
+end
 
 ---@return string
 local function stat_lsp()
@@ -345,25 +371,30 @@ local function stat_lsp()
         return STAT_NA
     end
 
-    -- 起動中・インデックス中は固定幅のスピナーを表示する
-    if spinner_active then
+    -- 初期化中・インデックス中・起動直後の落ち着くまではスピナーを出す
+    if spinner_visible or has_uninitialized_client() then
         local label = #clients == 1 and clients[1].name or "LSP"
         return label .. " " .. spinner_frames[spinner_index]
     end
 
     local names = {}
     for _, client in ipairs(clients) do
-        local name = client.name
-        if not client.initialized then
-            name = name .. "…"
-        end
-        table.insert(names, name)
+        table.insert(names, client.name)
     end
 
     return table.concat(names, ",")
 end
 
--- LspProgress の begin/report/end だけでスピナーを回す
+-- LSPがアタッチしたら、初期化が終わるまでスピナーを出す
+vim.api.nvim_create_autocmd("LspAttach", {
+    callback = function()
+        spinner_visible = true
+        schedule_spinner_stop()
+        vim.cmd("redrawstatus")
+    end,
+})
+
+-- LspProgress の begin/report/end でスピナーを回す
 vim.api.nvim_create_autocmd("LspProgress", {
     callback = function(ev)
         local data = ev.data or {}
@@ -375,12 +406,16 @@ vim.api.nvim_create_autocmd("LspProgress", {
 
         if value.kind == "end" then
             progress_tokens[key] = nil
+            if next(progress_tokens) == nil then
+                schedule_spinner_stop()
+            end
         else
             progress_tokens[key] = true
             spinner_index = (spinner_index % #spinner_frames) + 1
+            spinner_visible = true
+            settle_timer:stop()
         end
 
-        spinner_active = next(progress_tokens) ~= nil
         vim.cmd("redrawstatus")
     end,
 })
@@ -394,7 +429,9 @@ vim.api.nvim_create_autocmd("LspDetach", {
                 progress_tokens[key] = nil
             end
         end
-        spinner_active = next(progress_tokens) ~= nil
+        if next(progress_tokens) == nil then
+            schedule_spinner_stop()
+        end
         vim.cmd("redrawstatus")
     end,
 })
