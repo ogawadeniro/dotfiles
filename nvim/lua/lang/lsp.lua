@@ -228,7 +228,7 @@ end
 vim.api.nvim_create_autocmd("LspAttach", {
     callback = function(e)
         -- lsp系
-        map(e.buf, "n", "K", "vim.lsp.buf.hover({border='rounded',with=100})", "シンボルの情報を表示")
+        map(e.buf, "n", "K", "vim.lsp.buf.hover({border='rounded',max_width=100})", "シンボルの情報を表示")
         map(e.buf, "n", "gf", "vim.lsp.buf.format()", "コードをフォーマット")
         map(e.buf, "n", "gd", "vim.lsp.buf.definition()", "定義元へジャンプ")
         map(e.buf, "n", "gt", "vim.lsp.buf.type_definition()", "型定義へジャンプ")
