@@ -285,7 +285,8 @@ local function stat_pos_percent()
     local cursor_row = vim.api.nvim_win_get_cursor(0)[1]
     local lines = vim.fn.line("$")
     local row_percent = math.floor(cursor_row / lines * 100)
-    return row_percent .. "%%"
+    -- 3桁固定にしてカーソル移動で幅が変わらないようにする
+    return string.format("%3d", row_percent) .. "%%"
 end
 local function stat_pos_integer()
     return "%c,%l/%L"
@@ -327,11 +328,53 @@ local function stat_enc()
     return "%{&fileencoding!=''?&fileencoding:&encoding}"
 end
 
+-- LSP進捗中に回す固定幅スピナー
+-- Nerd Font の nf-extra-progress_spinner_1..6 (U+EE06..EE0B)
+local spinner_frames = {}
+for codepoint = 0xEE06, 0xEE0B do
+    table.insert(spinner_frames, vim.fn.nr2char(codepoint))
+end
+local spinner_index = 1
+local spinner_visible = false
+local progress_tokens = {}
+
+-- 起動が落ち着くまでスピナーを出し続ける時間
+local SPINNER_SETTLE_MS = 2000
+
+local function has_uninitialized_client()
+    for _, client in ipairs(vim.lsp.get_clients({ bufnr = 0 })) do
+        if not client.initialized then
+            return true
+        end
+    end
+    return false
+end
+
+local settle_timer = vim.uv.new_timer()
+
+local function schedule_spinner_stop()
+    settle_timer:stop()
+    settle_timer:start(SPINNER_SETTLE_MS, 0, vim.schedule_wrap(function()
+        if next(progress_tokens) == nil and not has_uninitialized_client() then
+            spinner_visible = false
+            vim.cmd("redrawstatus")
+        else
+            schedule_spinner_stop()
+        end
+    end))
+end
+
 ---@return string
 local function stat_lsp()
     local clients = vim.lsp.get_clients({ bufnr = 0 })
     if #clients == 0 then
         return STAT_NA
+    end
+
+    -- 初期化中・インデックス中・起動直後の落ち着くまではスピナーを出す
+    if spinner_visible or has_uninitialized_client() then
+        local label = #clients == 1 and clients[1].name or "LSP"
+        return label .. " " .. spinner_frames[spinner_index]
     end
 
     local names = {}
@@ -342,6 +385,57 @@ local function stat_lsp()
     return table.concat(names, ",")
 end
 
+-- LSPがアタッチしたら、初期化が終わるまでスピナーを出す
+vim.api.nvim_create_autocmd("LspAttach", {
+    callback = function()
+        spinner_visible = true
+        schedule_spinner_stop()
+        vim.cmd("redrawstatus")
+    end,
+})
+
+-- LspProgress の begin/report/end でスピナーを回す
+vim.api.nvim_create_autocmd("LspProgress", {
+    callback = function(ev)
+        local data = ev.data or {}
+        local params = data.params or {}
+        local value = params.value
+        if type(value) ~= "table" then return end
+
+        local key = tostring(data.client_id) .. ":" .. tostring(params.token)
+
+        if value.kind == "end" then
+            progress_tokens[key] = nil
+            if next(progress_tokens) == nil then
+                schedule_spinner_stop()
+            end
+        else
+            progress_tokens[key] = true
+            spinner_index = (spinner_index % #spinner_frames) + 1
+            spinner_visible = true
+            settle_timer:stop()
+        end
+
+        vim.cmd("redrawstatus")
+    end,
+})
+
+-- 進捗の end が来ないままクライアントが外れた場合に備えて掃除する
+vim.api.nvim_create_autocmd("LspDetach", {
+    callback = function(ev)
+        local prefix = tostring(ev.data.client_id) .. ":"
+        for key in pairs(progress_tokens) do
+            if key:sub(1, #prefix) == prefix then
+                progress_tokens[key] = nil
+            end
+        end
+        if next(progress_tokens) == nil then
+            schedule_spinner_stop()
+        end
+        vim.cmd("redrawstatus")
+    end,
+})
+
 ---@return string
 local function stat_formatter()
     local ok, conform = pcall(require, "conform")
@@ -350,10 +444,19 @@ local function stat_formatter()
     local names = {}
     local conform_formatters = conform.list_formatters_for_buffer()
 
+    -- conform で実際に使えるフォーマッタだけを表示する
     for _, name in ipairs(conform_formatters) do
-        table.insert(names, name)
+        if conform.get_formatter_info(name, 0).available then
+            table.insert(names, name)
+        end
     end
 
+    -- conform のフォーマッタがあるなら、LSP のフォールバックは表示しない
+    if #names > 0 then
+        return table.concat(names, ",")
+    end
+
+    -- conform のフォーマッタが無いときだけ LSP のフォールバックを表示する
     local clients = vim.lsp.get_clients({ bufnr = 0 })
     for _, client in ipairs(clients) do
         if client:supports_method("textDocument/formatting") then
