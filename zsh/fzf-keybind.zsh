@@ -13,13 +13,19 @@ export FZF_DEFAULT_COMMAND="${CMD_FD} --type f --hidden --strip-cwd-prefix --exc
 
 # UIをコンパクトにする
 export FZF_DEFAULT_OPTS="
-    --height 40% 
-    --layout=reverse 
-    --border 
-    --preview '${CMD_BAT} --style=numbers --color=always {}'
+    --height 40%
+    --layout=reverse
+    --border
+    --color=fg:#cdd6f4,bg:#1e1e2e,hl:#f38ba8,fg+:#cdd6f4,bg+:#313244,hl+:#f38ba8,info:#cba6f7,prompt:#cba6f7,pointer:#f5e0dc,marker:#b4befe,spinner:#f5e0dc,header:#f38ba8,border:#585b70,label:#cba6f7,preview-bg:#181825,preview-border:#585b70
 "
 
-# Alt-C は FZF_DEFAULT_OPTS の bat プレビューが先に適用されるため、後から eza プレビューで上書きする
+# Ctrl-T: ファイルを bat でプレビュー
+export FZF_CTRL_T_OPTS="
+    --preview '${CMD_BAT} --style=numbers --color=always -- {}'
+    --preview-window 'right:60%'
+"
+
+# Alt-C: ディレクトリを eza でプレビュー
 export FZF_ALT_C_OPTS="
     --preview 'eza --icons --group-directories-first --long --color=always -- {}'
     --preview-window 'right:60%'
@@ -29,9 +35,13 @@ export FZF_ALT_C_OPTS="
 # Ctrl-T ファイル検索
 export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
 
-# Ctrl+Rでコマンド履歴を検索
+# Ctrl+Rでコマンド履歴を検索（重複を除いて表示、プレビューなし）
 function fzf-select-history() {
-    BUFFER=$(history -n -r 1 | fzf --query "$LBUFFER" --reverse)
+    BUFFER=$(
+        history -n -r 1 |
+            awk 'NF && !seen[$0]++' |
+            fzf --query "$LBUFFER" --reverse --no-preview
+    )
     CURSOR=$#BUFFER
     zle reset-prompt
 }

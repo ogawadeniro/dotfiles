@@ -21,11 +21,26 @@ elif [ -e "/usr/bin/batcat" ]; then
     CMD_BAT="batcat"
 fi
 
+# bat のテーマを端末(Catppuccin Mocha)に合わせる
+export BAT_THEME='Catppuccin Mocha'
+
 if [ -e "/usr/bin/fd" ]; then
     CMD_FD="fd"
 elif [ -e "/usr/bin/fdfind" ]; then
     CMD_FD="fdfind"
 fi
+
+# ------------------------------------------------------------------------------
+# ページャ・エディタ設定
+# ------------------------------------------------------------------------------
+export PAGER='less'
+export LESS='-R -F -X -i -M'
+# man を bat 経由で色付き表示（col で整形）
+if [[ -n "$CMD_BAT" ]]; then
+    export MANPAGER="sh -c 'col -bx | ${CMD_BAT} -l man -p'"
+fi
+export SUDO_EDITOR='nvim'
+export SYSTEMD_EDITOR='nvim'
 
 # ------------------------------------------------------------------------------
 # シェルオプション

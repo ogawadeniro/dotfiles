@@ -17,17 +17,32 @@ fi
 # == rmをラップして、削除したファイルをゴミ箱に入れるようにする
 rm_wrap() {
     local trash_dir="${HOME}/.local/share/Trash/files"
+    local end_opts=0
+    local arg item suffix i dst
+    local -a targets
     mkdir -p "$trash_dir"
-    for item in "$@"; do
+
+    # -r / -f / -- などのオプションを解釈し、実体パスだけを対象にする
+    for arg in "$@"; do
+        if (( ! end_opts )) && [[ $arg == -- ]]; then
+            end_opts=1
+        elif (( ! end_opts )) && [[ $arg == -?* ]]; then
+            continue
+        else
+            targets+=("$arg")
+        fi
+    done
+
+    for item in "${targets[@]}"; do
         if [ -e "$item" ]; then
             # 捨て先に同名のファイルがなくなるまでサフィックスをインクリメントする。
-            local suffix=""
+            suffix=""
             for i in $(seq 1 100); do
                 # 捨てる先のパスに同じ名前のファイルがあるかどうか判定
-                local dst="${trash_dir}/$(basename "$item")${suffix}"
+                dst="${trash_dir}/$(basename -- "$item")${suffix}"
                 if [ ! -e "${dst}" ]; then
                     # 捨てる
-                    mv "$item" "$dst"
+                    mv -- "$item" "$dst"
                     if [ $? -eq 0 ]; then
                         echo "Moved to ${trash_dir}: ${item}"
                     else
@@ -48,7 +63,8 @@ alias rmv=/usr/bin/rm
 
 # 他
 alias vim="nvim"
-alias grep='rg --color=auto'
+# grep は GNU grep のまま色付けだけ有効化（rg への alias は grep -r 等のオプションを壊すため）
+alias grep='grep --color=auto'
 alias diff='diff --color=auto'
 alias df='df -h'
 alias dot="cd ${HOME}/.dotfiles && nvim"
