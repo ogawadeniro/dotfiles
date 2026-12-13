@@ -60,6 +60,8 @@ local server_opts = {
                     -- Neovim 組み込み runtime と Hypr stubs だけに絞る
                     library = {
                         vim.fn.expand("$VIMRUNTIME/lua"),
+                        -- よく使うプラグインAPIの補完用
+                        vim.fn.stdpath("data") .. "/site/pack/core/opt/plenary.nvim/lua",
                         "/usr/share/hypr/stubs",
                     },
                     checkThirdParty = false,
