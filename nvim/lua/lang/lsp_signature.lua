@@ -8,7 +8,7 @@ local opts = {
     handler_opts = {
         border = "rounded",
     },
-    hint_prefix = "🕊️ ",
+    hint_prefix = "🕊️",
 }
 
 require('lsp_signature').setup(opts)
