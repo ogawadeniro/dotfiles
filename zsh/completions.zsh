@@ -2,13 +2,27 @@
 # 補完
 # ==============================================================================
 # ------------------------------------------------------------------------------
+# == zsh-completions（compinit より先に fpath へ通す）
+# ------------------------------------------------------------------------------
+# NOTE: compinit 実行後に fpath を足しても補完関数は登録されないため、必ず先に読み込む
+_zplugin_load zsh-users zsh-completions
+
+# ------------------------------------------------------------------------------
 # == ビルトイン補完設定
 # ------------------------------------------------------------------------------
 # 補完システムを自動ロード
 autoload -Uz compinit
 
-# キャッシュデータファイルから補完を初期化
-compinit -d "$XDG_CACHE_HOME/zsh/zcompdump"
+# ダンプ置き場を用意（ディレクトリが無いと毎回全走査になってしまう）
+zcompdump="${XDG_CACHE_HOME}/zsh/zcompdump-${ZSH_VERSION}"
+mkdir -p "${zcompdump:h}"
+
+# 24時間以内のダンプがあればセキュリティチェックをスキップして起動を速くする
+if [[ -n ${zcompdump}(#qN.mh+24) ]]; then
+    compinit -C -d "$zcompdump"
+else
+    compinit -d "$zcompdump"
+fi
 
 # 補完で大文字小文字を無視
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
@@ -29,13 +43,6 @@ zstyle ':completion:*' ignored-patterns '.git' 'node_modules'
 
 # ezaのls補完を再利用する
 compdef eza=ls
-
-# ------------------------------------------------------------------------------
-# == zsh-completions
-_zplugin_load zsh-users zsh-completions
-# ------------------------------------------------------------------------------
-# 補完ソースを追加
-fpath=("${ZDOTDIR}/plugins/zsh-completions/src" $fpath)
 
 # ------------------------------------------------------------------------------
 # == zsh-autosuggestions

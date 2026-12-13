@@ -3,9 +3,9 @@
 # ------------------------------------------------------------------------------
 
 # == キーバインド読み込み
-if [[ -f /usr/share/doc/fzf/examples/key-bindings.zsh ]]; then
-    source /usr/share/doc/fzf/examples/key-bindings.zsh
-    source /usr/share/doc/fzf/examples/completion.zsh
+# NOTE: Arch では examples 配下に無いため、fzf 本体のシェル統合を使う（0.48+）
+if command -v fzf >/dev/null 2>&1; then
+    source <(fzf --zsh)
 fi
 
 # ファイル検索コマンド設定(隠しファイル表示)
@@ -17,6 +17,12 @@ export FZF_DEFAULT_OPTS="
     --layout=reverse 
     --border 
     --preview '${CMD_BAT} --style=numbers --color=always {}'
+"
+
+# Alt-C は FZF_DEFAULT_OPTS の bat プレビューが先に適用されるため、後から eza プレビューで上書きする
+export FZF_ALT_C_OPTS="
+    --preview 'eza --icons --group-directories-first --long --color=always -- {}'
+    --preview-window 'right:60%'
 "
 
 # == キーバインド
@@ -33,9 +39,22 @@ zle -N fzf-select-history
 
 # Ctrl+bで移動履歴を辿れる
 function fzf-cdr() {
-    local selected_dir=$(cdr -l | awk '{ print $2 }' | fzf --reverse)
-    if [ -n "$selected_dir" ]; then
-        BUFFER="cd ${selected_dir}"
+    local selected_dir
+    # cdr -l は "番号  ~/path" 形式なので、番号を除去し ~ を $HOME に展開して絶対パスにする
+    selected_dir=$(
+        cdr -l |
+            sed -E 's/^[0-9]+[[:space:]]+//' |
+            while IFS= read -r dir; do
+                print -r -- "${dir/#\~/$HOME}"
+            done |
+            fzf --reverse \
+                --preview 'if [[ -d {} ]]; then eza --icons --group-directories-first --long --color=always -- {}; else print -- "(not a directory)"; fi' \
+                --preview-window 'right:60%'
+    )
+
+    if [[ -n "$selected_dir" ]]; then
+        # スペース入りパスでも壊れないようにクォートする
+        BUFFER="cd ${(q)selected_dir}"
         zle accept-line
     fi
     zle clear-screen
