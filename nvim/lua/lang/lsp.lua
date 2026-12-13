@@ -56,13 +56,17 @@ local server_opts = {
                     globals = { "vim", "use", "hl" },
                 },
                 workspace = {
-                    -- Neovim の runtime ファイルを読み込ませる
-                    -- NOTE: 配列同士の結合なので tbl_deep_extend ではなく list_extend を使う
-                    library = vim.list_extend(vim.api.nvim_get_runtime_file("lua", true), {
-                        "/usr/share/hypr/stubs/hl.meta.lua"
-                    }),
-                    -- "/usr/share/nvim/runtime/pack/dist/opt/nvim.undotree/lua" }
+                    -- 全プラグインの lua/ を library に入れると lua_ls の索引が重くなるため、
+                    -- Neovim 組み込み runtime と Hypr stubs だけに絞る
+                    library = {
+                        vim.fn.expand("$VIMRUNTIME/lua"),
+                        -- よく使うプラグインAPIの補完用
+                        vim.fn.stdpath("data") .. "/site/pack/core/opt/plenary.nvim/lua",
+                        "/usr/share/hypr/stubs",
+                    },
                     checkThirdParty = false,
+                    maxPreload = 200,
+                    preloadFileSize = 200,
                 },
                 completion = {
                     callSnippet = "Replace",
