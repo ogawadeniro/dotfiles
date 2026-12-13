@@ -19,6 +19,12 @@ export FZF_DEFAULT_OPTS="
     --preview '${CMD_BAT} --style=numbers --color=always {}'
 "
 
+# Alt-C は FZF_DEFAULT_OPTS の bat プレビューが先に適用されるため、後から eza プレビューで上書きする
+export FZF_ALT_C_OPTS="
+    --preview 'eza --icons --group-directories-first --long --color=always -- {}'
+    --preview-window 'right:60%'
+"
+
 # == キーバインド
 # Ctrl-T ファイル検索
 export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
