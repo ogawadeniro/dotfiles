@@ -21,22 +21,26 @@ local formatters_by_ft = {
 local exclude_auto_install = { "rustfmt" }
 
 -- インストールするフォーマッタを抽出
+-- formatters_by_ft の値は { "black", lsp_format = "never" } のように
+-- フォーマッタ以外のオプションを含むことがあるため、配列部分の文字列だけを拾う
 local install_formatters = {}
-for _, formatters in pairs(formatters_by_ft) do
-    for _, formatter in pairs(formatters) do
-        table.insert(install_formatters, formatter)
-    end
-end
-vim.list.unique(install_formatters)
--- 自動インストール除外対象のフォーマッタを除外
-for i, formatter in ipairs(install_formatters) do
-    for _, exclude in ipairs(exclude_auto_install) do
-        if formatter == exclude then
-            table.remove(install_formatters, i)
-            break
+for _, spec in pairs(formatters_by_ft) do
+    if type(spec) == "table" then
+        for _, formatter in ipairs(spec) do
+            if type(formatter) == "string" then
+                table.insert(install_formatters, formatter)
+            end
         end
+    elseif type(spec) == "string" then
+        table.insert(install_formatters, spec)
     end
 end
+
+install_formatters = vim.list.unique(install_formatters)
+-- 自動インストール除外対象のフォーマッタを除外
+install_formatters = vim.tbl_filter(function(formatter)
+    return not vim.tbl_contains(exclude_auto_install, formatter)
+end, install_formatters)
 
 -- フォーマッタ自動インストール設定
 require('mason-tool-installer').setup {
