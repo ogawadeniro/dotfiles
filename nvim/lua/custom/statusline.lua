@@ -285,7 +285,8 @@ local function stat_pos_percent()
     local cursor_row = vim.api.nvim_win_get_cursor(0)[1]
     local lines = vim.fn.line("$")
     local row_percent = math.floor(cursor_row / lines * 100)
-    return row_percent .. "%%"
+    -- 3桁固定にしてカーソル移動で幅が変わらないようにする
+    return string.format("%3d", row_percent) .. "%%"
 end
 local function stat_pos_integer()
     return "%c,%l/%L"
@@ -341,10 +342,13 @@ local function stat_lsp()
         local label = #clients == 1 and clients[1].name or "LSP"
         if percentage then
             -- statusline では % が特殊文字なので %% にする
-            return "󰒋 " .. label .. " " .. percentage .. "%%"
+            -- 3桁固定にして桁数変化で右側がガタつかないようにする
+            return "󰒋 " .. label .. " " .. string.format("%3d", tonumber(percentage)) .. "%%"
         end
-        -- メッセージに含まれる % もエスケープする
-        local message = (vim.fn.strcharpart(status, 0, 20):gsub("%%", "%%%%"))
+        -- メッセージも20文字幅に揃えてレイアウトの変化を抑える
+        local message = vim.fn.strcharpart(status, 0, 20)
+        local padding = string.rep(" ", math.max(0, 20 - vim.fn.strchars(message)))
+        message = (message .. padding):gsub("%%", "%%%%")
         return "󰒋 " .. message
     end
 
@@ -361,9 +365,15 @@ local function stat_lsp()
 end
 
 -- LSPの進捗が来るたびにステータスラインを更新する
+-- 進捗は高頻度で来るので100msでデバウンスしてチラつきを抑える
+local lsp_progress_redraw_timer
 vim.api.nvim_create_autocmd("LspProgress", {
     callback = function()
-        vim.cmd("redrawstatus")
+        if lsp_progress_redraw_timer then return end
+        lsp_progress_redraw_timer = vim.defer_fn(function()
+            lsp_progress_redraw_timer = nil
+            vim.cmd("redrawstatus")
+        end, 100)
     end,
 })
 
