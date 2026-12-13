@@ -139,7 +139,10 @@ zstyle ':vcs_info:git:*' unstagedstr '%F{red} %f'
 
 git_clean() {
 
-    if [ $(git status --short 2>&1 | wc -l) -eq 0 ]; then
+    # リポジトリ外では何もしない（無駄な git status を防ぐ）
+    [[ -n "$vcs_info_msg_0_" ]] || return
+
+    if [[ -z "$(git status --porcelain 2>/dev/null)" ]]; then
         print '%F{green} %f'
     fi
 }
