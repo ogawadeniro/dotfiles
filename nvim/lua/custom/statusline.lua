@@ -7,7 +7,8 @@ local colors = require("assets.palet")
 local STAT_NA = "-"
 -- ハイライトリセット文字列
 local HL_RESET = "%*"
-local hl_ns_id = 0
+local hl_ns_id = vim.api.nvim_create_namespace("statusline_hl")
+local hl_cache = {}
 --セパレータ例:    
 
 -- ------------------------------------------------------------------------------
@@ -504,6 +505,14 @@ local function _hl(hlgroup)
     return "%#" .. hlgroup .. "#"
 end
 
+-- 同じ色を毎回 nvim_set_hl しないようにキャッシュする
+local function _set_hl(hlgroup, color)
+    local key = vim.inspect(color)
+    if hl_cache[hlgroup] == key then return end
+    hl_cache[hlgroup] = key
+    vim.api.nvim_set_hl(hl_ns_id, hlgroup, color)
+end
+
 -- セパレータ組み立て関数
 ---@param hl string
 ---@param sep_char string?
@@ -511,7 +520,7 @@ end
 ---@return string
 local function _render_sep(hl, sep_char, color)
     if not sep_char then return "" end
-    vim.api.nvim_set_hl(hl_ns_id, hl, color)
+    _set_hl(hl, color)
     return _hl(hl) .. sep_char
 end
 
@@ -522,7 +531,7 @@ end
 local function _create_component_common(name, text)
     local entry = opts[name]
     local hl_base = "SL" .. name
-    vim.api.nvim_set_hl(hl_ns_id, hl_base, entry.color)
+    _set_hl(hl_base, entry.color)
     return _render_sep(hl_base .. "l", entry.separator.l, entry.color_sep.l)
         .. _hl(hl_base) .. text
         .. _render_sep(hl_base .. "r", entry.separator.r, entry.color_sep.r)
@@ -535,7 +544,7 @@ end
 local function _create_component_mode(name, opt)
     local entry = opts[name]
     local hl_base = string.gsub(("SL" .. name .. opt.disp_str), "%s+", "")
-    vim.api.nvim_set_hl(hl_ns_id, hl_base, opt.color)
+    _set_hl(hl_base, opt.color)
     local sep_color_r = { fg = opt.color.bg, bg = entry.color_sep.r.bg }
     return _render_sep(hl_base .. "l", entry.separator.l, entry.color_sep.l)
         .. _hl(hl_base) .. opt.disp_str .. HL_RESET
@@ -554,7 +563,7 @@ local function _create_component_diagnostics(name, diag_texts)
         if text ~= "" then
             local severity_name = sl_severity[severity]
             local hl_severity = hl_base .. severity_name
-            vim.api.nvim_set_hl(hl_ns_id, hl_severity, entry.each_severity[severity_name].color)
+            _set_hl(hl_severity, entry.each_severity[severity_name].color)
             table.insert(diag_stats, _hl(hl_severity) .. text)
         end
     end
@@ -575,7 +584,7 @@ local function _create_component_ft(name, text)
     local ft_icon, ft_icon_fg = nwd_icons.get_icon_color_by_filetype(ft)
     if ft_icon and ft_icon_fg then
         local hlgroup = "SL" .. name .. ft
-        vim.api.nvim_set_hl(hl_ns_id, hlgroup, { fg = ft_icon_fg, bg = opts[name].color.bg })
+        _set_hl(hlgroup, { fg = ft_icon_fg, bg = opts[name].color.bg })
         return string.format("%%#%s# %s ", hlgroup, ft_icon)
     end
     return _create_component_common(name, text) -- .." "はワークアラウンド
