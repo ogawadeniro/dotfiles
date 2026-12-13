@@ -239,20 +239,24 @@ end
 
 vim.api.nvim_create_autocmd("LspAttach", {
     callback = function(e)
-        -- lsp系
-        map(e.buf, "n", "K", "vim.lsp.buf.hover({border='rounded',max_width=100})", "シンボルの情報を表示")
-        map(e.buf, "n", "gf", "require('conform').format({ async = true })", "コードをフォーマット")
-        map(e.buf, "n", "gd", "vim.lsp.buf.definition()", "定義元へジャンプ")
-        map(e.buf, "n", "gt", "vim.lsp.buf.type_definition()", "型定義へジャンプ")
-        -- map(e.buf, "n", "gD", "vim.lsp.buf.declaration()", "宣言元へジャンプ()") --多くのLSPでは未定義なので基本definition()を使えばいい
-        map(e.buf, "n", "gr", "vim.lsp.buf.references()", "参照を一覧表示")
-        map(e.buf, "n", "gi", "vim.lsp.buf.implementation()", "実装を一覧表示")
-        map(e.buf, "n", "gn", "vim.lsp.buf.rename()", "コードアクションを実行")
-        map(e.buf, "n", "ga", "vim.lsp.buf.code_action()", "コードアクションを実行")
+        local prefix = "<leader>L"
+        local desc_prefix_lsp = "LSP: "
+        local desc_prefix_diagnostics = "DIAGNOSTICS: "
+        -- ジャンプ系
+        map(e.buf, "n", "K", "vim.lsp.buf.hover({border='rounded',max_width=100})", desc_prefix_lsp .. "シンボルの情報を表示")
+        map(e.buf, "n", prefix .. "d", "vim.lsp.buf.definition()", desc_prefix_lsp .. "定義元へジャンプ")
+        map(e.buf, "n", prefix .. "t", "vim.lsp.buf.type_definition()", desc_prefix_lsp .. "型定義へジャンプ")
+        -- map(e.buf, "n", prefix .. "D", "vim.lsp.buf.declaration()", "宣言元へジャンプ()") desc_prefix .. --多くのLSPでは未定義なので基本definition()を使えばいい
+        -- 一覧系
+        map(e.buf, "n", prefix .. "r", "vim.lsp.buf.references()", desc_prefix_lsp .. "参照を一覧表示")
+        map(e.buf, "n", prefix .. "i", "vim.lsp.buf.implementation()", desc_prefix_lsp .. "実装を一覧表示")
+        -- アクション系
+        map(e.buf, "n", prefix .. "n", "vim.lsp.buf.rename()", desc_prefix_lsp .. "リネーム")
+        map(e.buf, "n", prefix .. "a", "vim.lsp.buf.code_action()", desc_prefix_lsp .. "コードアクションを実行")
         -- コード診断系 :h vim-diagnostic
-        map(e.buf, "n", "ge", "vim.diagnostic.open_float()", "コード診断を開く")
-        map(e.buf, "n", "g]", "vim.diagnostic.goto_next()", "次のコード診断へジャンプ")
-        map(e.buf, "n", "g[", "vim.diagnostic.goto_prev()", "前のコード診断へジャンプ")
+        map(e.buf, "n", prefix .. "e", "vim.diagnostic.open_float()", desc_prefix_diagnostics .. "コード診断を開く")
+        map(e.buf, "n", prefix .. "]", "vim.diagnostic.goto_next()", desc_prefix_diagnostics .. "次のコード診断へジャンプ")
+        map(e.buf, "n", prefix .. "[", "vim.diagnostic.goto_prev()", desc_prefix_diagnostics .. "前のコード診断へジャンプ")
     end,
 })
 
