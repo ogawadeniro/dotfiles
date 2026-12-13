@@ -16,10 +16,15 @@ export FZF_DEFAULT_OPTS="
     --height 40% 
     --layout=reverse 
     --border 
-    --preview '${CMD_BAT} --style=numbers --color=always {}'
 "
 
-# Alt-C は FZF_DEFAULT_OPTS の bat プレビューが先に適用されるため、後から eza プレビューで上書きする
+# Ctrl-T: ファイルを bat でプレビュー
+export FZF_CTRL_T_OPTS="
+    --preview '${CMD_BAT} --style=numbers --color=always -- {}'
+    --preview-window 'right:60%'
+"
+
+# Alt-C: ディレクトリを eza でプレビュー
 export FZF_ALT_C_OPTS="
     --preview 'eza --icons --group-directories-first --long --color=always -- {}'
     --preview-window 'right:60%'
