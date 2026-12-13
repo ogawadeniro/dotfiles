@@ -46,6 +46,10 @@ compdef eza=ls
 
 # ------------------------------------------------------------------------------
 # == zsh-autosuggestions
+# 設定はプラグイン読み込み前に定義する
+ZSH_AUTOSUGGEST_STRATEGY=(history completion)  # 履歴優先、無ければ補完から提案
+ZSH_AUTOSUGGEST_USE_ASYNC=true                 # 重い補完でも入力が止まらないように
+ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=#6c7086'   # Catppuccin の控えめな色
 # 履歴から補完
 _zplugin_load zsh-users zsh-autosuggestions
 # ------------------------------------------------------------------------------
