@@ -329,7 +329,11 @@ local function stat_enc()
 end
 
 -- LSP進捗中に回す固定幅スピナー
-local spinner_frames = { "◐", "◓", "◑", "◒" }
+-- Nerd Font の nf-extra-progress_spinner_1..6 (U+EE06..EE0B)
+local spinner_frames = {}
+for codepoint = 0xEE06, 0xEE0B do
+    table.insert(spinner_frames, vim.fn.nr2char(codepoint))
+end
 local spinner_index = 1
 local spinner_active = false
 local progress_tokens = {}
