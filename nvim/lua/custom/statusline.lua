@@ -328,6 +328,10 @@ local function stat_enc()
     return "%{&fileencoding!=''?&fileencoding:&encoding}"
 end
 
+-- LSP進捗中に回す固定幅スピナー
+local spinner_frames = { "⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏" }
+local spinner_index = 1
+
 ---@return string
 local function stat_lsp()
     local clients = vim.lsp.get_clients({ bufnr = 0 })
@@ -335,21 +339,10 @@ local function stat_lsp()
         return STAT_NA
     end
 
-    -- 起動中・インデックス中は進捗を優先表示する
-    local status = vim.trim(vim.lsp.status())
-    if status ~= "" then
-        local percentage = status:match("(%d+)%%")
+    -- 起動中・インデックス中は固定幅のスピナーを表示する
+    if vim.lsp.status() ~= "" then
         local label = #clients == 1 and clients[1].name or "LSP"
-        if percentage then
-            -- statusline では % が特殊文字なので %% にする
-            -- 3桁固定にして桁数変化で右側がガタつかないようにする
-            return "󰒋 " .. label .. " " .. string.format("%3d", tonumber(percentage)) .. "%%"
-        end
-        -- メッセージも20文字幅に揃えてレイアウトの変化を抑える
-        local message = vim.fn.strcharpart(status, 0, 20)
-        local padding = string.rep(" ", math.max(0, 20 - vim.fn.strchars(message)))
-        message = (message .. padding):gsub("%%", "%%%%")
-        return "󰒋 " .. message
+        return "󰒋 " .. label .. " " .. spinner_frames[spinner_index]
     end
 
     local names = {}
@@ -364,18 +357,23 @@ local function stat_lsp()
     return table.concat(names, ",")
 end
 
--- LSPの進捗が来るたびにステータスラインを更新する
--- 進捗は高頻度で来るので100msでデバウンスしてチラつきを抑える
-local lsp_progress_redraw_timer
-vim.api.nvim_create_autocmd("LspProgress", {
-    callback = function()
-        if lsp_progress_redraw_timer then return end
-        lsp_progress_redraw_timer = vim.defer_fn(function()
-            lsp_progress_redraw_timer = nil
-            vim.cmd("redrawstatus")
-        end, 100)
-    end,
-})
+-- 進捗中だけスピナーを回してステータスラインを更新する
+-- LspProgress の瞬間は vim.lsp.status() がまだ空のことがあるため、
+-- イベント依存ではなく常時チェックのタイマーで回す
+local spinner_timer = vim.uv.new_timer()
+local spinner_active = false
+
+spinner_timer:start(0, 120, vim.schedule_wrap(function()
+    local active = vim.lsp.status() ~= ""
+    if active then
+        spinner_index = (spinner_index % #spinner_frames) + 1
+        spinner_active = true
+        vim.cmd("redrawstatus")
+    elseif spinner_active then
+        spinner_active = false
+        vim.cmd("redrawstatus")
+    end
+end))
 
 ---@return string
 local function stat_formatter()
