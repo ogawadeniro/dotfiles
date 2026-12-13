@@ -21,6 +21,9 @@ elif [ -e "/usr/bin/batcat" ]; then
     CMD_BAT="batcat"
 fi
 
+# bat のテーマを端末(Catppuccin Mocha)に合わせる
+export BAT_THEME='Catppuccin Mocha'
+
 if [ -e "/usr/bin/fd" ]; then
     CMD_FD="fd"
 elif [ -e "/usr/bin/fdfind" ]; then

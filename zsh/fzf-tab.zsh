@@ -13,7 +13,7 @@ zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS}
 zstyle ':completion:*' menu no
 # カスタム fzf フラグ
 # NOTE: fzf-tab はデフォルトでは FZF_DEFAULT_OPTS を参照しない
-zstyle ':fzf-tab:*' fzf-flags --color=fg:1,fg+:2 --bind=tab:accept
+zstyle ':fzf-tab:*' fzf-flags --bind=tab:accept
 # fzf-tab に FZF_DEFAULT_OPTS を反映させる
 # NOTE: 一部のフラグはこのプラグインを壊す可能性がある。Aloxaf/fzf-tab#455 参照
 zstyle ':fzf-tab:*' use-fzf-default-opts yes

@@ -13,9 +13,10 @@ export FZF_DEFAULT_COMMAND="${CMD_FD} --type f --hidden --strip-cwd-prefix --exc
 
 # UIをコンパクトにする
 export FZF_DEFAULT_OPTS="
-    --height 40% 
-    --layout=reverse 
-    --border 
+    --height 40%
+    --layout=reverse
+    --border
+    --color=fg:#cdd6f4,bg:#1e1e2e,hl:#f38ba8,fg+:#cdd6f4,bg+:#313244,hl+:#f38ba8,info:#cba6f7,prompt:#cba6f7,pointer:#f5e0dc,marker:#b4befe,spinner:#f5e0dc,header:#f38ba8,border:#585b70,label:#cba6f7,preview-bg:#181825,preview-border:#585b70
 "
 
 # Ctrl-T: ファイルを bat でプレビュー
