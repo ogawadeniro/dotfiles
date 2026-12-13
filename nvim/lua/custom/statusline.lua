@@ -329,7 +329,7 @@ local function stat_enc()
 end
 
 -- LSP進捗中に回す固定幅スピナー
-local spinner_frames = { "⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏" }
+local spinner_frames = { "◐", "◓", "◑", "◒" }
 local spinner_index = 1
 local spinner_active = false
 local progress_tokens = {}
