@@ -11,21 +11,11 @@ require('gitsigns').setup({
             vim.keymap.set(mode, l, r, opts)
         end
         -- ナビゲーション
-        map('n', '<Leader>g]', function()
-            if vim.wo.diff then
-                vim.cmd.normal({ '<Leader>gn', bang = true })
-            else
-                gitsigns.nav_hunk('next')
-            end
-        end, { desc = "次のhunk(変更箇所)へ" })
+        map('n', '<Leader>g]', function() gitsigns.nav_hunk('next') end,
+            { desc = "次のhunk(変更箇所)へ" })
 
-        map('n', '<Leader>g[', function()
-            if vim.wo.diff then
-                vim.cmd.normal({ '<Leader>gp', bang = true })
-            else
-                gitsigns.nav_hunk('prev')
-            end
-        end, { desc = "前のhunk(変更箇所)へ" })
+        map('n', '<Leader>g[', function() gitsigns.nav_hunk('prev') end,
+            { desc = "前のhunk(変更箇所)へ" })
         -- アクション
         map('n', '<leader>gS', gitsigns.stage_buffer, { desc = "bufferをステージ" })
         map('n', '<leader>gR', gitsigns.reset_buffer, { desc = "bufferのステージをリセット" })
