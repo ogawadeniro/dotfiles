@@ -8,9 +8,7 @@ vim.pack.add({
 local formatters_by_ft = {
     -- yaml = { "prettier" },
     -- json = { "prettier" },
-    make = { "checkmake" },
-    markdown = { "markdownlint" },
-    -- markdown = { "prettier" },
+    markdown = { "prettier" },
     python = { "black" },
     c = { "clang-format" },
     rust = { "rustfmt" },
