@@ -310,8 +310,6 @@ local switchBuff = function(switching_key)
         vim.cmd(buf_switching_cmd)
         -- skip "nolisted" or "terminal"
         if (vim.opt.buflisted:get() ~= 0) and (vim.opt.buftype:get() ~= "terminal") then
-            vim.notify("バッファを" .. vim.fn.escape(vim.fn.bufname(vim.fn.bufnr()), "\\") .. "へ切り替えたよ", vim.log.levels.INFO,
-                { title = "switchBuff" })
             break
         end
     end
