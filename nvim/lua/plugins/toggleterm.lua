@@ -16,11 +16,12 @@ require("toggleterm").setup({
     -- ターミナルの開き方
     direction = "float",
     -- フローティングウィンドウのオプション
+    -- 数値ではなく関数にしておくと、VimResized 時に toggleterm が再計算して追従する
     float_opts = {
-        width = math.floor(vim.opt.columns:get() / 2),
-        col = math.floor(vim.opt.columns:get() / 2),
-        row = 1,
-        height = vim.opt.lines:get() - 2,
+        width = function() return math.floor(vim.o.columns / 2) end,
+        col = function() return math.floor(vim.o.columns / 2) end,
+        row = function() return 1 end,
+        height = function() return vim.o.lines - 2 end,
         title_pos = 'center'
     },
 
@@ -39,18 +40,4 @@ vim.api.nvim_create_autocmd({ "TermOpen" }, {
     end
 })
 
--- ターミナルのウィンドウリサイズ時にサイズが変更されていないのでVimResizedトリガーで設定をもう一度適用する(だめでした。)
--- setupはプラグインガロードされるときに一回だけしか呼ばれないので他の方法で設定を適用できれば動く
--- vim.api.nvim_create_autocmd({ 'VimResized' }, {
---     callback = function()
---         require("toggleterm").setup({
---             float_opts = {
---                 width = math.floor(vim.opt.columns:get() / 2),
---                 col = math.floor(vim.opt.columns:get() / 2),
---                 row = 1,
---                 height = vim.opt.lines:get() - 2,
---                 title_pos = 'center'
---             },
---         })
---     end
--- })
+-- リサイズは toggleterm の VimResized ハンドラが float_opts の関数を再評価して追従する
