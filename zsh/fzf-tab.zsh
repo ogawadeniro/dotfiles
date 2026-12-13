@@ -30,3 +30,16 @@ zstyle ':fzf-tab:complete:*:options' fzf-preview 'tldr ${(M)words[1]:-$word} 2>/
 zstyle ':fzf-tab:complete:*:arguments' fzf-preview 'tldr ${(M)words[1]:-$word} 2>/dev/null || man ${(M)words[1]:-$word} 2>/dev/null || echo "No help available"'
 
 zstyle ':completion::complete:cd:*' fzf-preview "${CMD_FD} --hidden --max-depth 1 --color=always \$word"
+
+# ------------------------------------------------------------------------------
+# == コマンド別プレビュー
+# ------------------------------------------------------------------------------
+# systemctl: unit の状態を表示
+zstyle ':fzf-tab:complete:systemctl-*:*' fzf-preview 'SYSTEMD_COLORS=1 systemctl status --no-pager $word 2>/dev/null'
+# pacman: パッケージ情報を表示
+zstyle ':fzf-tab:complete:pacman-*:*' fzf-preview 'pacman -Si $word 2>/dev/null || pacman -Qi $word 2>/dev/null || echo "not found"'
+# kill: 対象プロセスの詳細を表示
+zstyle ':fzf-tab:complete:kill:argument-1' fzf-preview 'ps -p $word -o pid,ppid,user,stat,etime,cmd --no-headers 2>/dev/null'
+# git: パスはファイル/ディレクトリ、それ以外は直近のログを表示
+zstyle ':fzf-tab:complete:git-*:*' fzf-preview "if [[ -d \$realpath ]]; then eza -la --color=always \$realpath; elif [[ -f \$realpath ]]; then ${CMD_BAT} --style=numbers --color=always \$realpath; else git log --oneline --graph --decorate -15 2>/dev/null; fi"
+
