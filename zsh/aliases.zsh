@@ -48,7 +48,8 @@ alias rmv=/usr/bin/rm
 
 # 他
 alias vim="nvim"
-alias grep='rg --color=auto'
+# grep は GNU grep のまま色付けだけ有効化（rg への alias は grep -r 等のオプションを壊すため）
+alias grep='grep --color=auto'
 alias diff='diff --color=auto'
 alias df='df -h'
 alias dot="cd ${HOME}/.dotfiles && nvim"
