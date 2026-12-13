@@ -350,10 +350,19 @@ local function stat_formatter()
     local names = {}
     local conform_formatters = conform.list_formatters_for_buffer()
 
+    -- conform で実際に使えるフォーマッタだけを表示する
     for _, name in ipairs(conform_formatters) do
-        table.insert(names, name)
+        if conform.get_formatter_info(name, 0).available then
+            table.insert(names, name)
+        end
     end
 
+    -- conform のフォーマッタがあるなら、LSP のフォールバックは表示しない
+    if #names > 0 then
+        return table.concat(names, ",")
+    end
+
+    -- conform のフォーマッタが無いときだけ LSP のフォールバックを表示する
     local clients = vim.lsp.get_clients({ bufnr = 0 })
     for _, client in ipairs(clients) do
         if client:supports_method("textDocument/formatting") then
