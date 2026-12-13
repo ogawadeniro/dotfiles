@@ -1,6 +1,6 @@
 vim.pack.add({
     { src = "https://github.com/stevearc/conform.nvim", },
-    { src = 'https://github.com/williamboman/mason.nvim' },
+    { src = 'https://github.com/mason-org/mason.nvim' },
     { src = 'https://github.com/WhoIsSethDaniel/mason-tool-installer.nvim' },
 })
 
@@ -8,10 +8,9 @@ vim.pack.add({
 local formatters_by_ft = {
     -- yaml = { "prettier" },
     -- json = { "prettier" },
-    make = { "checkmake" },
-    markdown = { "markdownlint" },
-    -- markdown = { "prettier" },
-    python = { "black" },
+    markdown = { "prettier" },
+    make = { "mbake" },
+    python = { "black", lsp_format = "never" },
     c = { "clang-format" },
     rust = { "rustfmt" },
     bash = { "shfmt" },
@@ -22,22 +21,26 @@ local formatters_by_ft = {
 local exclude_auto_install = { "rustfmt" }
 
 -- インストールするフォーマッタを抽出
+-- formatters_by_ft の値は { "black", lsp_format = "never" } のように
+-- フォーマッタ以外のオプションを含むことがあるため、配列部分の文字列だけを拾う
 local install_formatters = {}
-for _, formatters in pairs(formatters_by_ft) do
-    for _, formatter in pairs(formatters) do
-        table.insert(install_formatters, formatter)
-    end
-end
-vim.list.unique(install_formatters)
--- 自動インストール除外対象のフォーマッタを除外
-for i, formatter in ipairs(install_formatters) do
-    for _, exclude in ipairs(exclude_auto_install) do
-        if formatter == exclude then
-            table.remove(install_formatters, i)
-            break
+for _, spec in pairs(formatters_by_ft) do
+    if type(spec) == "table" then
+        for _, formatter in ipairs(spec) do
+            if type(formatter) == "string" then
+                table.insert(install_formatters, formatter)
+            end
         end
+    elseif type(spec) == "string" then
+        table.insert(install_formatters, spec)
     end
 end
+
+install_formatters = vim.list.unique(install_formatters)
+-- 自動インストール除外対象のフォーマッタを除外
+install_formatters = vim.tbl_filter(function(formatter)
+    return not vim.tbl_contains(exclude_auto_install, formatter)
+end, install_formatters)
 
 -- フォーマッタ自動インストール設定
 require('mason-tool-installer').setup {
@@ -61,6 +64,10 @@ conform.setup({
     -- ------------------------------------------------------------------------------
     formatters = {
         prettier = {},
+        mbake = {
+            command = "mbake",
+            args = { "format", "--stdin" },
+        },
         black = {
             prepend_args = { "--line-length", "90" },
         },
@@ -82,7 +89,7 @@ conform.setup({
     },
     -- 保存時にフォーマットするかどうか
     format_on_save = {
-        lsp_fallback = true,
+        lsp_format = "fallback",
         async = false,
         timeout_ms = 1000,
     },

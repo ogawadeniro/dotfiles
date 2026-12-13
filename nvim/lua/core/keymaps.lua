@@ -152,43 +152,33 @@ local ft_eol_str_index = {
     json = ",",
     jsonc = ",",
 }
-vim.g.eol_str = nil
--- 行末挿入を有効にするファイルタイプのリストを定義
-local filetypes = {}
-for ft, _ in pairs(ft_eol_str_index) do
-    table.insert(filetypes, ft)
-end
+-- バッファごとの行末文字列（FileTypeごとに設定する）
+-- NOTE: グローバル変数だとバッファ切り替え時に前のファイルタイプの値が残るため buffer-local にする
+vim.b.eol_str = ft_eol_str_index[vim.bo.filetype] or ""
 
--- 行末文字列挿入を有効にするファイルタイプだった場合は、グローバル変数に行末文字列をもたせる
--- 違った場合はグローバル変数をから文字列で再定義
+-- 行末文字列挿入を有効にするファイルタイプだった場合は、バッファ変数に行末文字列をもたせる
+-- それ以外のファイルタイプでは空文字列にリセットする
 vim.api.nvim_create_autocmd('FileType', {
-    -- pattern = { "*" },
     callback = function(e)
-        if vim.o.bt ~= "" then return end
-        local ft = e.match
-        if not vim.tbl_contains(filetypes, ft) then
-            return
-        end
-        local eol_str = ft_eol_str_index[ft]
-        if eol_str ~= nil then
-            vim.g.eol_str = eol_str
-        end
+        vim.b.eol_str = ft_eol_str_index[e.match] or ""
     end
 })
 -- 行末に文字列を挿入する関数
 local function insert_str_at_eol()
-    if vim.g.eol_str == "" then return end
+    local eol_str = vim.b.eol_str
+    if not eol_str or eol_str == "" then return end
     local pos_prev = vim.fn.getpos(".")
-    vim.cmd('noautocmd normal! $a' .. vim.g.eol_str .. '')
+    vim.cmd('noautocmd normal! $a' .. eol_str .. '')
     vim.fn.setpos(".", pos_prev)
     vim.cmd('noautocmd normal! a')
 end
 -- 行末の文字列を削除する関数
 local function delete_str_at_eol()
-    if vim.g.eol_str == "" then return end
+    local eol_str = vim.b.eol_str
+    if not eol_str or eol_str == "" then return end
     -- == カーソル行の行末文字列を削除(空白文字列に置換)
     local line_nr = vim.api.nvim_win_get_cursor(0)[1]
-    local regex_before = vim.g.eol_str .. "$"
+    local regex_before = eol_str .. "$"
     --patter not found エラーを無視
     local _, _ = pcall(vim.api.nvim_exec2, line_nr .. 's/' .. regex_before .. '//', { output = false })
     --置換後に検索ハイライトが出るので消す
@@ -198,10 +188,11 @@ end
 -- 行末文字列トグルキーマップ
 vim.keymap.set("n", "<leader>;", "", {
     noremap = true,
-    -- callback = insert_str_at_eol,
     callback = function()
+        local eol_str = vim.b.eol_str
+        if not eol_str or eol_str == "" then return end
         local line = vim.api.nvim_get_current_line()
-        local match = string.match(line, ".*" .. vim.g.eol_str .. "$")
+        local match = string.match(line, ".*" .. eol_str .. "$")
         if match then
             delete_str_at_eol()
         else
