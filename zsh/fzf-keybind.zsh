@@ -29,9 +29,13 @@ export FZF_ALT_C_OPTS="
 # Ctrl-T ファイル検索
 export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
 
-# Ctrl+Rでコマンド履歴を検索
+# Ctrl+Rでコマンド履歴を検索（重複を除いて表示、プレビューなし）
 function fzf-select-history() {
-    BUFFER=$(history -n -r 1 | fzf --query "$LBUFFER" --reverse)
+    BUFFER=$(
+        history -n -r 1 |
+            awk 'NF && !seen[$0]++' |
+            fzf --query "$LBUFFER" --reverse --no-preview
+    )
     CURSOR=$#BUFFER
     zle reset-prompt
 }
