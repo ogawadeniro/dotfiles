@@ -27,7 +27,11 @@ vim.opt.smartindent = true
 -- バックアップファイルを作成しないようにする
 vim.opt.swapfile = false
 vim.opt.backup = false
-vim.opt.undofile = false
+-- 永続undoを有効化（セッションをまたいでundoできるようにする）
+vim.opt.undofile = true
+local undodir = vim.fn.stdpath("state") .. "/undo"
+vim.fn.mkdir(undodir, "p")
+vim.opt.undodir = undodir
 
 -- ファイルエンコーディング系
 vim.opt.encoding = "utf-8"
