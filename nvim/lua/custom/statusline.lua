@@ -331,6 +331,8 @@ end
 -- LSP進捗中に回す固定幅スピナー
 local spinner_frames = { "⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏" }
 local spinner_index = 1
+local spinner_active = false
+local progress_tokens = {}
 
 ---@return string
 local function stat_lsp()
@@ -340,7 +342,7 @@ local function stat_lsp()
     end
 
     -- 起動中・インデックス中は固定幅のスピナーを表示する
-    if vim.lsp.status() ~= "" then
+    if spinner_active then
         local label = #clients == 1 and clients[1].name or "LSP"
         return "󰒋 " .. label .. " " .. spinner_frames[spinner_index]
     end
@@ -357,23 +359,41 @@ local function stat_lsp()
     return table.concat(names, ",")
 end
 
--- 進捗中だけスピナーを回してステータスラインを更新する
--- LspProgress の瞬間は vim.lsp.status() がまだ空のことがあるため、
--- イベント依存ではなく常時チェックのタイマーで回す
-local spinner_timer = vim.uv.new_timer()
-local spinner_active = false
+-- LspProgress の begin/report/end だけでスピナーを回す
+vim.api.nvim_create_autocmd("LspProgress", {
+    callback = function(ev)
+        local data = ev.data or {}
+        local params = data.params or {}
+        local value = params.value
+        if type(value) ~= "table" then return end
 
-spinner_timer:start(0, 120, vim.schedule_wrap(function()
-    local active = vim.lsp.status() ~= ""
-    if active then
-        spinner_index = (spinner_index % #spinner_frames) + 1
-        spinner_active = true
+        local key = tostring(data.client_id) .. ":" .. tostring(params.token)
+
+        if value.kind == "end" then
+            progress_tokens[key] = nil
+        else
+            progress_tokens[key] = true
+            spinner_index = (spinner_index % #spinner_frames) + 1
+        end
+
+        spinner_active = next(progress_tokens) ~= nil
         vim.cmd("redrawstatus")
-    elseif spinner_active then
-        spinner_active = false
+    end,
+})
+
+-- 進捗の end が来ないままクライアントが外れた場合に備えて掃除する
+vim.api.nvim_create_autocmd("LspDetach", {
+    callback = function(ev)
+        local prefix = tostring(ev.data.client_id) .. ":"
+        for key in pairs(progress_tokens) do
+            if key:sub(1, #prefix) == prefix then
+                progress_tokens[key] = nil
+            end
+        end
+        spinner_active = next(progress_tokens) ~= nil
         vim.cmd("redrawstatus")
-    end
-end))
+    end,
+})
 
 ---@return string
 local function stat_formatter()
