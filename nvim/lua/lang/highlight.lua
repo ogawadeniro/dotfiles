@@ -52,7 +52,8 @@ local ft_parser_compat = {
 }
 
 -- treesitterを有効にするファイルタイプ名のリスト
-local filetypes = vim.tbl_deep_extend("force", install_parsers, own_parsers)
+-- NOTE: 配列同士の結合なので tbl_deep_extend ではなく list_extend を使う
+local filetypes = vim.list_extend(vim.deepcopy(install_parsers), own_parsers)
 for ft, _ in pairs(ft_parser_compat) do
     table.insert(filetypes, ft)
 end

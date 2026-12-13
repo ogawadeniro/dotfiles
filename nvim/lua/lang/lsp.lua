@@ -56,8 +56,8 @@ local server_opts = {
                 },
                 workspace = {
                     -- Neovim の runtime ファイルを読み込ませる
-                    -- library = vim.api.nvim_get_runtime_file("lua", true),
-                    library = vim.tbl_deep_extend("force", vim.api.nvim_get_runtime_file("lua", true), {
+                    -- NOTE: 配列同士の結合なので tbl_deep_extend ではなく list_extend を使う
+                    library = vim.list_extend(vim.api.nvim_get_runtime_file("lua", true), {
                         "/usr/share/hypr/stubs/hl.meta.lua"
                     }),
                     -- "/usr/share/nvim/runtime/pack/dist/opt/nvim.undotree/lua" }
