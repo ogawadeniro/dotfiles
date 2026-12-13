@@ -9,6 +9,7 @@ local formatters_by_ft = {
     -- yaml = { "prettier" },
     -- json = { "prettier" },
     markdown = { "prettier" },
+    make = { "mbake" },
     python = { "black" },
     c = { "clang-format" },
     rust = { "rustfmt" },
@@ -59,6 +60,10 @@ conform.setup({
     -- ------------------------------------------------------------------------------
     formatters = {
         prettier = {},
+        mbake = {
+            command = "mbake",
+            args = { "format", "--stdin" },
+        },
         black = {
             prepend_args = { "--line-length", "90" },
         },
