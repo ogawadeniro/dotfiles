@@ -6,7 +6,7 @@
       "version": "2.0.0 - 3.0.0"
     },
     "SchemaStore.nvim": {
-      "rev": "29a31ff8c72c34590cac43af55e954cd9c19d830",
+      "rev": "fedd44cc5302fb574bee8342e076df752d3873e8",
       "src": "https://github.com/b0o/SchemaStore.nvim"
     },
     "blink.cmp": {
@@ -30,7 +30,7 @@
       "src": "https://github.com/ogawadeniro/clim"
     },
     "conform.nvim": {
-      "rev": "3b3a6a296e1bb25ae31d7f41db53be7913a3ed82",
+      "rev": "a4938f667f36de219b97becb363c6d2296150ef2",
       "src": "https://github.com/stevearc/conform.nvim"
     },
     "crates.nvim": {
@@ -51,7 +51,7 @@
       "src": "https://github.com/rafamadriz/friendly-snippets"
     },
     "gitsigns.nvim": {
-      "rev": "3a807e2df9b8cf65997d49d41842d6229b484eed",
+      "rev": "18afa45c4ca6dc8aaf6dacaca7559fc5c290cb48",
       "src": "https://github.com/lewis6991/gitsigns.nvim"
     },
     "hlchunk.nvim": {
@@ -87,7 +87,7 @@
       "src": "https://github.com/mason-org/mason.nvim"
     },
     "mini.nvim": {
-      "rev": "98b42cdb64ca6ab36ec4f5a623f983a9fd579a96",
+      "rev": "074335cd1d1877d67b4458c3b6a149bb606bfe75",
       "src": "https://github.com/nvim-mini/mini.nvim"
     },
     "namu.nvim": {
@@ -103,7 +103,7 @@
       "src": "https://github.com/ogawadeniro/nvim-bufctl"
     },
     "nvim-dap": {
-      "rev": "cfa2d58f4537aca6ca83e2de1a0d9f1491121264",
+      "rev": "844fb68fb8716fb85e68e133668f4f195ac7aa5f",
       "src": "https://github.com/mfussenegger/nvim-dap"
     },
     "nvim-dap-ui": {
@@ -115,7 +115,7 @@
       "src": "https://github.com/kevinhwang91/nvim-hlslens"
     },
     "nvim-lspconfig": {
-      "rev": "06aa01dd2fbc5ae0b0da17789c04d1a2c793e731",
+      "rev": "679e0746bcc04d523235fe5c3af5a11bd5edf75d",
       "src": "https://github.com/neovim/nvim-lspconfig"
     },
     "nvim-nio": {
@@ -135,11 +135,11 @@
       "src": "https://github.com/ogawadeniro/nvim-translator"
     },
     "nvim-tree.lua": {
-      "rev": "63b7330372413763319678e97cd8fba525d64994",
+      "rev": "3f6d6113c5669518371c38d344ae06891289c67b",
       "src": "https://github.com/nvim-tree/nvim-tree.lua"
     },
     "nvim-treesitter": {
-      "rev": "5cd21b87616e532f40c0dea11ec35b42e3301d17",
+      "rev": "194492ac65136f5ad94e1815624cc8c2c59851c1",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter",
       "version": "'main'"
     },
@@ -148,7 +148,7 @@
       "src": "https://github.com/ogawadeniro/nvim-typing"
     },
     "nvim-web-devicons": {
-      "rev": "55ded669f2adc8bbf486a2f1a4c27e25d67f0e5e",
+      "rev": "ff24e6b2dca4468aceb55418aa6938273dadb8eb",
       "src": "https://github.com/nvim-tree/nvim-web-devicons"
     },
     "peek.nvim": {
@@ -160,11 +160,11 @@
       "src": "https://github.com/nvim-lua/plenary.nvim"
     },
     "rfc-browser": {
-      "rev": "5b40ccd8e72845f2ad3b69f030b2be76aaf3d4f1",
+      "rev": "a0f345e2aee1c1390ae29b9f59ed042cc90d500e",
       "src": "https://github.com/ogawadeniro/rfc-browser"
     },
     "rustaceanvim": {
-      "rev": "b7ca983c6ec88c94cf25e5deaad96df9a68b9a98",
+      "rev": "f1039ea55136c9994624f4f7c9c4aa1cb3e613e8",
       "src": "https://github.com/mrcjkb/rustaceanvim",
       "version": "9.0.0 - 10.0.0"
     },
