@@ -11,29 +11,74 @@ vim.g.mapleader = " "
 vim.keymap.set("n", "<C-s>", "<CMD>w<CR>", { noremap = true })
 
 -- ブラウザを開く
-local function open_browser()
-    local line = vim.api.nvim_get_current_line()
-    -- reg1: urlの次が空白文字、"、,の時だけ見つかる
-    -- local regex_url = "a-zA-Z0-9-_~%.:/#@!&',;=%[%]%(%)%+%*%$%?"
-    -- local regex_noturl = "%s\",$"
-    -- reg2: 見つかりやすいが厳密でない
-    -- local regex_url = "a-zA-Z0-9-_~%./#@!&,=%[%]%+%*%$%?"
-    -- local regex_noturl = "%s;:'\",%)"
-    local regex_end_of_url = "%s'\",%)"
+-- URLに使えるASCII文字（RFC 3986）。日本語などの非ASCIIは対象外
+local URL_CHARS = {}
+for c in ("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-._~:/?#[]@!$&'()*+,;=%"):gmatch(".") do
+    URL_CHARS[c] = true
+end
 
-    -- local url = string.match(line, "(https?://[" .. regex_url .. "]+)[" .. regex_noturl .. "]")
-    local url = string.match(line, "(https?://[^" .. regex_end_of_url .. "]+)[" .. regex_end_of_url .. "]")
-    if not url then --URL使用可能文字だけで終わる場合
-        -- url = string.match(line, "(https?://[" .. regex_url .. "]+)$")
-        url = string.match(line, "(https?://[^" .. regex_end_of_url .. "]+)$")
-    end
-    if not url then
-        vim.notify("urlが見つからなかったよ", vim.log.levels.WARN)
-        return
-    end
+-- 1行からURL候補をすべて抽出する
+local function scan_urls(text)
+    local urls = {}
+    local lower = text:lower()
+    local init = 1
+    while true do
+        local s, e = lower:find("https?://", init)
+        if not s then break end
 
-    -- OSごとの「既定ブラウザで開く」方法は vim.ui.open が解決してくれる
-    -- (Linux: xdg-open / macOS: open / WSL: wslview)。第2引数のoptは受け付けない
+        -- 括弧の対応を数えながらURLの終端を探す
+        local depth_paren, depth_bracket = 0, 0
+        local i = e + 1
+        local stop = e
+        while i <= #text do
+            local c = text:sub(i, i)
+            if c == "(" then
+                depth_paren = depth_paren + 1
+            elseif c == ")" then
+                -- 対応する開き括弧がない閉じ括弧はURLの外
+                if depth_paren == 0 then break end
+                depth_paren = depth_paren - 1
+            elseif c == "[" then
+                depth_bracket = depth_bracket + 1
+            elseif c == "]" then
+                if depth_bracket == 0 then break end
+                depth_bracket = depth_bracket - 1
+            elseif not URL_CHARS[c] then
+                break -- URLに使えない文字で終端
+            end
+            stop = i
+            i = i + 1
+        end
+
+        -- 末尾の句読点とMarkdown装飾を落とす
+        local url = text:sub(s, stop):gsub("[%.,;:!%?'\"%*~]+$", "")
+        -- スキームの後にホストがあるものだけ採用
+        if url:match("^%a+://[^/?#]+") then
+            urls[#urls + 1] = url
+        end
+
+        -- 停止位置の次から次のURLを探す（入れ子リンクの2個目も拾える）
+        init = math.max(i, s + 1)
+    end
+    return urls
+end
+
+-- 重複したURLを除去する
+local function dedupe(urls)
+    local seen, result = {}, {}
+    for _, url in ipairs(urls) do
+        if not seen[url] then
+            seen[url] = true
+            result[#result + 1] = url
+        end
+    end
+    return result
+end
+
+-- 既定ブラウザでURLを開く
+local function open_url(url)
+    -- OSごとの起動方法は vim.ui.open が解決してくれる
+    -- (Linux: xdg-open / macOS: open / WSL: wslview)
     local obj, err = vim.ui.open(url)
     -- 起動コマンドが見つからない環境では obj が nil、err に理由が入る
     if not obj then
@@ -42,7 +87,26 @@ local function open_browser()
     end
     vim.notify("既定のブラウザで" .. url .. "を開いたよ")
 end
-vim.keymap.set("n", "<leader>B", open_browser, { desc = "ブラウザでカーソル行下のリンクを開く" })
+
+-- カーソル行のURLを開く。複数あれば選ばせる
+local function open_browser()
+    local urls = dedupe(scan_urls(vim.api.nvim_get_current_line()))
+    if #urls == 0 then
+        vim.notify("urlが見つからなかったよ", vim.log.levels.WARN)
+        return
+    end
+    if #urls == 1 then
+        open_url(urls[1])
+        return
+    end
+    vim.ui.select(urls, {
+        prompt = "開くURLを選んでね",
+        format_item = function(url) return url end,
+    }, function(choice)
+        if choice then open_url(choice) end
+    end)
+end
+vim.keymap.set("n", "<leader>B", open_browser, { desc = "ブラウザでカーソル行のリンクを開く" })
 
 -- ==============================================================================
 -- ウィンドウ操作系
