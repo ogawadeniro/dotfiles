@@ -34,7 +34,7 @@ local opts = {
         file_ignore_patterns = {
             "%.git/",
             "%.metadata/",
-            "%node_modules/",
+            "node_modules/",
         },
         mappings = {
             i = {
