@@ -32,22 +32,15 @@ local function open_browser()
         return
     end
 
-    ---@type table<string, string[]> 値は、はじめにコマンド、その後に引数を取るリスト。%sをURLのプレースホルダーとする
-    local browser_commands = {
-        chrome = { "google-chrome", '"%s"' },
-        chrome_stable = { "google-chrome-stable", '"%s"' }
-    }
-    for browser, command in pairs(browser_commands) do
-        local has_browser = vim.fn.executable(command[1])
-        if has_browser == 1 then
-            local cmd_fmt = table.concat(command, " ")
-            local cmd_line = string.format(cmd_fmt, url)
-            vim.print(cmd_line)
-            pcall(vim.fn.jobstart, cmd_line)
-            vim.notify(browser .. "で" .. url .. "を開いたよ")
-            return
-        end
+    -- OSごとの「既定ブラウザで開く」方法は vim.ui.open が解決してくれる
+    -- (Linux: xdg-open / macOS: open / WSL: wslview)。第2引数のoptは受け付けない
+    local obj, err = vim.ui.open(url)
+    -- 起動コマンドが見つからない環境では obj が nil、err に理由が入る
+    if not obj then
+        vim.notify("ブラウザで開けなかったよ: " .. (err or "起動コマンドが見つからないよ"), vim.log.levels.ERROR)
+        return
     end
+    vim.notify("既定のブラウザで" .. url .. "を開いたよ")
 end
 vim.keymap.set("n", "<leader>B", open_browser, { desc = "ブラウザでカーソル行下のリンクを開く" })
 
