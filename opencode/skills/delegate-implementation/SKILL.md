@@ -1,8 +1,6 @@
 ---
 name: delegate-implementation
-description: ファイル編集を伴う実装をサブエージェント（implementer）に委譲して親セッションのコンテキストを節約するときに使用する。work-intakeでスコープ判定とブランチ準備が済んだあとの実装フェーズで使う。
-metadata:
-  opencode/autoinvoke: true
+description: 実装をimplementerサブエージェントに委譲してコンテキストを節約する。
 ---
 
 # delegate-implementation — 実装をサブエージェントへ委譲する
@@ -63,16 +61,27 @@ subagent({
 })
 ```
 
-### 3. 完了レポートを確認する
+### 3. 完了レポートを確認し、reviewer にレビューさせる
 
 - 親は子の完了レポートだけを読む
 - 確認は最小限にする: `git log --oneline -1`、`git diff --stat`、テスト結果
 - **差分全文やファイル全体を読み直さない**（コンテキスト節約の意味がなくなる）
-- 大きめの変更や重要な変更は `reviewer` サブエージェントに差分レビューを任せ、指摘だけ受け取る
+- 毎回 `reviewer` サブエージェントに `git diff main...HEAD` のレビューを依頼し、指摘だけ受け取る
+
+```text
+subagent({
+  agent: "reviewer",
+  description: "差分レビュー",
+  prompt: "git diff main...HEAD と git log main..HEAD の変更をレビューして"
+})
+```
+
+- 指摘があれば implementer の `sessionID` に修正を依頼し、修正後に再レビューする
+- 指摘がなければ次へ進む
 
 ### 4. りょうまに報告する
 
-レポートをもとに、変更ファイル・コミット・テスト結果・未解決点を簡潔に伝える。
+レポートをもとに、変更ファイル・コミット・テスト結果・reviewer の指摘（あれば）・未解決点を簡潔に伝える。
 
 ### 5. 追加修正・やり直し
 
