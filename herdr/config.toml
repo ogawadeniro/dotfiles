@@ -15,6 +15,20 @@ description = "launch lazygit"
 [ui]
 status_indicators = "dots"
 
+# Agent 行の3行目にサブエージェントの状態を表示する（未報告のときは行ごと消える）
+[ui.sidebar.agents]
+rows = [
+  ["state_icon", "machine", "workspace", "tab"],
+  ["agent"],
+  [
+    { token = "$subagents", rules = [
+      { contains = "blocked", fg = "#f38ba8", bold = true },
+      { contains = "working", fg = "#f9e2af" },
+      { contains = "idle", fg = "#a6e3a1" },
+    ] },
+  ],
+]
+
 [ui.toast]
 delivery = "herdr"
 
