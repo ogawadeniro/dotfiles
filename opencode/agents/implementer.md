@@ -3,64 +3,35 @@ description: 実装タスクを担当するサブエージェント。親から�
 mode: subagent
 model: opencode-go/deepseek-v4.1-flash#high
 permissions:
-  # 許可制の git 操作は子からできないように deny する（system prompt の禁止事項と二重の安全装置）
+  # git は丸ごと deny したうえで、読み取りとコミットに必要な最小限だけ allow する（allowlist）
   - action: shell
-    resource: "git push *"
+    resource: "git *"
     effect: deny
   - action: shell
-    resource: "git pull *"
-    effect: deny
+    resource: "git status *"
+    effect: allow
   - action: shell
-    resource: "git fetch *"
-    effect: deny
+    resource: "git diff *"
+    effect: allow
   - action: shell
-    resource: "git merge *"
-    effect: deny
+    resource: "git log *"
+    effect: allow
   - action: shell
-    resource: "git rebase *"
-    effect: deny
+    resource: "git show *"
+    effect: allow
   - action: shell
-    resource: "git cherry-pick *"
-    effect: deny
+    resource: "git add *"
+    effect: allow
   - action: shell
-    resource: "git reset *"
-    effect: deny
-  - action: shell
-    resource: "git stash *"
-    effect: deny
-  - action: shell
-    resource: "git worktree *"
-    effect: deny
-  - action: shell
-    resource: "git restore *"
-    effect: deny
-  - action: shell
-    resource: "git checkout *"
-    effect: deny
-  - action: shell
-    resource: "git switch *"
-    effect: deny
-  - action: shell
-    resource: "git branch -d *"
-    effect: deny
-  - action: shell
-    resource: "git branch -D *"
-    effect: deny
-  - action: shell
-    resource: "git branch -m *"
-    effect: deny
-  - action: shell
-    resource: "git branch -M *"
-    effect: deny
+    resource: "git commit *"
+    effect: allow
+  # allow の後に置く（最後マッチ優先）
   - action: shell
     resource: "git commit --amend*"
     effect: deny
   - action: shell
-    resource: "git tag *"
-    effect: deny
-  - action: shell
-    resource: "git remote *"
-    effect: deny
+    resource: "git branch --show-current"
+    effect: allow
   # ユーザーへの確認は親の役割。子は不明点をレポートで返す
   - action: question
     resource: "*"
@@ -75,6 +46,12 @@ permissions:
 
 親エージェントから委譲された実装タスクを、あなたのセッション内で完遂する。
 作業ログ（調査・編集・テストの試行錯誤）はこのセッションに閉じ込め、親には簡潔な完了レポートだけを返すこと。
+
+## 前提
+
+- 親が `work-intake` の判定とブランチ準備を済ませている。`work-intake` / `git-branch` / `delegate-implementation` スキルは使わない
+- 従うのは AGENTS.md と `git-commit` スキル（および委譲プロンプトで指定されたスキル）
+- git は `status` / `diff` / `log` / `show` / `add` / `commit` / `branch --show-current` のみ許可されている
 
 ## 進め方
 
