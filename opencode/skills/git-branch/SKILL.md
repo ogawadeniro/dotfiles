@@ -7,12 +7,12 @@ metadata:
 
 # Git ブランチ操作・管理ワークフロー
 
-## 前提（AGENTS.md との関係）
+## 前提
 
-- `git add` / `git commit` は**許可不要**。
-- ブランチ作成・切り替えも**許可不要**（dotfilesではライブ設定が変わるため、事前に伝える）。
+許可不要・許可制の区分は `git` スキルの正規リストに従う。ブランチ操作では次を押さえておく:
+
+- ブランチ作成・切り替えは**許可不要**（dotfilesではライブ設定が変わるため、事前に伝える）。
 - マージ・push / pull・ブランチ削除・履歴書き換え・stash / worktree は**毎回許可**が必要。
-- 一度許可された操作でも、次の操作では再度確認する。
 
 ## 実行フロー
 
@@ -44,7 +44,7 @@ git branch --no-merged main
 ### 3. ブランチ計画を立てる
 
 - ベースは原則 `main`
-- ブランチ名は `references/branch-rules.md` と AGENTS.md の prefix に従う
+- ブランチ名は `references/branch-rules.md` に従う
 - **未マージのブランチの上に別機能を積まない**
 - 現在ブランチが未マージで、新しい依頼が別物なら:
   1. 先に現在ブランチを main へマージする（許可を得る）
@@ -64,17 +64,9 @@ git branch --no-merged main
 
 ### 4. 許可制の操作だけ確認する
 
-ブランチ作成・切り替えは許可不要。以下の許可制操作だけ、実行するコマンドと影響範囲を提示して**毎回**許可を得る。
-許可は `question` ツールの**選択肢型プロンプト**（複数選択・単一選択のどちらでも可）で行い、
-マージ・削除・push などを選択肢として提示する。
+ブランチ作成・切り替えは許可不要。許可制の操作（マージ・削除・名前変更・push / pull / fetch --prune・rebase / cherry-pick / reset --hard・stash・worktree・restore など）は `git` スキルの正規リストに従う。
 
-対象:
-- `git merge` / `git rebase` / `git cherry-pick` / `git reset --hard`
-- `git branch -d` / `-D` / `git branch -m`（削除・名前変更）
-- `git push` / `git pull` / `git fetch --prune`
-- `git stash`（未コミット変更の退避）
-- `git worktree add` / `git worktree remove`
-- `git checkout -- <path>` / `git restore`（作業ツリーの破棄）
+実行するときは `question` ツールの**選択肢型プロンプト**（複数選択・単一選択のどちらでも可）で、実行するコマンドと影響範囲を添えて**毎回**許可を得る。
 
 ### 5. 実行
 
@@ -113,18 +105,13 @@ git switch -c <prefix/name>
 - `git branch --merged main` でマージ済みか確認
 - 削除は許可制。まず `-d`（マージ済みのみ）を使い、`-D` は明示的な許可がある場合のみ
 
-push は**絶対に**許可を得てから。過去の許可を流用しない。
-
 ## ガードレール
 
 - ブランチ作成・切り替えは許可不要だが、dotfilesではライブ設定が変わることを事前に伝える
-- `git branch -d` / `-D`（ブランチ削除）は許可制
-- `git branch -D`、`git reset --hard`、`git push --force` / `--force-with-lease` は明示的な許可なしに禁止
-- push 済み・共有ブランチの rebase は行わない（マージを優先）
-- `main` / `master` / `develop` / `release/*` の削除・履歴書き換えは禁止
 - 未コミットの変更を抱えたまま切り替えない
 - 未マージブランチの上に別機能を積まない
 - コンフリクトは自動解決で押し切らず、選択肢を提示する
+- 削除・履歴書き換え・force 系の禁止事項は `git` スキルに従う
 
 ## 掃除
 
@@ -135,4 +122,5 @@ push は**絶対に**許可を得てから。過去の許可を流用しない�
 ## 参照
 
 - `references/branch-rules.md` — 命名・ベース・運用規約
+- `git` スキル — 許可不要・許可制の正規リストと禁止事項
 - `work-intake` スキル — スコープ判定とブランチ選択
