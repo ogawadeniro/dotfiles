@@ -1,8 +1,6 @@
 ---
 name: git
-description: git操作（add/commit/branch/merge/push/pull/fetch/stash/worktree など）の許可・禁止ルールを確認するときに使用する。許可不要の操作と、questionツールで毎回許可を得る操作の正規リスト、push・履歴書き換えの禁止事項、コミット後の報告義務を定める。
-metadata:
-  opencode/autoinvoke: true
+description: git操作の許可不要・許可制の正規リスト。git操作の前に確認する。
 ---
 
 # Git 共通ルール（許可・禁止）

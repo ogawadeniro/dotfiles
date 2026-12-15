@@ -1,8 +1,6 @@
 ---
 name: git-branch
-description: ブランチの作成・切り替え・命名・マージ・削除・整理を依頼されたとき、またはwork-intakeの判定で新しいブランチが必要になったときに使用する。作成・切り替えは許可不要、マージ・削除・push/pullなどは許可制。ベースブランチ・未マージ状態・作業ツリーを確認する。
-metadata:
-  opencode/autoinvoke: true
+description: ブランチの作成・切り替え・命名・マージ・削除を依頼されたときに使用する。
 ---
 
 # Git ブランチ操作・管理ワークフロー
