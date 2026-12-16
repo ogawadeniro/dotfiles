@@ -75,7 +75,7 @@ local function setup_nvimtree()
             local function opts(desc)
                 return {
                     desc = "nvim-tree: " .. desc,
-                    buffer = bufnr,
+                    buf = bufnr,
                     noremap = true,
                     silent = true,
                     nowait = true

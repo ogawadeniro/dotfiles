@@ -88,7 +88,7 @@ vim.api.nvim_create_autocmd({ "BufRead" }, {
     callback = function(args)
         -- Cargo.toml のバッファにだけ設定して、他バッファへ漏れないようにする
         local function map(mode, lhs, rhs, desc)
-            vim.keymap.set(mode, lhs, rhs, { desc = desc, silent = true, buffer = args.buf })
+            vim.keymap.set(mode, lhs, rhs, { desc = desc, silent = true, buf = args.buf })
         end
 
         map("n", "<leader>ct", crates.toggle, "crates.toggle")

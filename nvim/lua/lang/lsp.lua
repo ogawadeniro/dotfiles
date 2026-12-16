@@ -269,7 +269,7 @@ local opts = {
 local function map(buf, mode, lhs, cmd, desc)
     local rhs = "<cmd>lua " .. cmd .. "<CR>"
     local opt = {
-        buffer = buf,
+        buf = buf,
         silent = true,
         desc = desc or cmd, --descを指定しなかった場合はマップ対象のコマンドにする
     }
