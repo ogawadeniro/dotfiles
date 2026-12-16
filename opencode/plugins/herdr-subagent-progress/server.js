@@ -28,8 +28,8 @@ const EVENT_TYPES = [
 ];
 
 // プラグインはロケーションごとに複数回ロードされるため、状態は globalThis で共有し、
-// 最初の1インスタンスだけがイベントを購読する（重複報告を防ぐ）
-const GLOBAL_KEY = Symbol.for("opencode.plugin.herdr-subagent-progress");
+// 最新の1インスタンスだけがイベントを購読する（重複報告と reload 時の購読消失を防ぐ）
+const GLOBAL_KEY = Symbol.for("opencode.plugin.herdr-subagent-progress.v2");
 const shared = (globalThis[GLOBAL_KEY] ??= {
     // 子セッション id -> { parentID, agent, state }
     children: new Map(),
@@ -37,7 +37,9 @@ const shared = (globalThis[GLOBAL_KEY] ??= {
     lastReported: new Map(),
     reportSeq: Date.now() * 1000,
     queue: Promise.resolve(),
-    subscribed: false,
+    // 最新の購読を識別するトークンと、その中断用コントローラ
+    token: null,
+    controller: null,
 });
 
 const STATE_ORDER = { blocked: 0, working: 1, idle: 2 };
@@ -226,10 +228,15 @@ function observeEvent(event) {
 export default {
     id: "herdr.subagent-progress",
     setup(ctx) {
-        if (!process.env.HERDR_SOCKET_PATH || shared.subscribed) return;
-        shared.subscribed = true;
+        if (!process.env.HERDR_SOCKET_PATH) return;
 
+        // 複数回の setup や reload では、最新の購読だけを残す（古い購読は止める）
+        const token = Symbol("herdr-subagent-progress-subscription");
+        shared.token = token;
+        shared.controller?.abort();
         const controller = new AbortController();
+        shared.controller = controller;
+
         void (async () => {
             try {
                 const stream = ctx.event.subscribe({
@@ -243,9 +250,13 @@ export default {
                 // abort や購読終了は無視する
             }
         })();
+
         return () => {
+            // 自分が最新の購読のときだけ止める（後続の setup が張った購読は残す）
+            if (shared.token !== token) return;
+            shared.token = null;
+            shared.controller = null;
             controller.abort();
-            shared.subscribed = false;
         };
     },
 };
