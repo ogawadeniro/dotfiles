@@ -6,7 +6,6 @@ import net from "node:net";
 const SOURCE = "opencode:subagents";
 const TOKEN = "subagents";
 const ACTIVE_TTL_MS = 60 * 60 * 1000; // 実行中は状態イベントで更新される前提の長めのTTL
-const DONE_TTL_MS = 15 * 1000; // 全員 idle になったら15秒で自然に消す
 const MAX_LENGTH = 80; // herdr のトークン値上限に合わせる
 const TIMEOUT_MS = 500;
 
@@ -42,7 +41,7 @@ const shared = (globalThis[GLOBAL_KEY] ??= {
     controller: null,
 });
 
-const STATE_ORDER = { blocked: 0, working: 1, idle: 2 };
+const STATE_ORDER = { blocked: 0, working: 1 };
 
 function nextSeq() {
     shared.reportSeq += 1;
@@ -122,7 +121,8 @@ function childList(rootID) {
 }
 
 function summaryFor(rootID) {
-    const list = childList(rootID);
+    // 役割を終えた（idle になった）子は表示から除き、動いている子だけを出す
+    const list = childList(rootID).filter((child) => child.state !== "idle");
     if (list.length === 0) return null;
     list.sort((a, b) => (STATE_ORDER[a.state] ?? 9) - (STATE_ORDER[b.state] ?? 9));
     const text = list.map((child) => `${child.agent}: ${child.state}`).join(", ");
@@ -147,8 +147,7 @@ async function reportForRoot(rootID) {
         seq: nextSeq(),
     };
     if (summary !== null) {
-        const active = childList(rootID).some((child) => child.state !== "idle");
-        params.ttl_ms = active ? ACTIVE_TTL_MS : DONE_TTL_MS;
+        params.ttl_ms = ACTIVE_TTL_MS;
     }
 
     const result = await herdrRequest("pane.report_metadata", params);

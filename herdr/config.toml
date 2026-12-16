@@ -24,7 +24,6 @@ rows = [
     { token = "$subagents", rules = [
       { contains = "blocked", fg = "#f38ba8", bold = true },
       { contains = "working", fg = "#f9e2af" },
-      { contains = "idle", fg = "#a6e3a1" },
     ] },
   ],
 ]
