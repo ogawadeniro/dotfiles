@@ -31,7 +31,7 @@ require("toggleterm").setup({
 vim.api.nvim_create_autocmd({ "TermOpen" }, {
     pattern = { "term://*" },
     callback = function(e)
-        local opts = { buffer = e.buf }
+        local opts = { buf = e.buf }
         vim.keymap.set('t', '<esc>', [[<C-\><C-n>]], opts)
         -- TODO
         -- normalモードで<C-l>でターミナル画面を左に寄せるとかしたい

@@ -118,10 +118,10 @@ local server_opts = {
         on_attach = function(client, bufnr)
             local group = vim.api.nvim_create_augroup("gopls_organize_imports", { clear = false })
             -- LSP 再起動などで on_attach が再実行されても二重登録しないようにする
-            vim.api.nvim_clear_autocmds({ group = group, buffer = bufnr })
+            vim.api.nvim_clear_autocmds({ group = group, buf = bufnr })
             vim.api.nvim_create_autocmd("BufWritePre", {
                 group = group,
-                buffer = bufnr,
+                buf = bufnr,
                 callback = function()
                     local params = {
                         textDocument = vim.lsp.util.make_text_document_params(bufnr),
@@ -267,13 +267,24 @@ local opts = {
 -- キーマップ設定(LSPAttachイベント発火時)
 -- ------------------------------------------------------------------------------
 local function map(buf, mode, lhs, cmd, desc)
-    local rhs = "<cmd>lua " .. cmd .. "<CR>"
+    -- コマンド文字列は<cmd>luaで実行し、関数はそのままマップする
+    local rhs = type(cmd) == "function" and cmd or ("<cmd>lua " .. cmd .. "<CR>")
     local opt = {
-        buffer = buf,
+        buf = buf,
         silent = true,
-        desc = desc or cmd, --descを指定しなかった場合はマップ対象のコマンドにする
+        desc = desc or (type(cmd) == "function" and "<function>" or cmd), --descを指定しなかった場合はマップ対象のコマンドにする
     }
     vim.keymap.set(mode, lhs, rhs, opt)
+end
+
+-- 診断へ移動し、移動先の診断をフローティング表示する(goto_next/goto_prev相当)
+local function jump_diagnostic(count)
+    vim.diagnostic.jump({
+        count = count,
+        on_jump = function(_, bufnr)
+            vim.diagnostic.open_float({ bufnr = bufnr, scope = "cursor", focus = false })
+        end,
+    })
 end
 
 vim.api.nvim_create_autocmd("LspAttach", {
@@ -294,8 +305,8 @@ vim.api.nvim_create_autocmd("LspAttach", {
         map(e.buf, "n", prefix .. "a", "vim.lsp.buf.code_action()", desc_prefix_lsp .. "コードアクションを実行")
         -- コード診断系 :h vim-diagnostic
         map(e.buf, "n", prefix .. "e", "vim.diagnostic.open_float()", desc_prefix_diagnostics .. "コード診断を開く")
-        map(e.buf, "n", prefix .. "]", "vim.diagnostic.goto_next()", desc_prefix_diagnostics .. "次のコード診断へジャンプ")
-        map(e.buf, "n", prefix .. "[", "vim.diagnostic.goto_prev()", desc_prefix_diagnostics .. "前のコード診断へジャンプ")
+        map(e.buf, "n", prefix .. "]", function() jump_diagnostic(1) end, desc_prefix_diagnostics .. "次のコード診断へジャンプ")
+        map(e.buf, "n", prefix .. "[", function() jump_diagnostic(-1) end, desc_prefix_diagnostics .. "前のコード診断へジャンプ")
     end,
 })
 
@@ -328,7 +339,7 @@ if opts.codelens.enabled then
             vim.lsp.codelens.enable(true, { bufnr = buffer })
             --vim.api.nvim_create_autocmd({ "BufEnter", "CursorHold", "InsertLeave" }, {
             vim.api.nvim_create_autocmd({ "BufEnter", "InsertLeave" }, {
-                buffer = buffer,
+                buf = buffer,
                 callback = function()
                     vim.lsp.codelens.enable(true)
                 end
