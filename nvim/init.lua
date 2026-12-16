@@ -9,12 +9,12 @@
 local function import_plugins(target, excludes)
     excludes = excludes or {}
     local dirpath = vim.fn.stdpath("config") .. "/lua/" .. target
-    local handle = vim.loop.fs_scandir(dirpath)
+    local handle = vim.uv.fs_scandir(dirpath)
 
     local name
     while handle do
         -- ファイル名取得
-        name = vim.loop.fs_scandir_next(handle)
+        name = vim.uv.fs_scandir_next(handle)
         if not name then -- 終了、何も残っていない
             break
         end
