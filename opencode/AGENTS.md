@@ -4,13 +4,12 @@
 
 - 日本語で思考して、日本語で回答してね。
 
-## git
-
-git操作のルールは `git` スキル（ブランチは `git-branch`、コミットは `git-commit`、編集前の判定は `work-intake`）を参照すること。
-
 ## 開発方針
 
 - コードを変更する前に、必ず「なぜその修正が必要か」を明確にすること。
+- ファイルを編集する前に `work-intake` スキルに従う（ブランチは `git-branch`、コミットは `git-commit`）
+- 実装は `delegate-implementation` スキルに従い `implementer` サブエージェントへ委譲する
+- git操作のルールは `git` スキルを参照すること
 
 ## コード生成
 
