@@ -118,10 +118,10 @@ local server_opts = {
         on_attach = function(client, bufnr)
             local group = vim.api.nvim_create_augroup("gopls_organize_imports", { clear = false })
             -- LSP 再起動などで on_attach が再実行されても二重登録しないようにする
-            vim.api.nvim_clear_autocmds({ group = group, buffer = bufnr })
+            vim.api.nvim_clear_autocmds({ group = group, buf = bufnr })
             vim.api.nvim_create_autocmd("BufWritePre", {
                 group = group,
-                buffer = bufnr,
+                buf = bufnr,
                 callback = function()
                     local params = {
                         textDocument = vim.lsp.util.make_text_document_params(bufnr),
@@ -328,7 +328,7 @@ if opts.codelens.enabled then
             vim.lsp.codelens.enable(true, { bufnr = buffer })
             --vim.api.nvim_create_autocmd({ "BufEnter", "CursorHold", "InsertLeave" }, {
             vim.api.nvim_create_autocmd({ "BufEnter", "InsertLeave" }, {
-                buffer = buffer,
+                buf = buffer,
                 callback = function()
                     vim.lsp.codelens.enable(true)
                 end
