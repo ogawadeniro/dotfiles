@@ -110,9 +110,44 @@ local server_opts = {
         settings = {
             gopls = {
                 gofumpt = true,
-                completeUnimported = true, -- 未importのパッケージも補完候補に出す
+                completeUnimported = true, -- 未importのパッケージも補完候補に出す(デフォルトtrue)
             }
-        }
+        },
+        -- gopls は textDocument/willSaveWaitUntil 非対応なので、
+        -- 保存時の import 整理は Neovim 側から source.organizeImports を叩く
+        on_attach = function(client, bufnr)
+            local group = vim.api.nvim_create_augroup("gopls_organize_imports", { clear = false })
+            -- LSP 再起動などで on_attach が再実行されても二重登録しないようにする
+            vim.api.nvim_clear_autocmds({ group = group, buffer = bufnr })
+            vim.api.nvim_create_autocmd("BufWritePre", {
+                group = group,
+                buffer = bufnr,
+                callback = function()
+                    local params = {
+                        textDocument = vim.lsp.util.make_text_document_params(bufnr),
+                        -- organizeImports は range を使わないので空 range で十分
+                        range = {
+                            start = { line = 0, character = 0 },
+                            ["end"] = { line = 0, character = 0 },
+                        },
+                        context = { only = { "source.organizeImports" } },
+                    }
+                    local res, err = client:request_sync("textDocument/codeAction", params, 2000, bufnr)
+                    if not res or res.err then
+                        vim.notify_once(
+                            "gopls organizeImports failed: " .. tostring(err or (res and res.err)),
+                            vim.log.levels.WARN
+                        )
+                        return
+                    end
+                    for _, action in ipairs(res.result or {}) do
+                        if action.edit then
+                            vim.lsp.util.apply_workspace_edit(action.edit, client.offset_encoding)
+                        end
+                    end
+                end,
+            })
+        end,
     },
     -- html
     html = {},
