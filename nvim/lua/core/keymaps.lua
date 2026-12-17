@@ -109,6 +109,241 @@ end
 vim.keymap.set("n", "<leader>B", open_browser, { desc = "ブラウザでカーソル行のリンクを開く" })
 
 -- ==============================================================================
+-- Markdown: カーソル下のリンクを開く
+-- ==============================================================================
+-- 0始まりの(row, col)がノードの範囲内にあるか判定する
+local function cursor_in_node(node, row, col)
+    local sr, sc, er, ec = node:range()
+    if row < sr or row > er then
+        return false
+    end
+    if row == sr and col < sc then
+        return false
+    end
+    if row == er and col >= ec then
+        return false
+    end
+    return true
+end
+
+-- 子ノードから指定した kind のノードを探す
+local function find_child(node, kind)
+    for child in node:iter_children() do
+        if child:type() == kind then
+            return child
+        end
+    end
+    return nil
+end
+
+-- リンク参照定義 [label]: destination を label ごとに集める
+local function collect_link_definitions(root, bufnr)
+    local defs = {}
+    local function walk(node)
+        if node:type() == "link_reference_definition" then
+            local label_node = find_child(node, "link_label")
+            local dest_node = find_child(node, "link_destination")
+            if label_node and dest_node then
+                -- label の角括弧を外して小文字にそろえる
+                local label = vim.treesitter.get_node_text(label_node, bufnr)
+                label = label:gsub("^%[", ""):gsub("%]$", ""):gsub("^%s+", ""):gsub("%s+$", ""):lower()
+                defs[label] = vim.treesitter.get_node_text(dest_node, bufnr)
+            end
+        end
+        for child in node:iter_children() do
+            walk(child)
+        end
+    end
+    walk(root)
+    return defs
+end
+
+-- リンクノードからリンク先文字列を取り出す（見つからなければ nil, false）
+local function link_dest_from_node(node, bufnr, defs)
+    local kind = node:type()
+    if kind == "inline_link" or kind == "image" or kind == "link_reference_definition" then
+        local dest_node = find_child(node, "link_destination")
+        if not dest_node then
+            return nil, false
+        end
+        return vim.treesitter.get_node_text(dest_node, bufnr), true
+    elseif kind == "uri_autolink" then
+        local text = vim.treesitter.get_node_text(node, bufnr)
+        return (text:gsub("^<", ""):gsub(">$", "")), true
+    elseif kind == "full_reference_link" then
+        local label_node = find_child(node, "link_label")
+        local text_node = find_child(node, "link_text")
+        local label = label_node and vim.treesitter.get_node_text(label_node, bufnr)
+            or (text_node and vim.treesitter.get_node_text(text_node, bufnr))
+        if not label then
+            return nil, false
+        end
+        label = label:gsub("^%[", ""):gsub("%]$", ""):gsub("^%s+", ""):gsub("%s+$", ""):lower()
+        if defs[label] == nil then
+            return nil, false
+        end
+        return defs[label], true
+    elseif kind == "collapsed_reference_link" or kind == "shortcut_link" then
+        local text_node = find_child(node, "link_text")
+        if not text_node then
+            return nil, false
+        end
+        local label = vim.treesitter.get_node_text(text_node, bufnr)
+        label = label:gsub("^%s+", ""):gsub("%s+$", ""):lower()
+        -- 参照定義が無い shortcut_link はリンクとして扱わない
+        if defs[label] == nil then
+            return nil, false
+        end
+        return defs[label], true
+    end
+    return nil, false
+end
+
+-- ツリーを探索してカーソル位置のリンク先文字列を返す
+local function find_link_in_tree(node, row, col, bufnr, defs)
+    if not cursor_in_node(node, row, col) then
+        return nil, false
+    end
+    local kind = node:type()
+    if kind == "inline_link" or kind == "image" or kind == "uri_autolink"
+        or kind == "link_reference_definition"
+        or kind == "full_reference_link" or kind == "collapsed_reference_link"
+        or kind == "shortcut_link" then
+        return link_dest_from_node(node, bufnr, defs)
+    end
+    for child in node:iter_children() do
+        local dest, found = find_link_in_tree(child, row, col, bufnr, defs)
+        if found then
+            return dest, true
+        end
+    end
+    return nil, false
+end
+
+-- カーソル下の Markdown リンク先文字列を取得する（リンクが無ければ nil）
+local function get_link_at_cursor()
+    local row, col = unpack(vim.api.nvim_win_get_cursor(0))
+    row = row - 1 -- treesitter は0始まり
+    local bufnr = vim.api.nvim_get_current_buf()
+
+    -- パーサが無い環境ではエラーにせずリンク無し扱いにする
+    local ok_parser, parser = pcall(vim.treesitter.get_parser, bufnr, "markdown")
+    if not ok_parser or not parser then
+        return nil
+    end
+    if not pcall(function() parser:parse(true) end) then
+        return nil
+    end
+    local ok_trees, trees = pcall(function() return parser:trees() end)
+    if not ok_trees or not trees or #trees == 0 then
+        return nil
+    end
+
+    -- 参照リンクの定義をブロックツリーから集める
+    local defs = {}
+    for _, tree in ipairs(trees) do
+        local ok_defs, result = pcall(collect_link_definitions, tree:root(), bufnr)
+        if ok_defs then
+            for label, dest in pairs(result) do
+                defs[label] = dest
+            end
+        end
+    end
+
+    -- ブロックツリー（参照定義行など）から探す
+    for _, tree in ipairs(trees) do
+        local ok_find, dest, found = pcall(find_link_in_tree, tree:root(), row, col, bufnr, defs)
+        if ok_find and found then
+            return dest
+        end
+    end
+
+    -- インラインツリーから探す
+    local ok_children, children = pcall(function() return parser:children() end)
+    if ok_children and type(children) == "table" then
+        local md_inline = children["markdown_inline"]
+        if md_inline then
+            local found_dest, has_found = nil, false
+            pcall(function()
+                md_inline:for_each_tree(function(tree)
+                    if has_found then
+                        return
+                    end
+                    local ok_find, dest, found = pcall(find_link_in_tree, tree:root(), row, col, bufnr, defs)
+                    if ok_find and found then
+                        found_dest = dest
+                        has_found = true
+                    end
+                end)
+            end)
+            if has_found then
+                return found_dest
+            end
+        end
+    end
+    return nil
+end
+
+-- リンク先文字列を開く（URLはブラウザ、それ以外はファイルとして開く）
+local function open_link_destination(dest)
+    -- URL は既定ブラウザで開く
+    if dest:match("^https?://") then
+        open_url(dest)
+        return
+    end
+
+    -- # 以降のアンカーを除去する
+    local path = dest:gsub("#.*$", "")
+    -- ページ内アンカーだけのリンクは何も開かない
+    if path == "" then
+        return
+    end
+
+    -- %XX をデコードして ~ や環境変数を展開する
+    local ok_decode, decoded = pcall(vim.uri_decode, path)
+    if ok_decode then
+        path = decoded
+    end
+    path = vim.fn.expand(path)
+
+    -- 相対パスは現在のバッファのディレクトリ（無名ならカレント）基準にする
+    if not path:match("^/") then
+        local name = vim.api.nvim_buf_get_name(0)
+        local base = name ~= "" and vim.fn.fnamemodify(name, ":p:h") or vim.fn.getcwd()
+        path = base .. "/" .. path
+    end
+    local abs_path = vim.fs.normalize(path)
+
+    -- 通常バッファとして開く
+    if vim.fn.filereadable(abs_path) == 1 then
+        vim.api.nvim_cmd({ cmd = "edit", args = { abs_path } }, {})
+        return
+    end
+    vim.notify("ファイルを開けなかったよ（存在しないか読めないよ）: " .. abs_path, vim.log.levels.WARN)
+end
+
+-- Markdown の Normal モードで <CR> を押したときの処理
+local function open_link_under_cursor()
+    local dest = get_link_at_cursor()
+    if dest == nil then
+        -- リンクが無い位置では通常の <CR>（次行先頭へ移動）にフォールバックする
+        vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes("<CR>", true, false, true), "n", false)
+        return
+    end
+    open_link_destination(dest)
+end
+
+vim.api.nvim_create_autocmd("FileType", {
+    pattern = "markdown",
+    callback = function()
+        vim.keymap.set("n", "<CR>", open_link_under_cursor, {
+            buffer = true,
+            desc = "カーソル下のリンクを開く",
+        })
+    end,
+})
+
+-- ==============================================================================
 -- ウィンドウ操作系
 -- ==============================================================================
 -- C-w + 矢印キーでリサイズモードに入る。連打で繰り返しリサイズ可能
