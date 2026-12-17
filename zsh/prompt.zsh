@@ -5,7 +5,6 @@
 #   - oh-my-zsh 非依存
 #   - vcs_info ベースの Git 状態表示
 #   - Conda / VirtualEnv 表示
-#   - Ruby バージョン表示 (rbenv)
 #   - ~/.box-name によるホスト名エイリアス
 #   - 右プロンプトに時計
 #
@@ -71,29 +70,6 @@ virtualenv_info() {
     if [[ -n "$VIRTUAL_ENV" ]]; then
         printf '(%s) ' "${VIRTUAL_ENV:t}"
     fi
-}
-
-# ------------------------------------------------------------------------------
-# Ruby バージョンヘルパー
-# ------------------------------------------------------------------------------
-
-# 表示例:
-#
-#   using ‹3.3.0›
-#
-ruby_prompt_info() {
-
-    local version
-
-    if command -v rbenv >/dev/null 2>&1; then
-        version=$(rbenv version-name 2>/dev/null)
-    fi
-
-    if [[ -n "$version" ]]; then
-        return
-    fi
-
-    print -P " %F{239}using%f%F{243} ‹${version}›%f"
 }
 
 # ------------------------------------------------------------------------------
@@ -199,9 +175,6 @@ prompt_header() {
     # git ブランチ・状態
     left+="%B${vcs_info_msg_0_}%b"
     left+="%B$(git_clean)%b"
-
-    # # Ruby バージョン
-    # left+="$(ruby_prompt_info)"
 
     print -r "${left}"
 
