@@ -136,6 +136,21 @@ local function find_child(node, kind)
     return nil
 end
 
+-- 参照ラベルを正規化する（連続空白を1つに畳み、前後空白除去・小文字化）
+local function normalize_label(label)
+    return (label:gsub("%s+", " "):gsub("^%s+", ""):gsub("%s+$", ""):lower())
+end
+
+-- リンク先文字列から外側の山括弧と Markdown のバックスラッシュエスケープを外す
+local function clean_destination(text)
+    -- <foo bar.md> のような山括弧付きの宛先は < > を外す
+    if text:sub(1, 1) == "<" and text:sub(-1) == ">" then
+        text = text:sub(2, -2)
+    end
+    -- 記号や空白の前のバックスラッシュだけを外す（通常のパス中の \ は残す）
+    return (text:gsub("\\([%p%s])", "%1"))
+end
+
 -- リンク参照定義 [label]: destination を label ごとに集める
 local function collect_link_definitions(root, bufnr)
     local defs = {}
@@ -144,10 +159,11 @@ local function collect_link_definitions(root, bufnr)
             local label_node = find_child(node, "link_label")
             local dest_node = find_child(node, "link_destination")
             if label_node and dest_node then
-                -- label の角括弧を外して小文字にそろえる
+                -- label の角括弧を外して正規化する
                 local label = vim.treesitter.get_node_text(label_node, bufnr)
-                label = label:gsub("^%[", ""):gsub("%]$", ""):gsub("^%s+", ""):gsub("%s+$", ""):lower()
-                defs[label] = vim.treesitter.get_node_text(dest_node, bufnr)
+                label = normalize_label((label:gsub("^%[", ""):gsub("%]$", "")))
+                local dest = vim.treesitter.get_node_text(dest_node, bufnr)
+                defs[label] = clean_destination(dest)
             end
         end
         for child in node:iter_children() do
@@ -166,7 +182,7 @@ local function link_dest_from_node(node, bufnr, defs)
         if not dest_node then
             return nil, false
         end
-        return vim.treesitter.get_node_text(dest_node, bufnr), true
+        return clean_destination(vim.treesitter.get_node_text(dest_node, bufnr)), true
     elseif kind == "uri_autolink" then
         local text = vim.treesitter.get_node_text(node, bufnr)
         return (text:gsub("^<", ""):gsub(">$", "")), true
@@ -178,7 +194,7 @@ local function link_dest_from_node(node, bufnr, defs)
         if not label then
             return nil, false
         end
-        label = label:gsub("^%[", ""):gsub("%]$", ""):gsub("^%s+", ""):gsub("%s+$", ""):lower()
+        label = normalize_label((label:gsub("^%[", ""):gsub("%]$", "")))
         if defs[label] == nil then
             return nil, false
         end
@@ -188,8 +204,7 @@ local function link_dest_from_node(node, bufnr, defs)
         if not text_node then
             return nil, false
         end
-        local label = vim.treesitter.get_node_text(text_node, bufnr)
-        label = label:gsub("^%s+", ""):gsub("%s+$", ""):lower()
+        local label = normalize_label(vim.treesitter.get_node_text(text_node, bufnr))
         -- 参照定義が無い shortcut_link はリンクとして扱わない
         if defs[label] == nil then
             return nil, false
@@ -286,8 +301,8 @@ end
 
 -- リンク先文字列を開く（URLはブラウザ、それ以外はファイルとして開く）
 local function open_link_destination(dest)
-    -- URL は既定ブラウザで開く
-    if dest:match("^https?://") then
+    -- URL は大文字小文字を問わず既定ブラウザで開く（渡す URL は元のまま）
+    if dest:lower():match("^https?://") then
         open_url(dest)
         return
     end
@@ -299,12 +314,13 @@ local function open_link_destination(dest)
         return
     end
 
-    -- %XX をデコードして ~ や環境変数を展開する
+    -- %XX をデコードし、~ や環境変数は vim.fs.normalize で展開する
+    -- （vim.fn.expand はグロブも展開してしまうので使わない）
     local ok_decode, decoded = pcall(vim.uri_decode, path)
     if ok_decode then
         path = decoded
     end
-    path = vim.fn.expand(path)
+    path = vim.fs.normalize(path)
 
     -- 相対パスは現在のバッファのディレクトリ（無名ならカレント）基準にする
     if not path:match("^/") then
@@ -315,8 +331,9 @@ local function open_link_destination(dest)
     local abs_path = vim.fs.normalize(path)
 
     -- 通常バッファとして開く
+    -- グロブ文字や空白・バックスラッシュを含むパスでもそのまま開けるよう fnameescape する
     if vim.fn.filereadable(abs_path) == 1 then
-        vim.api.nvim_cmd({ cmd = "edit", args = { abs_path } }, {})
+        vim.api.nvim_cmd({ cmd = "edit", args = { vim.fn.fnameescape(abs_path) } }, {})
         return
     end
     vim.notify("ファイルを開けなかったよ（存在しないか読めないよ）: " .. abs_path, vim.log.levels.WARN)
