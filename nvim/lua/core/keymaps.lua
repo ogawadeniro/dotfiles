@@ -141,13 +141,17 @@ local function normalize_label(label)
     return (label:gsub("%s+", " "):gsub("^%s+", ""):gsub("%s+$", ""):lower())
 end
 
--- リンク先文字列から外側の山括弧と Markdown のバックスラッシュエスケープを外す
-local function clean_destination(text)
-    -- <foo bar.md> のような山括弧付きの宛先は < > を外す
+-- <foo bar.md> のような山括弧付きの宛先から < > を外す
+local function strip_angle(text)
     if text:sub(1, 1) == "<" and text:sub(-1) == ">" then
-        text = text:sub(2, -2)
+        return text:sub(2, -2)
     end
-    -- 記号や空白の前のバックスラッシュだけを外す（通常のパス中の \ は残す）
+    return text
+end
+
+-- Markdown のバックスラッシュエスケープを外す
+-- 記号や空白の前のバックスラッシュだけを外し、通常のパス中の \ は残す
+local function unescape_markdown(text)
     return (text:gsub("\\([%p%s])", "%1"))
 end
 
@@ -163,7 +167,7 @@ local function collect_link_definitions(root, bufnr)
                 local label = vim.treesitter.get_node_text(label_node, bufnr)
                 label = normalize_label((label:gsub("^%[", ""):gsub("%]$", "")))
                 local dest = vim.treesitter.get_node_text(dest_node, bufnr)
-                defs[label] = clean_destination(dest)
+                defs[label] = strip_angle(dest)
             end
         end
         for child in node:iter_children() do
@@ -182,7 +186,7 @@ local function link_dest_from_node(node, bufnr, defs)
         if not dest_node then
             return nil, false
         end
-        return clean_destination(vim.treesitter.get_node_text(dest_node, bufnr)), true
+        return strip_angle(vim.treesitter.get_node_text(dest_node, bufnr)), true
     elseif kind == "uri_autolink" then
         local text = vim.treesitter.get_node_text(node, bufnr)
         return (text:gsub("^<", ""):gsub(">$", "")), true
@@ -302,17 +306,32 @@ end
 -- リンク先文字列を開く（URLはブラウザ、それ以外はファイルとして開く）
 local function open_link_destination(dest)
     -- URL は大文字小文字を問わず既定ブラウザで開く（渡す URL は元のまま）
-    if dest:lower():match("^https?://") then
-        open_url(dest)
+    local unescaped = unescape_markdown(dest)
+    if unescaped:lower():match("^https?://") then
+        open_url(unescaped)
         return
     end
 
-    -- # 以降のアンカーを除去する
-    local path = dest:gsub("#.*$", "")
+    -- エスケープされていない # 以降のアンカーを除去する
+    local path = dest
+    local i = 1
+    while i <= #path do
+        local c = path:sub(i, i)
+        if c == "\\" then
+            i = i + 2 -- エスケープされた文字はそのまま読み飛ばす
+        elseif c == "#" then
+            path = path:sub(1, i - 1)
+            break
+        else
+            i = i + 1
+        end
+    end
     -- ページ内アンカーだけのリンクは何も開かない
     if path == "" then
         return
     end
+    -- パスに含まれるバックスラッシュエスケープを展開する
+    path = unescape_markdown(path)
 
     -- %XX をデコードし、~ や環境変数は vim.fs.normalize で展開する
     -- （vim.fn.expand はグロブも展開してしまうので使わない）
@@ -331,9 +350,13 @@ local function open_link_destination(dest)
     local abs_path = vim.fs.normalize(path)
 
     -- 通常バッファとして開く
-    -- グロブ文字や空白・バックスラッシュを含むパスでもそのまま開けるよう fnameescape する
+    -- args は分割済み引数として渡されるため、% や # の展開・| 分割・グロブ展開を magic で止める
     if vim.fn.filereadable(abs_path) == 1 then
-        vim.api.nvim_cmd({ cmd = "edit", args = { vim.fn.fnameescape(abs_path) } }, {})
+        vim.api.nvim_cmd({
+            cmd = "edit",
+            args = { abs_path },
+            magic = { file = false, bar = false },
+        }, {})
         return
     end
     vim.notify("ファイルを開けなかったよ（存在しないか読めないよ）: " .. abs_path, vim.log.levels.WARN)
