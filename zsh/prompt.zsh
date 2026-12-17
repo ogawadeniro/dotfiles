@@ -148,6 +148,31 @@ git_clean() {
 }
 
 # ------------------------------------------------------------------------------
+# Git ahead/behind ヘルパー
+# ------------------------------------------------------------------------------
+
+# 表示例:
+#
+#   ↑2 ↓1
+#
+git_ahead_behind() {
+
+    # リポジトリ外では何もしない（無駄な git 呼び出しを防ぐ）
+    [[ -n "$vcs_info_msg_0_" ]] || return
+
+    local counts behind ahead
+    counts=$(git rev-list --left-right --count @{upstream}...HEAD 2>/dev/null) || return
+    # "behind<TAB>ahead" の形式で返るので空白で分割する
+    behind="${counts%%[[:space:]]*}"
+    ahead="${counts##*[[:space:]]}"
+
+    local out=""
+    (( ahead > 0 )) && out+="%F{green}↑${ahead}%f "
+    (( behind > 0 )) && out+="%F{red}↓${behind}%f "
+    print -r -- "${out}"
+}
+
+# ------------------------------------------------------------------------------
 # プロンプト記号
 # ------------------------------------------------------------------------------
 
@@ -199,6 +224,7 @@ prompt_header() {
     # git ブランチ・状態
     left+="%B${vcs_info_msg_0_}%b"
     left+="%B$(git_clean)%b"
+    left+="%B$(git_ahead_behind)%b"
 
     # # Ruby バージョン
     # left+="$(ruby_prompt_info)"
