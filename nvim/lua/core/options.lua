@@ -15,6 +15,8 @@ vim.opt.hidden = true
 vim.opt.laststatus = 3
 vim.opt.cmdheight = 0
 vim.opt.scrolloff = 3
+-- LSPの定義ジャンプ等で既存ウィンドウを再利用する
+vim.opt.switchbuf = "useopen,uselast"
 
 -- タブ、インデント系
 vim.opt.tabstop = 4
@@ -64,6 +66,8 @@ vim.opt.matchpairs:append({ "<:>" })
 -- 折りたたみ
 vim.opt.foldmethod = 'expr'
 vim.opt.foldexpr = 'v:lua.vim.lsp.foldexpr()'
+-- LSPのcollapsedTextとtreesitterのハイライトを畳み込みテキストに使う
+vim.opt.foldtext = 'v:lua.vim.lsp.foldtext()'
 vim.opt.foldlevel = 99 -- バッファを開いたときにすべての折り畳みを展開する（値が大きいほど開く）
 
 -- path
