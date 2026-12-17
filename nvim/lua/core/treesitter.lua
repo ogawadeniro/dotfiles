@@ -35,8 +35,9 @@ local function jump_to_closest_argument(direction)
     local ok, parser = pcall(vim.treesitter.get_parser, 0)
     if not ok or not parser then return end
 
-    local tree = parser:parse()
-    if not tree or #tree == 0 then return end
+    -- パーサー不整合などでparseが失敗してもエラーにせずスキップする
+    local parse_ok, tree = pcall(parser.parse, parser)
+    if not parse_ok or not tree or #tree == 0 then return end
     local root = tree[1]:root() -- 最初のツリーのルートを取得
 
     local cursor_row, cursor_col = unpack(vim.api.nvim_win_get_cursor(0))
