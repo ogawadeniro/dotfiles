@@ -21,7 +21,7 @@
     "timeout-critical": 0,
     "fit-to-screen": false,
     "relative-timestamps": true,
-    "control-center-width": 400,
+    "control-center-width": 480,
     "control-center-height": 640,
     "notification-window-width": 380,
     "keyboard-shortcuts": true,
@@ -53,11 +53,11 @@
         }
     },
     "widgets": [
-        "calendar",
-        "title",
         "menubar#quick",
         "backlight",
         "slider#sunset",
+        "calendar",
+        "title",
         "mpris",
         "notifications"
     ],

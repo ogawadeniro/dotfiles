@@ -637,13 +637,13 @@ blankwindow {
     margin: 0;
 }
 
-/* 明るさスライダーをクイックボタンと同じ行に配置(負のmarginで重ねる) */
 /* アイコンとスライダーを囲う角丸長方形の背景 */
+/* 左カラムに縦積み(ボタン行の下) */
 .widget-backlight {
-    margin-top: -40px;
-    margin-bottom: 40px;
-    margin-left: 192px; /* 右寄せ */
-    margin-right: 8px;
+    margin-top: 8px;
+    margin-bottom: 0;
+    margin-left: 20px;
+    margin-right: 324px; /* 左カラム幅(136px)に合わせる: 480 - 20 - 136 */
     padding: 0 10px;
     min-height: 38px; /* ボタンと同じ高さ(40px)にする */
     border-radius: 20px;
@@ -677,10 +677,10 @@ blankwindow {
 
 /* 色温度スライダー(hyprsunset)を輝度スライダーの下に並べる */
 .widget-slider.sunset {
-    margin-top: -32px; /* backlightの下の40px空きに収める */
+    margin-top: 8px;
     margin-bottom: 0;
-    margin-left: 192px; /* 右寄せ（輝度スライダーと同じ幅にする） */
-    margin-right: 8px;
+    margin-left: 20px; /* 輝度スライダーと同じ左端 */
+    margin-right: 324px; /* 輝度スライダーと同じ幅(136px) */
     padding: 0 10px;
     min-height: 38px;
     border-radius: 20px;
@@ -713,4 +713,13 @@ blankwindow {
     background: #cdd6f4;
     border-radius: 100%;
     box-shadow: none;
+}
+
+/* ===== カレンダーを右上に配置 ===== */
+/* 左カラム(ボタン行〜スライダー群)の右側に、負のmargin-topで引き上げて重ねる */
+.widget-calendar {
+    /* 左: 左カラム(156px) + 余白8px + 内側padding12px = 152px */
+    /* 上: 左カラム合計144pxを引き上げてボタン行の高さに揃える */
+    margin: -148px 8px 8px 152px;
+    padding: 12px;
 }
