@@ -57,9 +57,9 @@
         "backlight",
         "slider#sunset",
         "calendar",
-        "title",
         "mpris",
-        "notifications"
+        "notifications",
+        "title"
     ],
     "widget-config": {
         "notifications": {
@@ -94,7 +94,7 @@
             }
         },
         "title": {
-            "text": "Notifications",
+            "text": "",
             "clear-all-button": true,
             "button-text": "Clear All"
         },

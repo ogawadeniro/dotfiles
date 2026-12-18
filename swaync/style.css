@@ -381,11 +381,16 @@ blankwindow {
 }
 
 /* Title widget */
+/* 見出しテキストは空にしているので、空ラベルの余白・高さを折りたたむ */
 .widget-title>label {
-    margin-right: 8px;
-    font-size: 1.5rem;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+    min-height: 0;
+    font-size: 0px;
 }
 
+/* Clear All ボタンは右寄せ(ラベルのhexpandで押し出される) */
 .widget-title>button {
     margin-left: 8px;
     border-radius: var(--border-radius);
@@ -573,7 +578,7 @@ blankwindow {
 }
 
 /* ===== Catppuccin Mocha アクセント ===== */
-/* タイトルはラベンダー */
+/* タイトルはラベンダー(空ラベルは上のルールで折りたたんでいる) */
 .widget-title > label {
     color: #b4befe;
 }
