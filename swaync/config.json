@@ -56,6 +56,7 @@
         "title",
         "menubar#quick",
         "backlight",
+        "slider#sunset",
         "mpris",
         "notifications"
     ],
@@ -100,6 +101,15 @@
             "label": "󰃠",
             "device": "intel_backlight",
             "min": 1
+        },
+        "slider#sunset": {
+            "label": "󰖔",
+            "min": 1000,
+            "max": 6500,
+            "min_limit": 1000,
+            "max_limit": 6500,
+            "cmd_setter": "$HOME/.config/hypr/scripts/hyprsunset.sh set $value",
+            "cmd_getter": "$HOME/.config/hypr/scripts/hyprsunset.sh get"
         },
         "mpris": {
             "blacklist": [],

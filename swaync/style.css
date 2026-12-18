@@ -674,3 +674,43 @@ blankwindow {
     border-radius: 100%;
     box-shadow: none;
 }
+
+/* 色温度スライダー(hyprsunset)を輝度スライダーの下に並べる */
+.widget-slider.sunset {
+    margin-top: -32px; /* backlightの下の40px空きに収める */
+    margin-bottom: 0;
+    margin-left: 8px;
+    margin-right: 8px;
+    padding: 0 10px;
+    min-height: 38px;
+    border-radius: 20px;
+    background: rgba(49, 50, 68, 0.9);
+    border: 1px solid var(--noti-border-color);
+}
+
+/* アイコンを明るさラベルと同じ見た目に */
+.widget-slider.sunset > label {
+    font-size: 1.35rem;
+    margin-right: 6px;
+}
+
+/* スライダーの塗り部分をボタンと同じマウベに(既存の青より優先) */
+.widget-slider.sunset scale highlight {
+    background: #cba6f7;
+    border-radius: 9999px;
+}
+
+/* トラックを少し太く、つまみを小さく */
+.widget-slider.sunset scale trough {
+    min-height: 8px;
+    border-radius: 9999px;
+}
+
+.widget-slider.sunset scale slider {
+    min-width: 12px;
+    min-height: 12px;
+    margin: 0;
+    background: #cdd6f4;
+    border-radius: 100%;
+    box-shadow: none;
+}

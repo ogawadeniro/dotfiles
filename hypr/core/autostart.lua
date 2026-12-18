@@ -10,4 +10,6 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("waybar")
     -- ログインはReGreet。hyprlockはhypridle/手動ロックで起動する
     hl.exec_cmd("hypridle")
+    -- 色温度調整デーモン(swayncのスライダーから操作する)
+    hl.exec_cmd("hyprsunset")
 end)

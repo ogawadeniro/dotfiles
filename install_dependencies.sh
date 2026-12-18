@@ -619,6 +619,7 @@ verify_all() {
         need_cmd "hyprpaper" hyprpaper
         need_cmd "hyprlock" hyprlock
         need_cmd "hypridle" hypridle
+        need_cmd "hyprsunset" hyprsunset
         need_cmd "hyprshutdown" hyprshutdown
         need_cmd "waybar" waybar
         need_cmd "wlogout" wlogout
@@ -748,7 +749,7 @@ if [ "$INSTALL_DESKTOP" -eq 1 ]; then
     if [ "$DISTRO" = "arch" ]; then
         ensure_aur_helper
         pkg_install \
-            hyprland hyprpaper hyprlock hypridle hyprshutdown \
+            hyprland hyprpaper hyprlock hypridle hyprsunset hyprshutdown \
             waybar swaync thunar \
             fcitx5 fcitx5-mozc fcitx5-gtk fcitx5-qt fcitx5-configtool \
             grim slurp zenity gtk4 python-gobject \
