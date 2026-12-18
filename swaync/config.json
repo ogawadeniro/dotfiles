@@ -99,8 +99,8 @@
             "button-text": "Clear All"
         },
         "calendar": {
-            "show-day-label": true,
-            "show-date-label": true,
+            "show-day-label": false,
+            "show-date-label": false,
             "show-heading": true,
             "show-day-names": true,
             "show-week-numbers": false
