@@ -21,14 +21,15 @@
         0 2px 8px 2px rgba(0, 0, 0, 0.55);
     --font-size-body: 15px;
     --font-size-summary: 16px;
-    /* コントロールセンターの2列レイアウト寸法(左右8px余白 + 左190 + gap4 + 右190) */
+    /* コントロールセンターの2列レイアウト寸法
+       左右8px余白 + gap4px を除いた幅を2列等幅で分割(各190px) */
     --layout-width: 400px; /* config.json の control-center-width と揃える */
     --left-col-offset: 8px; /* 左カラムの左余白 */
-    --left-col-width: 190px; /* 左カラム(スライダー)の幅 */
-    --left-col-right: calc(var(--layout-width) - var(--left-col-offset) - var(--left-col-width)); /* 右マージン202px */
-    --calendar-width: 190px; /* 通知ダイアログ幅(380px)の半分 */
     --calendar-right: 8px; /* カレンダーの右余白 */
-    --calendar-offset-left: calc(var(--layout-width) - var(--calendar-right) - var(--calendar-width)); /* 右寄せ: 400 - 8 - 190 = 202(左カラム右端198 + gap4) */
+    --col-gap: 4px; /* 左カラムとカレンダーの間隔 */
+    --left-col-width: calc((var(--layout-width) - var(--left-col-offset) - var(--calendar-right) - var(--col-gap)) / 2); /* 等幅190px(通知ダイアログ幅380pxの半分) */
+    --left-col-right: calc(var(--layout-width) - var(--left-col-offset) - var(--left-col-width)); /* 202px: 右カラム190 + 右余白8 + gap4 */
+    --calendar-offset-left: calc(var(--left-col-offset) + var(--left-col-width) + var(--col-gap)); /* 202px: 400 - 202 - 8 = 190px幅を保証 */
     --calendar-offset-top: -136px; /* 左カラム合計144px - 136px = ボタン行上端8pxに揃える */
     /* Deprecated variables (because of their typos). Keeeping them around for backwards compatibility. */
     --hover-tranistion: background 0.15s ease-in-out;
@@ -608,9 +609,12 @@ blankwindow {
     padding: 0;
 }
 
-/* 左カラム(幅190px)の中央に丸ボタン3個を寄せる */
+/* 左カラム(幅190px)の中央に丸ボタン3個を寄せる固定値
+   ボタン3個前提(38px + border 2px + 左右margin 4px = 計136px)。
+   中央寄せの左余白 (190 - 136) / 2 = 27px に左カラム余白8pxを足した35pxから、
+   widget左余白8pxとボタン左margin4pxを引いて margin-left: 23px */
 .widget-menubar.quick > .menu-button-bar > .start {
-    margin-left: 23px; /* (190 - ボタン群約136) / 2 + 左余白調整 */
+    margin-left: 23px;
 }
 
 .widget-menubar.quick > .menu-button-bar > .widget-menubar-container button {
@@ -737,7 +741,7 @@ blankwindow {
 /* ===== カレンダーを右上に配置 ===== */
 /* 左カラム(ボタン行〜スライダー群)の右側に、負のmargin-topで引き上げて重ねる */
 .widget-calendar {
-    /* margin-left は右寄せ計算(layout-width - 右余白 - calendar-width) */
+    /* margin-left は左カラム右端 + gap(残り幅が左カラムと等幅190pxになる) */
     /* 上: 左カラム合計144pxを引き上げてボタン行上端8pxに揃える(外側paddingなし) */
     margin-top: var(--calendar-offset-top);
     margin-right: var(--calendar-right);
@@ -746,7 +750,7 @@ blankwindow {
     padding: 0;
 }
 
-/* 見た目のカレンダー本体(丸角背景)を calendar-width に収める */
+/* 見た目のカレンダー本体(丸角背景)を左カラムと同じ190pxに収める */
 .widget-calendar .calendar-container calendar {
     padding: 2px;
     font-size: 0.65rem;
