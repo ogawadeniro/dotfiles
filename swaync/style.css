@@ -685,15 +685,17 @@ blankwindow {
     background: #cba6f7;
 }
 
-/* GTK既定のスケール最小高さを打ち消し、スライダー行を32pxに収める */
+/* GTK既定のスケール最小高さを打ち消し、スライダー行を32pxに収める
+   アイコンの描画とスライダーが重ならないよう左に余白を確保 */
 .widget-backlight scale {
     min-height: 0;
     padding: 0;
+    margin-left: 8px;
 }
 
-/* スライダーのトラックを少し太く、つまみを小さく */
+/* スライダーのトラックを細く、つまみを小さく */
 .widget-backlight scale trough {
-    min-height: 8px;
+    min-height: 4px;
     border-radius: 9999px; /* 左右の端を完全な半円に */
 }
 
@@ -702,9 +704,9 @@ blankwindow {
 }
 
 .widget-backlight scale slider {
-    min-width: 12px;
-    min-height: 12px;
-    margin: 0;
+    min-width: 10px;
+    min-height: 10px;
+    margin: -3px 0; /* トラック4pxに収めつまみだけ上下に広がる */
     background: #cdd6f4;
     border-radius: 100%;
     box-shadow: none;
@@ -735,22 +737,24 @@ blankwindow {
     border-radius: 9999px;
 }
 
-/* GTK既定のスケール最小高さを打ち消し、スライダー行を32pxに収める */
+/* GTK既定のスケール最小高さを打ち消し、スライダー行を32pxに収める
+   アイコンの描画とスライダーが重ならないよう左に余白を確保 */
 .widget-slider.sunset scale {
     min-height: 0;
     padding: 0;
+    margin-left: 8px;
 }
 
-/* トラックを少し太く、つまみを小さく */
+/* トラックを細く、つまみを小さく */
 .widget-slider.sunset scale trough {
-    min-height: 8px;
+    min-height: 4px;
     border-radius: 9999px;
 }
 
 .widget-slider.sunset scale slider {
-    min-width: 12px;
-    min-height: 12px;
-    margin: 0;
+    min-width: 10px;
+    min-height: 10px;
+    margin: -3px 0; /* トラック4pxに収めつまみだけ上下に広がる */
     background: #cdd6f4;
     border-radius: 100%;
     box-shadow: none;
