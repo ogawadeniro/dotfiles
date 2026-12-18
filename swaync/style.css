@@ -39,14 +39,15 @@
     /* 枠の上下左右パディング(左右と同じ10px) */
     --quick-padding: 10px;
     --slider-padding: 10px;
+    --slider-padding-v: 4px; /* スライダー共通枠の上下パディング(左右より小さく) */
     /* クイックボタン3個を囲う枠の高さ: ボタン40px + 上下パディング10px×2 + 上下border 1px×2 = 62px */
     --quick-frame-height: calc(var(--quick-button-height) + 2 * var(--quick-padding) + 2px);
     /* スライダー2行の共通枠の高さ
-       2行の内容30px×2 + 共有枠線上下2px + 上下パディング10px×2 = 82px */
-    --slider-group-height: calc(var(--slider-height) * 2 - 2px + 2 * var(--slider-padding));
-    /* 左カラム合計: 上余白8 + ボタン枠62 + 下との余白8 + スライダーグループ82 = 160px */
+       2行の内容30px×2 + 共有枠線上下2px + 上下パディング4px×2 = 70px */
+    --slider-group-height: calc(var(--slider-height) * 2 - 2px + 2 * var(--slider-padding-v));
+    /* 左カラム合計: 上余白8 + ボタン枠62 + 下との余白8 + スライダーグループ70 = 148px */
     --left-col-height: calc(8px + var(--quick-frame-height) + 8px + var(--slider-group-height));
-    --calendar-offset-top: calc(8px - var(--left-col-height)); /* -152px: カレンダー上端をボタン枠上端8pxに揃える */
+    --calendar-offset-top: calc(8px - var(--left-col-height)); /* -140px: カレンダー上端をボタン枠上端8pxに揃える */
     /* Deprecated variables (because of their typos). Keeeping them around for backwards compatibility. */
     --hover-tranistion: background 0.15s ease-in-out;
     --group-collapse-tranistion: opacity 400ms ease-in-out;
@@ -680,13 +681,13 @@ blankwindow {
 
 /* 2つのスライダーを囲う共通枠の上段(輝度) */
 /* 左カラムに縦積み(ボタン行の下)。下枠なしで下段と1つの枠に見せる
-   上端に10pxパディング、2行で1つの枠なので下端には余白を入れない */
+   上端に4pxパディング(左右は10px)、2行で1つの枠なので下端には余白を入れない */
 .widget-backlight {
     margin-top: 8px;
     margin-bottom: 0;
     margin-left: var(--left-col-offset);
     margin-right: var(--left-col-right);
-    padding: var(--slider-padding) var(--slider-padding) 0 var(--slider-padding);
+    padding: var(--slider-padding-v) var(--slider-padding) 0 var(--slider-padding);
     min-height: calc(var(--slider-height) - 2px); /* border込みで32px(ボタン40pxより低く) */
     border-radius: calc(var(--slider-height) / 2) calc(var(--slider-height) / 2) 0 0; /* 上角丸16px */
     background: rgba(49, 50, 68, 0.9);
@@ -728,13 +729,13 @@ blankwindow {
 
 /* 2つのスライダーを囲う共通枠の下段(色温度/hyprsunset) */
 /* 上段に密着させ、上枠なしで1つの枠に見せる
-   上端は余白なし(上段が余白を持つ)、共通枠の下端に10pxパディング */
+   上端は余白なし(上段が余白を持つ)、共通枠の下端に4pxパディング(左右は10px) */
 .widget-slider.sunset {
     margin-top: 0;
     margin-bottom: 0;
     margin-left: var(--left-col-offset); /* 輝度スライダーと同じ左端 */
     margin-right: var(--left-col-right); /* 輝度スライダーと同じ幅 */
-    padding: 0 var(--slider-padding) var(--slider-padding) var(--slider-padding);
+    padding: 0 var(--slider-padding) var(--slider-padding-v) var(--slider-padding);
     min-height: calc(var(--slider-height) - 2px); /* border込みで32px */
     border-radius: 0 0 calc(var(--slider-height) / 2) calc(var(--slider-height) / 2); /* 下角丸16px */
     background: rgba(49, 50, 68, 0.9);
@@ -781,7 +782,7 @@ blankwindow {
 /* 左カラム(ボタン行〜スライダー群)の右側に、負のmargin-topで引き上げて重ねる */
 .widget-calendar {
     /* margin-left は左カラム右端 + gap(残り幅が左カラムと等幅190pxになる) */
-    /* 上: 左カラム合計(--left-col-height 160px)を引き上げてボタン枠上端8pxに揃える(外側paddingなし) */
+    /* 上: 左カラム合計(--left-col-height 148px)を引き上げてボタン枠上端8pxに揃える(外側paddingなし) */
     margin-top: var(--calendar-offset-top);
     margin-right: var(--calendar-right);
     margin-bottom: 8px;
