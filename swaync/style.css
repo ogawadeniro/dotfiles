@@ -36,12 +36,14 @@
     --quick-button-size: 38px; /* ボタン本体(枠を除く) */
     --quick-button-height: calc(var(--quick-button-size) + 2px);
     --slider-height: 32px;
+    /* クイックボタン3個を囲う枠の高さ: ボタン40px + 上下border 1px×2 = 42px */
+    --quick-frame-height: calc(var(--quick-button-height) + 2px);
     /* スライダー2行の共通枠の高さ
        上段は下枠なし31px + 下段は上枠なし31px = 62px(間の枠線を共有) */
     --slider-group-height: calc(var(--slider-height) * 2 - 2px);
-    /* 左カラム合計: 上余白8 + ボタン40 + 上との隙間8 + スライダーグループ62 = 118px */
-    --left-col-height: calc(8px + var(--quick-button-height) + 8px + var(--slider-group-height));
-    --calendar-offset-top: calc(8px - var(--left-col-height)); /* -110px: カレンダー上端をボタン行上端8pxに揃える */
+    /* 左カラム合計: 上余白8 + ボタン枠42 + 下との余白8 + スライダーグループ62 = 120px */
+    --left-col-height: calc(8px + var(--quick-frame-height) + 8px + var(--slider-group-height));
+    --calendar-offset-top: calc(8px - var(--left-col-height)); /* -112px: カレンダー上端をボタン枠上端8pxに揃える */
     /* Deprecated variables (because of their typos). Keeeping them around for backwards compatibility. */
     --hover-tranistion: background 0.15s ease-in-out;
     --group-collapse-tranistion: opacity 400ms ease-in-out;
@@ -615,13 +617,17 @@ blankwindow {
 
 /* ===== クイック設定の丸アイコンボタン ===== */
 /* menubar#quick ウィジェットを丸ボタンの横並びとして使う */
+/* クイックボタン3個を囲う角丸枠(スライダーとは別枠、幅190pxはスライダーと同じ) */
 .widget-menubar.quick {
-    margin: 8px 8px 0 8px;
-    padding: 0;
+    margin: 8px var(--left-col-right) 0 var(--left-col-offset); /* 左8px/右202pxで幅190pxに制限 */
+    padding: 0 10px; /* 枠内の左右余白をスライダーと揃える */
+    border: 1px solid var(--noti-border-color);
+    border-radius: calc(var(--quick-button-height) / 2); /* 角丸20px */
+    background: rgba(49, 50, 68, 0.9);
 }
 
-/* 丸ボタン3個を左カラム(幅190px)の左端に左詰めし、8px間隔で均等配置する
-   ボタン3個前提(各40px×3 + 間隔8px×2 = 計136px)で、左端は左カラム左端(x=8)に揃える */
+/* 丸ボタン3個を枠内(padding 10pxの左端)から左詰めし、8px間隔で均等配置する
+   ボタン3個前提(各40px×3 + 間隔8px×2 = 計136px)で、枠内幅168pxに収まる */
 .widget-menubar.quick > .menu-button-bar > .start {
     margin-left: 0;
 }
@@ -770,7 +776,7 @@ blankwindow {
 /* 左カラム(ボタン行〜スライダー群)の右側に、負のmargin-topで引き上げて重ねる */
 .widget-calendar {
     /* margin-left は左カラム右端 + gap(残り幅が左カラムと等幅190pxになる) */
-    /* 上: 左カラム合計(--left-col-height 118px)を引き上げてボタン行上端8pxに揃える(外側paddingなし) */
+    /* 上: 左カラム合計(--left-col-height 120px)を引き上げてボタン枠上端8pxに揃える(外側paddingなし) */
     margin-top: var(--calendar-offset-top);
     margin-right: var(--calendar-right);
     margin-bottom: 8px;
