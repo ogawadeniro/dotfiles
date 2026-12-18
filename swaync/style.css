@@ -679,7 +679,7 @@ blankwindow {
 .widget-slider.sunset {
     margin-top: -32px; /* backlightの下の40px空きに収める */
     margin-bottom: 0;
-    margin-left: 8px;
+    margin-left: 192px; /* 右寄せ（輝度スライダーと同じ幅にする） */
     margin-right: 8px;
     padding: 0 10px;
     min-height: 38px;
