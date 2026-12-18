@@ -25,9 +25,9 @@
     --layout-width: 480px; /* config.json の control-center-width と揃える */
     --left-col-offset: 20px; /* 左カラムの左端(ボタン群の視覚的左端) */
     --left-col-width: 136px; /* 左カラム(ボタン行・スライダー)の幅 */
-    --left-col-right: 324px; /* 右マージン: layout-width 480 - offset 20 - width 136 */
+    --left-col-right: calc(var(--layout-width) - var(--left-col-offset) - var(--left-col-width)); /* 右マージン */
     --left-col-gap: 8px; /* 左カラムとカレンダーの余白 */
-    --calendar-offset-left: 164px; /* カレンダー左マージン: 左カラム右端(20+136=156) + 余白8 */
+    --calendar-offset-left: calc(var(--left-col-offset) + var(--left-col-width) + var(--left-col-gap)); /* カレンダー左マージン */
     --calendar-offset-top: -148px; /* 左カラム合計144pxを基準にボタン行上端へ揃える(144 - 148 + calendar padding 12 = ボタン行上端8) */
     /* Deprecated variables (because of their typos). Keeeping them around for backwards compatibility. */
     --hover-tranistion: background 0.15s ease-in-out;
