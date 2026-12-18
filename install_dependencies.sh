@@ -619,7 +619,12 @@ verify_all() {
         need_cmd "hyprpaper" hyprpaper
         need_cmd "hyprlock" hyprlock
         need_cmd "hypridle" hypridle
-        need_cmd "hyprsunset" hyprsunset
+        # hyprsunsetはArchのパッケージで入れているため、Ubuntu/Debianでは任意扱い
+        if [ "$DISTRO" = "arch" ]; then
+            need_cmd "hyprsunset" hyprsunset
+        else
+            need_optional_cmd "hyprsunset" hyprsunset
+        fi
         need_cmd "hyprshutdown" hyprshutdown
         need_cmd "waybar" waybar
         need_cmd "wlogout" wlogout

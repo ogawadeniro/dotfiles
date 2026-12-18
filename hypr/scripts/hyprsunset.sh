@@ -18,7 +18,7 @@ usage() {
 }
 
 # python3 の Unix ソケットで hyprsunset にコマンドを送る
-# 応答を出力し、接続失敗やタイムアウト時は終了コード1で返す
+# 応答を1回だけ読んで出力し、接続失敗やタイムアウト時は終了コード1で返す
 send_ipc() {
     python3 - "$SOCKET_PATH" "$1" <<'PY'
 import socket
@@ -31,19 +31,12 @@ try:
         s.settimeout(1.0)
         s.connect(sock_path)
         s.sendall(command.encode())
-        # 応答が返らない場合もあるため、タイムアウトまで読めた分だけ使う
-        chunks = []
-        while True:
-            try:
-                data = s.recv(4096)
-            except socket.timeout:
-                break
-            if not data:
-                break
-            chunks.append(data)
-        sys.stdout.write(b"".join(chunks).decode(errors="ignore").strip())
+        # hyprsunsetは応答後も接続を閉じないため、1回だけ読んで終了する
+        # (接続を閉じる前にサーバが書き込むとSIGPIPEになるのでsetでも読む)
+        data = s.recv(4096)
+        sys.stdout.write(data.decode(errors="ignore").strip())
 except OSError:
-    # ソケットが無い・接続できない場合は失敗扱い
+    # ソケットが無い・接続できない・応答がタイムアウトした場合は失敗扱い
     sys.exit(1)
 PY
 }
@@ -68,8 +61,9 @@ set)
         usage
         exit 2
     fi
-    # swaync は double で値を渡してくるので四捨五入で整数にしてから送る
-    rounded="$(python3 -c 'import sys; print(round(float(sys.argv[1])))' "$value")"
+    # swaync は double で値を渡してくるので四捨五入で整数にし、
+    # hyprsunset の許容範囲(1000〜20000)にクランプしてから送る
+    rounded="$(python3 -c 'import sys; v = round(float(sys.argv[1])); print(max(1000, min(20000, v)))' "$value")"
     # 設定変更は応答不要。接続失敗時は静かに終了する
     send_ipc "temperature $rounded" >/dev/null 2>&1 || true
     ;;
