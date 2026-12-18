@@ -26,7 +26,6 @@
     --left-col-offset: 20px; /* 左カラムの左端(ボタン群の視覚的左端) */
     --left-col-width: 136px; /* 左カラム(ボタン行・スライダー)の幅 */
     --left-col-right: calc(var(--layout-width) - var(--left-col-offset) - var(--left-col-width)); /* 右マージン */
-    --left-col-gap: 8px; /* 左カラムとカレンダーの余白 */
     --calendar-width: 190px; /* 通知ダイアログ幅(380px)の半分 */
     --calendar-right: 8px; /* カレンダーの右余白 */
     --calendar-offset-left: calc(var(--layout-width) - var(--calendar-right) - var(--calendar-width)); /* 右寄せ: 480 - 8 - 190 = 282 */
