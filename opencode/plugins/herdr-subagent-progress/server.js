@@ -39,9 +39,18 @@ const shared = (globalThis[GLOBAL_KEY] ??= {
 
 const STATE_ORDER = { blocked: 0, working: 1 };
 
+// 同一モジュールインスタンス内で setup が複数回呼ばれたとき、前回の購読を止めるためのコントローラ
+let activeController = null;
+
+// 同一ミリ秒に別プロセスが報告しても seq が重複しにくいよう、プロセスごとの乱数オフセット(1〜999)を足す
+const SEQ_PROCESS_OFFSET = Math.floor(Math.random() * 999) + 1;
+
 function nextSeq() {
-    // 長時間稼働しても他プロセスの seq に負けないよう、現在時刻(ms×1000)基準で単調増加にする
-    shared.reportSeq = Math.max(shared.reportSeq + 1, Date.now() * 1000);
+    // 現在時刻(ms×1000)基準で単調増加にし、長時間稼働後も他プロセスの seq に負けないようにする
+    shared.reportSeq = Math.max(
+        shared.reportSeq + 1,
+        Date.now() * 1000 + SEQ_PROCESS_OFFSET,
+    );
     return shared.reportSeq;
 }
 
@@ -228,8 +237,12 @@ export default {
 
         // 各インスタンスが独立して購読する。イベントはサーバー全体に流れ、
         // 重複処理は shared.children の Map と lastReported の dedupe で冪等なので
-        // 複数購読が同時に存在しても問題ない
+        // 複数購読が同時に存在しても問題ない。
+        // モジュールスコープはインスタンスごとに独立しているため、
+        // 別ロケーションのインスタンス同士は互いに影響しない
+        activeController?.abort();
         const controller = new AbortController();
+        activeController = controller;
 
         void (async () => {
             try {
@@ -246,7 +259,8 @@ export default {
         })();
 
         return () => {
-            // 自分の購読だけを止める（他インスタンスの購読は止めない）
+            // 自分の購読だけを止める（後続の setup が張った購読は止めない）
+            if (activeController === controller) activeController = null;
             controller.abort();
         };
     },
