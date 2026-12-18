@@ -53,6 +53,7 @@
         }
     },
     "widgets": [
+        "calendar",
         "title",
         "menubar#quick",
         "backlight",
@@ -96,6 +97,13 @@
             "text": "Notifications",
             "clear-all-button": true,
             "button-text": "Clear All"
+        },
+        "calendar": {
+            "show-day-label": true,
+            "show-date-label": true,
+            "show-heading": true,
+            "show-day-names": true,
+            "show-week-numbers": false
         },
         "backlight": {
             "label": "󰃠",
