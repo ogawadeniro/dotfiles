@@ -681,7 +681,7 @@ blankwindow {
 
 /* 3個目: DND(月) */
 .widget-menubar.quick button:last-child label {
-    padding: 0 3.15px 0 0; /* アイコン縮小(36/40)に合わせて比率0.9で調整 */
+    padding: 0 5.8px 0 0; /* 比率0.9の3.15pxから月グリフの描画中心を円の中心に合わせて拡張 */
     margin: 0;
 }
 
