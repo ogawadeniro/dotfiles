@@ -21,7 +21,12 @@ zcompdump="${XDG_CACHE_HOME}/zsh/zcompdump-${ZSH_VERSION}"
 mkdir -p "${zcompdump:h}"
 
 # 24時間以内のダンプがあればセキュリティチェックをスキップして起動を速くする
-if [[ -n ${zcompdump}(#qN.mh+24) ]]; then
+# NOTE: (#q...) の glob qualifier は EXTENDED_GLOB が必要なので関数内で一時的に有効化
+_zcompdump_fresh() {
+    setopt localoptions extendedglob
+    [[ -n ${1}(#qN.mh-24) ]]
+}
+if _zcompdump_fresh "$zcompdump"; then
     compinit -C -d "$zcompdump"
 else
     compinit -d "$zcompdump"
