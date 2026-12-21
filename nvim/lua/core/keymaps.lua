@@ -335,7 +335,7 @@ local function open_link_destination(dest)
 
     -- %XX をデコードし、~ や環境変数は vim.fs.normalize で展開する
     -- （vim.fn.expand はグロブも展開してしまうので使わない）
-    local ok_decode, decoded = pcall(vim.uri_decode, path)
+    local ok_decode, decoded = pcall(vim.uri.decode, path)
     if ok_decode then
         path = decoded
     end
