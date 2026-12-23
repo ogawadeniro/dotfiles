@@ -19,7 +19,10 @@ typeset -U path PATH
 # -- PATH
 # ユーザローカルのバイナリやスクリプトのパス設定
 export PATH="$HOME/.local/bin:$PATH"
-[[ -d "$HOME/.opencode/bin" ]] && export PATH="$HOME/.opencode/bin:$PATH"
+# opencode のパスがあれば追加
+if [[ -d "$HOME/.opencode/bin" ]]; then
+    export PATH="$HOME/.opencode/bin:$PATH"
+fi
 
 # -- 秘密情報（dotfiles 管理外）
 # ~/work/scripts/*_env.sh を読み込む（ファイルは chmod 600 にしておく）
