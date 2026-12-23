@@ -131,7 +131,7 @@
       "src": "https://github.com/petertriho/nvim-scrollbar"
     },
     "nvim-translator": {
-      "rev": "d8cea9bca76900fa1af918e7fb37a37963648f18",
+      "rev": "eda8ebbce5aaed1895ae30685aa9e98018422027",
       "src": "https://github.com/ogawadeniro/nvim-translator"
     },
     "nvim-tree.lua": {
