@@ -4,5 +4,5 @@ vim.pack.add({
 })
 
 require("rfc-browser").setup({
-    show_footer = false,
+    show_footer = true,
 })
