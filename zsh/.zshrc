@@ -121,8 +121,10 @@ if [ -z "$SSH_AUTH_SOCK" ]; then
     export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket"
 fi
 
-# GPG の pinentry が使う TTY を設定
-export GPG_TTY=$(tty 2>/dev/null)
+# GPG の pinentry が使う TTY を設定（端末がある時のみ）
+if [[ -t 0 ]]; then
+    export GPG_TTY=$(tty)
+fi
 
 # herdr の環境変数（ファイルが存在する場合のみ読み込む）
 # NOTE: 以前は ~/.local/share/../bin/env という回りくどいパスだったので整理
