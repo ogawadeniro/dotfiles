@@ -28,7 +28,7 @@ require("mason-lspconfig").setup({
         "lemminx",       -- xml
         "marksman",      -- markdown
         "yamlls",        -- yaml
-        "taplo",         -- toml
+        "tombi",         -- toml
         -- tool系
         "neocmake",      -- cmake (neocmakelsp)
         "autotools_ls",  -- makefile
@@ -184,7 +184,7 @@ local server_opts = {
     -- yaml
     yamlls = {},
     -- toml
-    taplo = {},
+    tombi = {},
     -- ツール系
     -- docker
     dockerls = {},
