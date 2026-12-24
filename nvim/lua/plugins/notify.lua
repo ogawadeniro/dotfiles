@@ -13,7 +13,7 @@ notify.setup({
         WARN = icons.status.warn.icon,
     },
     --stages = "fade",
-    top_down = true,
+    top_down = false,
     background_colour = "#000000", -- 背景透過したときにこれがないと怒られる
 })
 
