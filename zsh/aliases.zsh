@@ -33,7 +33,6 @@ alias glgo="git log --graph --oneline --decorate --all"
 
 # 他
 alias vim="nvim"
-# grep は GNU grep のまま色付けだけ有効化（rg への alias は grep -r 等のオプションを壊すため）
 alias grep='grep --color=auto'
 alias diff='diff --color=auto'
 alias df='df -h'
