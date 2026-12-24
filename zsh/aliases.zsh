@@ -1,8 +1,9 @@
 # == ezaでlsをいいかんじにする
 alias ls="eza --icons"
-alias ll="ls -l --icons --git"
-alias la="ls -la --icons --git"
+alias ll="eza -l --icons --git"
+alias la="eza -la --icons --git"
 alias tree="eza --tree --icons"
+alias list="/usr/bin/ls -lh --color=auto"
 
 # ==コマンド名短縮
 # fd
