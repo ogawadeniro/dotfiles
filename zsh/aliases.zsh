@@ -24,9 +24,9 @@ rm_wrap() {
 
     # -r / -f / -- などのオプションを解釈し、実体パスだけを対象にする
     for arg in "$@"; do
-        if (( ! end_opts )) && [[ $arg == -- ]]; then
+        if ((!end_opts)) && [[ $arg == -- ]]; then
             end_opts=1
-        elif (( ! end_opts )) && [[ $arg == -?* ]]; then
+        elif ((!end_opts)) && [[ $arg == -?* ]]; then
             continue
         else
             targets+=("$arg")
@@ -61,6 +61,18 @@ rm_wrap() {
 alias rm=rm_wrap
 alias rmv=/usr/bin/rm
 
+# git
+# add
+alias ga="git add"
+# commit
+alias gc="git commit"
+# status
+alias gssb="git status --short --branch"
+# branch
+alias gbn="git branch --no-merged"
+# log
+alias glgo="git log --graph --oneline --decorate --all"
+
 # 他
 alias vim="nvim"
 # grep は GNU grep のまま色付けだけ有効化（rg への alias は grep -r 等のオプションを壊すため）
@@ -68,4 +80,3 @@ alias grep='grep --color=auto'
 alias diff='diff --color=auto'
 alias df='df -h'
 alias dot="cd ${HOME}/.dotfiles && nvim"
-alias glog=git log --oneline --all --decorate -15 -p
