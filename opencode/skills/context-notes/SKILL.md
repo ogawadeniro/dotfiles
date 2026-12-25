@@ -100,13 +100,15 @@ description: 現在のコード仕様や作業状態をリポジトリ内のノ�
 
 `references/templates.md` の雛形に沿って書き、`spec` の `updated`（YYYY-MM-DD）と `commit`（コードを確認した時点の HEAD 短縮 SHA。ノートのコミット前でよい）を埋める。
 
+書いた内容と `AGENTS.md` 系（リポジトリ直下の `AGENTS.md`・`opencode/AGENTS.md` などの関連ファイル）を照合し、同じ仕様・詳細が書かれていれば参照だけに置き換える（エージェント運用ルール自体は変更しない）。
+
 ### Step 5: INDEX を更新する
 
 spec の作成・更新・削除時のみ INDEX を更新し、追加・更新・削除を反映して要約を最新化する。handoff では INDEX を更新しない。
 
 ### Step 6: コミットする
 
-`git-commit` スキルに従ってコミットする。`spec` と `INDEX.md` を同じコミットに含める。`handoff` は gitignore 対象なのでコミットしない。
+`git-commit` スキルに従ってコミットする。`spec` と `INDEX.md` を同じコミットに含める。`AGENTS.md` 系を整理した場合は同じコミットに含める。`handoff` は gitignore 対象なのでコミットしない。
 
 ## handoff の完了時
 
