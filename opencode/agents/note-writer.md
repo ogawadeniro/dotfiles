@@ -27,10 +27,10 @@ permissions:
     resource: "git show *"
     effect: allow
   - action: shell
-    resource: "git add *"
+    resource: "git add .opencode/notes*"
     effect: allow
   - action: shell
-    resource: "git commit *"
+    resource: "git commit -m *"
     effect: allow
   - action: shell
     resource: "git rev-parse *"
@@ -41,6 +41,9 @@ permissions:
   # allow の後に置く（最後マッチ優先）
   - action: shell
     resource: "git commit --amend*"
+    effect: deny
+  - action: shell
+    resource: "git commit --no-verify*"
     effect: deny
   # ユーザーへの確認は親の役割。子は不明点をレポートで返す
   - action: question
@@ -64,7 +67,8 @@ permissions:
 - 書式と手順は必ず `skill` ツールで `context-notes` スキルを読み込んで従う
 - コミット時は `git-commit` スキルに従う
 - 編集できるのは `.opencode/notes/` 配下だけ
-- git は `status` / `diff` / `log` / `show` / `add` / `commit` / `rev-parse` / `branch --show-current` のみ許可されている
+- 前提の `.opencode/notes/` や `INDEX.md` が存在しない場合は新規作成してよい（INDEX が無い状態はノートなしとして扱う）
+- git は `status` / `diff` / `log` / `show` / `add .opencode/notes*` / `commit -m` / `rev-parse` / `branch --show-current` のみ許可されている
 
 ## 進め方
 
