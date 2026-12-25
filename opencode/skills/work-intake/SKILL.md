@@ -82,7 +82,7 @@ git操作の許可不要・許可制は `git` スキルの正規リストに従�
 
 コード・設定・ドキュメントなどを変更した作業が完了したら、ユーザーの指示を待たずに `.opencode/notes/INDEX.md` で関連する spec を、`.opencode/notes/handoff/` で進行中の作業を確認する。
 関連する spec の修正・更新が必要なら `note-writer` サブエージェントに委譲して必ず更新する（詳細は `context-notes` スキルに従う）。
-該当する handoff があれば完了処理して削除する（詳細は `context-notes` スキルに従う）。
+該当する handoff があれば `note-writer` サブエージェントに委譲して完了処理・削除する（詳細は `context-notes` スキルに従う）。
 関連するノートが無く、新規ノートも不要なら何もしない。
 
 ### Step 8: 追加依頼のたびに再判定
