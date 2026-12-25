@@ -10,8 +10,7 @@
 - ファイルを編集する前に `work-intake` スキルに従う（ブランチは `git-branch`、コミットは `git-commit`）
 - 実装は `delegate-implementation` スキルに従い `implementer` サブエージェントへ委譲する
 - git操作のルールは `git` スキルを参照すること
-- 作業を再開するときは `.opencode/notes/INDEX.md`（spec の索引）と `.opencode/notes/handoff/`（進行中の作業）を確認し、関連するノートだけ読むこと（`context-notes` スキル）
-- コード・設定・ドキュメントなどを変更する作業の完了後は、関連するノートの修正・更新が必要かを `.opencode/notes/INDEX.md` と `.opencode/notes/handoff/` で確認し、必要なら `note-writer` サブエージェント（`context-notes` スキル）で必ず更新すること（ユーザーの指示を待たない）
+- コンテキストノート（`.opencode/notes/`）の参照・更新は `context-notes` スキルに従うこと（入口は `.opencode/notes/INDEX.md`）
 
 ## コード生成
 
