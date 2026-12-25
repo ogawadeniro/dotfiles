@@ -34,6 +34,13 @@ description: 現在のコード仕様や作業状態をリポジトリ内のノ�
 
 存在する `handoff` は常に `status: active`（完了時はファイルごと削除）。
 
+## AGENTS.md との棲み分け
+
+- プロジェクトの仕様・詳細はコンテキストノートに書き、`AGENTS.md` には詳細を書かずコンテキストノートの参照だけを書く（同じ内容を重複させない）
+- ノートに `AGENTS.md` のエージェント運用ルール（言語・開発方針など）を書かない（逆方向の重複も禁止）
+- ノートの作成・更新時に `AGENTS.md`（リポジトリ直下のもの、および `opencode/AGENTS.md` などの関連ファイル）を確認し、ノートと同じ仕様・詳細が書かれていたら `AGENTS.md` 側を参照だけに置き換える
+- `note-writer` はこの整理も自分で行う（対象は `.opencode/notes/` と `AGENTS.md` 系ファイルのみ）
+
 ## 保存先
 
 `spec/` と `INDEX.md` はリポジトリ内に置きコミット対象とする。`handoff/` は gitignore 対象（ローカル管理、コミットしない）とし、プロジェクトの `.gitignore` に `.opencode/notes/handoff/` を追加する。
