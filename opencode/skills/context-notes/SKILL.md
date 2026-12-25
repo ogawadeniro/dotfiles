@@ -111,7 +111,7 @@ spec の作成・更新・削除時のみ INDEX を更新し、追加・更新�
 
 - 作業を再開するときは、まず `.opencode/notes/INDEX.md` だけを読む（spec の索引）
 - 関連する行のノートだけを開く。フォルダを走査したり全 spec を読んだりしない
-- 進行中の作業は `.opencode/notes/handoff/` のファイル一覧で確認し、あれば読む（gitignore 対象なので手元に存在するもの＝進行中）
+- 進行中の作業は `.opencode/notes/handoff/` のファイル一覧で確認し、`branch` が現在のブランチと一致するものを読む（handoff は gitignore 対象のローカル管理なので、別ブランチのものも残りうる）
 - INDEX が存在しない場合は spec なしとして扱う（handoff はディレクトリで確認する）
 
 ## 注意

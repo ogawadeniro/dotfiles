@@ -26,8 +26,12 @@ permissions:
   - action: shell
     resource: "git show *"
     effect: allow
+  # handoff はコミットしないため、add の許可は INDEX.md と spec 配下に限定する
   - action: shell
-    resource: "git add .opencode/notes*"
+    resource: "git add .opencode/notes/INDEX.md*"
+    effect: allow
+  - action: shell
+    resource: "git add .opencode/notes/spec*"
     effect: allow
   - action: shell
     resource: "git commit -m *"
@@ -70,8 +74,8 @@ permissions:
 - 書式と手順は必ず `skill` ツールで `context-notes` スキルを読み込んで従う
 - コミット時は `git-commit` スキルに従う
 - 編集できるのは `.opencode/notes/` 配下だけ
-- 前提の `.opencode/notes/` や `INDEX.md` が存在しない場合は新規作成してよい（INDEX が無い状態はノートなしとして扱う）
-- git は `status` / `diff` / `log` / `show` / `add .opencode/notes*` / `commit -m` / `rev-parse` / `branch --show-current` のみ許可されている
+- 前提の `.opencode/notes/` や `INDEX.md` が存在しない場合は新規作成してよい（INDEX が無い状態は spec なしとして扱い、handoff はディレクトリで確認する）
+- git は `status` / `diff` / `log` / `show` / `add .opencode/notes/INDEX.md*` / `add .opencode/notes/spec*` / `commit -m` / `rev-parse` / `branch --show-current` のみ許可されている
 
 ## 進め方
 
