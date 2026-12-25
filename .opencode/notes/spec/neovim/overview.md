@@ -2,7 +2,7 @@
 topic: overview
 kind: spec
 updated: 2026-12-25
-commit: d6373ed
+commit: 6959dd4
 ---
 
 # neovim
@@ -30,7 +30,7 @@ commit: d6373ed
   - `highlight.lua`: `nvim-treesitter`（main）のパーサ一覧を `install_parsers` で自動インストール、`own_parsers = { "openscad" }`、`ft_parser_compat`（sh→bash, jsonc→json, typescriptreact→tsx）。`FileType` で `vim.treesitter.start()`、`LspAttach` でセマンティックハイライト無効化。`PackChanged` の update 時に `TSUpdate`。
   - 個別ファイル: `completion.lua`（blink.cmp + LuaSnip + friendly-snippets、キーマップは `preset="none"`）、`rust.lua`（rustaceanvim + nvim-dap/dap-ui + crates.nvim、Cargo.toml 用の `<leader>c*` マップ）、`typescript.lua`（typescript-tools.nvim、ts/tsx を shiftwidth/tabstop=2）、`lsp_signature.lua`（lsp_signature.nvim）。
 - プラグイン（`nvim/lua/plugins/`）:
-  - `bufctl.lua`: `nvim-bufctl`（`notifications=false`, `window.position="bottom-left"`）。バッファ管理 UI。
+  - `bufctl.lua`: `nvim-bufctl` を `vim.pack.add` し、`require("bufctl").setup({ notifications = false, window = { position = "bottom-left" } })` だけで設定するバッファ管理 UI。
   - `bufferline.lua`: bufferline.nvim（`indicator.style="icon"`, `diagnostics="nvim_lsp"`, NvimTree オフセット）、`BufferLineFill` を `StatusLineNC` にリンク。
   - `filer.lua`: nvim-tree.lua + nvim-web-devicons、image.nvim（backend=kitty, processor=magick_cli, markdown 連携）、mini.files。`<Leader>e` で NvimTreeFocus、`<Leader>E` で mini.files。
   - `dashboard.lua`: dashboard-nvim（header アート、shortcut で `PackUpdate`/Telescope/enew/q、packages 表示）。
@@ -46,3 +46,5 @@ commit: d6373ed
 ## 注釈（現在の仕様ではない情報）
 
 > [!NOTE] 経緯: 以前の `AGENTS.md` は `PackUpdate` の定義場所を `lua/core/pack.lua`、LSP キーを `g` 接頭辞と書いていたが、現在は `core/commands.lua` に定義があり、LSP キーは `<leader>L` 接頭辞（ホバーのみ `K`）になっている。
+
+> [!NOTE] 経緯: 以前の `AGENTS.md` にあった nvim-bufctl の内部仕様（extmark の優先度、`matchadd` の注意、`winhighlight` と `guicursor` の復元）は外部プラグイン側の実装であり、このリポジトリの設定には含まれない。`nvim/lua/plugins/bufctl.lua` は `vim.pack.add` と `setup` のみの薄い設定になっている。

@@ -2,7 +2,7 @@
 topic: overview
 kind: spec
 updated: 2026-12-25
-commit: d6373ed
+commit: 6959dd4
 ---
 
 # tmux
@@ -22,7 +22,7 @@ commit: d6373ed
   - `prefix m`/`M` で別ウィンドウへ `move-pane -h`/`-v`（ウィンドウ番号入力）、`prefix R` で `select-layout -n`。
 - `tmux/status.conf`: ステータスバーは上（`status-position top`）、更新間隔1秒。`status-left` は空で初期化し、`status-left` にセッション名（`#S`、prefix 中は `@palet_ng` 色）を追加。`window-status-current-format`/`window-status-format` を個別定義し、`status-right` に cwd・git ブランチ・`pane_current_command`・時刻 `%H:%M`。背景透過は有効化していない（コメントアウト）。
 - `tmux/palet.conf`: `@palet_*` 変数で Catppuccin 系の色を定義（rosewater〜lavender、mono00〜07、blue00〜07、bg `#11111b`、fg `#cdd6f4`、severity 色 `info`/`ok`/`warn`/`ng`）、ペインボーダー色（`pane-active-border-style` = blue00、`pane-border-style` = blue07）。
-- 依存: tmux, git（プラグイン取得用）, wl-clipboard（Linux の `wl-copy`）。
+- 依存: tmux, wl-clipboard（Linux の `wl-copy`、無ければ `pbcopy`）。`tmux.conf` にコメントで残る catppuccin の手動 clone 手順を使う場合のみ git が必要。
 
 ## 注釈（現在の仕様ではない情報）
 

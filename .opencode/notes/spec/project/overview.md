@@ -2,7 +2,7 @@
 topic: overview
 kind: spec
 updated: 2026-12-25
-commit: d6373ed
+commit: 6959dd4
 ---
 
 # project
@@ -10,8 +10,8 @@ commit: d6373ed
 ## 現在の仕様
 
 - リポジトリは rogawa 個人用の dotfiles（zsh, nvim, tmux, ghostty, kitty, fastfetch, fontconfig, git, opencode, herdr, hypr, waybar, wlogout, swaync, greetd, environment.d）を一括管理する。`README.md` に各ツールの依存外部ツールと手動セットアップ手順がある。
-- インストール用スクリプトは `install.sh` と `install_dependencies.sh` の2本。`ubuntu_install.sh` / `arch_install.sh` は存在しない。
-- `install.sh`: `create_link <target> <link>` でシンボリックリンクを作る。既存の実体があれば `<link>_bk` へバックアップし、`_bk` が既にある場合は中断する。
+- インストール用スクリプトは `install.sh` と `install_dependencies.sh` の2本。
+- `install.sh` の `create_link <target> <link>`: 既存の実体があれば `<link>_bk` へバックアップし、`_bk` が既にある場合は警告を表示してそのリンクの作成をスキップし、続行する（バックアップの移動に失敗した場合と symlink 作成に失敗した場合は `exit 1`）。
   - `install_common` が作るリンク（`$HOME/.dotfiles/<dir>` → `$HOME/.config/<dir>`）: `ghostty`, `kitty`, `zsh`, `nvim`, `tmux`, `herdr`, `fontconfig`, `opencode`, `fastfetch`, `environment.d`。ファイルは `git/.gitconfig` → `~/.gitconfig`、`git/.git_commit_template` → `~/.git_commit_template`。
   - `/etc/os-release` の `ID` で分岐し、`arch` のときだけ `install_arch` が `waybar`, `hypr`, `wlogout`, `swaync` のリンクを追加する。`ubuntu` の `install_ubuntu` は空。
   - `greetd/` は symlink 対象外で、`greetd/install.sh` を `sudo` で実行して `/etc/greetd` に配置する。
@@ -28,4 +28,4 @@ commit: d6373ed
 
 ## 注釈（現在の仕様ではない情報）
 
-> [!NOTE] 経緯: 以前の `AGENTS.md` はインストール方法を `ubuntu_install.sh` / `arch_install.sh` と書いていたが、現在は配布物・OS 判別を `install.sh` に統合している。
+> [!NOTE] 経緯: 以前の `AGENTS.md` はインストール方法を `ubuntu_install.sh` / `arch_install.sh` と書いていたが、それらのスクリプトは存在せず、現在は配布物・OS 判別を `install.sh` に統合している。

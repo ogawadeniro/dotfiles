@@ -2,7 +2,7 @@
 topic: overview
 kind: spec
 updated: 2026-12-25
-commit: d6373ed
+commit: 6959dd4
 ---
 
 # zsh
@@ -39,7 +39,7 @@ commit: d6373ed
 - `zsh/completions.zsh`: `compinit` より前に `_zplugin_load zsh-users zsh-completions` と `fpath=("${ZDOTDIR}/completions" $fpath)` を行う。zcompdump は `${XDG_CACHE_HOME}/zsh/zcompdump-${ZSH_VERSION}` に置き、24時間以内なら `compinit -C` で起動短縮。`matcher-list` で大文字小文字無視、`completer _complete _approximate`、`file-patterns '%p(D) %p'`、`ignored-patterns '.git' 'node_modules'`、`compdef eza=ls`。`ZSH_AUTOSUGGEST_STRATEGY=(history completion)`、`ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=#6c7086'` を設定してから `_zplugin_load zsh-users zsh-autosuggestions`。
 - `zsh/fzf-keybind.zsh`: `fzf --zsh` を source（Arch では examples 配下が無いため）、`FZF_DEFAULT_COMMAND` に fd を使う、`FZF_DEFAULT_OPTS`（Catppuccin Mocha 配色・`--height 40%`）、`FZF_CTRL_T_OPTS`（bat プレビュー）、`FZF_ALT_C_OPTS`（eza プレビュー）。`fzf-select-history` と `fzf-cdr` を `zle -N` で登録。
 - `zsh/prompt.zsh`: oh-my-zsh 非依存の Pure zsh + `vcs_info`。`prompt_header`、`virtualenv_info`（Conda / VirtualEnv）、`box_name`（`~/.box-name` でホスト名エイリアス）、`prompt_char`、`clock_info`、`git_clean`、`git_ahead_behind`（`↑`/`↓`）。`precmd` フックに `vcs_info` を登録し、`PROMPT` は2行、`RPROMPT` に時計。
-- `zsh/aliases.zsh`: `ls`/`ll`/`la`/`tree` は eza、`list` は `/usr/bin/ls -lh --color=auto`、`fdfind`→`fd` と `batcat`→`bat` のエイリアス（存在時）、`rm="trash-put"` と `rmv=/usr/bin/rm`、git 系（`ga`, `gc`, `gssb`, `gbn`, `glgo`）、`vim=nvim`、`grep`/`diff` の色付き、`df -h`、`dot="cd ${HOME}/.dotfiles && nvim"`。
+- `zsh/aliases.zsh`: `ls`/`ll`/`la`/`tree` は eza、`list` は `/usr/bin/ls -lh --color=auto`、`fd`→`fdfind` と `bat`→`batcat` のエイリアス（それぞれ `fdfind` / `batcat` が存在するとき）、`rm="trash-put"` と `rmv=/usr/bin/rm`、git 系（`ga`, `gc`, `gssb`, `gbn`, `glgo`）、`vim=nvim`、`grep`/`diff` の色付き、`df -h`、`dot="cd ${HOME}/.dotfiles && nvim"`。
 - 依存コマンド: zsh, git, zoxide, fzf, eza, bat/batcat, fd/fdfind, ripgrep。任意: tldr, rbenv。
 
 ## 注釈（現在の仕様ではない情報）
