@@ -4,6 +4,8 @@
 
 保存先: `.opencode/notes/INDEX.md`
 
+「パス」列は `.opencode/notes/` からの相対パスで書く。
+
 ```markdown
 # context-notes INDEX
 
