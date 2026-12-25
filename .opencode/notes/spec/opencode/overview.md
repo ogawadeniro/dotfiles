@@ -2,7 +2,7 @@
 topic: overview
 kind: spec
 updated: 2026-12-25
-commit: d6373ed
+commit: abb179b
 ---
 
 # opencode
@@ -25,5 +25,7 @@ commit: d6373ed
 - `herdr/plugins.list` には `ogawadeniro/agent-discord-notify|main` がある。Discord Webhook URL は秘密情報で、`herdr plugin config-dir dotfiles.agent-discord-notify` 配下の `.env` に手動設定する（`.gitignore` 対象）。
 - `opencode/plugins/herdr-subagent-progress/server.js` は herdr の Agent サイドバーへサブエージェント状態を metadata トークン `subagents` として報告するプラグイン。子セッションの状態イベントを親（root）単位に集計する。
 - npm 依存は `@opencode-ai/plugin`（`opencode/package.json` は `.gitignore` 対象）。`package.json` の指定バージョンは `1.17.7`。
-- `opencode/skills/` の各スキルは frontmatter の `name`/`description` で定義される。`opencode/agents/` は `mode: subagent` で、モデルは `implementer`/`note-writer` が `opencode-go/deepseek-v4.1-flash#high`、`reviewer` が `#low`。`implementer` は git の `status`/`diff`/`log`/`show`/`add`/`commit`/`branch --show-current` のみ許可（`commit --amend` は deny、question/subagent も deny）。`reviewer` は edit と shell を全面 deny し、git の読み取り4種のみ許可。`note-writer` は edit を `.opencode/notes/**` のみ許可し、git は `status`/`diff`/`log`/`show`/`add .opencode/notes*`/`commit -m`/`rev-parse`/`branch --show-current` のみ許可（`--amend` / `--no-verify` / `-a` は deny）。
+- `opencode/skills/` の各スキルは frontmatter の `name`/`description` で定義される。`opencode/agents/` は `mode: subagent` で、モデルは `implementer`/`note-writer` が `opencode-go/deepseek-v4.1-flash#high`、`reviewer` が `#low`。`implementer` は git の `status`/`diff`/`log`/`show`/`add`/`commit`/`branch --show-current` のみ許可（`commit --amend` は deny、question/subagent も deny）。`reviewer` は edit と shell を全面 deny し、git の読み取り4種のみ許可。
+- `opencode/agents/note-writer.md`: edit は `.opencode/notes/**` に加え、重複整理用に `AGENTS.md` と `opencode/AGENTS.md` も許可。git は `status`/`diff`/`log`/`show`、`add` は `.opencode/notes/INDEX.md*` / `.opencode/notes/spec*` / `AGENTS.md*` / `opencode/AGENTS.md*` のみ、`commit -m` / `rev-parse` / `branch --show-current` が許可（`commit --amend` / `--no-verify` / `-a` は deny、question/subagent も deny）。`handoff` は gitignore 対象なので `git add` の許可対象に含めない。`AGENTS.md` の変更はノートと同じ仕様・詳細の重複整理のみに限定し、エージェント運用ルールは変更しない。
+- `opencode/skills/context-notes/SKILL.md` の「AGENTS.md との棲み分け」: プロジェクトの仕様・詳細はコンテキストノートに書き、`AGENTS.md` には詳細を書かずコンテキストノートの参照だけを書く（同じ内容を重複させない）。ノートに `AGENTS.md` のエージェント運用ルール（言語・開発方針など）を書かない（逆方向の重複も禁止）。ノートの作成・更新時に `AGENTS.md`（リポジトリ直下と `opencode/AGENTS.md` などの関連ファイル）を確認し、ノートと同じ仕様・詳細が書かれていたら `AGENTS.md` 側を参照だけに置き換える。この整理も `note-writer` が行う（対象は `.opencode/notes/` と `AGENTS.md` 系ファイルのみ）。
 - herdr 本体の設定は `herdr/config.toml`（`herdr/` は `~/.config/herdr` に symlink）。prefix `ctrl+j`、lazygit バインド、サイドバーのサブエージェント表示、テーマ `catppuccin`。
