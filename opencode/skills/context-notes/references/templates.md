@@ -1,8 +1,30 @@
 # context-notes テンプレート
 
+## INDEX
+
+保存先: `.opencode/notes/INDEX.md`
+
+```markdown
+# context-notes INDEX
+
+## 進行中の作業（handoff）
+
+| 機能 | トピック | パス | 一言 |
+|---|---|---|---|
+| <feature> | <topic> | `handoff/<feature>/<topic>.md` | 現在の作業状態の要約 |
+
+## 仕様（spec）
+
+| 機能 | トピック | パス | 一言 |
+|---|---|---|---|
+| <feature> | <topic> | `spec/<feature>/<topic>.md` | 現在の仕様の要約 |
+```
+
+項目がないセクションは見出しを残して「なし」と書く。
+
 ## spec
 
-保存先: `.opencode/notes/spec/<topic>.md`
+保存先: `.opencode/notes/spec/<feature>/<topic>.md`
 
 ```markdown
 ---
@@ -27,7 +49,7 @@ commit: <HEAD short SHA（コードを確認した時点。ノートのコミッ
 
 ## handoff
 
-保存先: `.opencode/notes/handoff/<topic>.md`
+保存先: `.opencode/notes/handoff/<feature>/<topic>.md`
 
 ```markdown
 ---

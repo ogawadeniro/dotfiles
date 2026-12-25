@@ -25,10 +25,19 @@ description: 現在のコード仕様や作業状態をリポジトリ内のノ�
 
 リポジトリ内に置き、すべてコミット対象とする（gitignore には入れない）。
 
-- `.opencode/notes/spec/<topic>.md`
-- `.opencode/notes/handoff/<topic>.md`
+- `.opencode/notes/INDEX.md` — ノートの入口（索引）
+- `.opencode/notes/spec/<feature>/<topic>.md`
+- `.opencode/notes/handoff/<feature>/<topic>.md`
 
-`<topic>` は対象を表す短い kebab-case（例: `zsh-completion`）。
+`<feature>` は機能の塊を表す短い kebab-case（例: `auth`, `zsh-completion`）。ブランチの目的やコンポーネントから決め、既存 feature に合うものがあればそこへ、なければ新規作成する。
+`<topic>` は feature 内の細目を表す短い kebab-case。
+
+## INDEX.md のルール
+
+- `.opencode/notes/INDEX.md` はノートの入口。Markdown の見出し＋テーブルで「## 進行中の作業（handoff）」「## 仕様（spec）」の2セクションを持つ。列は 機能 / トピック / パス / 一言。
+- 各1行の「一言」は現在の仕様（または現在の作業状態）の要約にする。古い情報を書かない。
+- ノートの作成・更新・削除時に、同じコミットで INDEX も更新する。要約も最新化し、削除したノートの行は消す。
+- `handoff` は存在する間だけ「進行中の作業」に載せ、完了・削除時に INDEX からも消す。
 
 ## 発動条件
 
@@ -57,27 +66,34 @@ description: 現在のコード仕様や作業状態をリポジトリ内のノ�
 
 現在のコード・設定を読んで、書く内容を確認する。記憶や会話だけを根拠にしない。
 
-### Step 3: 既存ノートと照合
+### Step 3: feature 判定と既存ノートの照合
 
-既存ノートがあれば読み、現在のコードと照合する。古い記述は書き換えるか削除する（追記で残さない）。
+`<feature>` を決め、既存ノートがあれば現在のコードと照合する。古い記述は書き換えるか削除する（追記で残さない）。
 
 ### Step 4: 書く
 
 `references/templates.md` の雛形に沿って書き、`spec` の `updated`（YYYY-MM-DD）と `commit`（コードを確認した時点の HEAD 短縮 SHA。ノートのコミット前でよい）を埋める。
 
-### Step 5: コミットする
+### Step 5: INDEX を更新する
 
-`git-commit` スキルに従ってコミットする。`.opencode/notes/` はコミット対象。
+追加・更新・削除を反映し、要約を最新化する。
+
+### Step 6: コミットする
+
+`git-commit` スキルに従ってコミットする。ノートと INDEX の変更を同じコミットに含める。
 
 ## handoff の完了時
 
 1. `spec` に現在の仕様を反映する
 2. 経緯が要るなら `spec` の注釈へ移す
 3. `handoff` ファイルを削除する
+4. INDEX の進行中の作業から該当行を削除する
 
 ## 読み戻し
 
-作業を再開するときは、`.opencode/notes/handoff/` で `status: active` のものを確認し、関連する `spec` を読む。
+- 作業を再開するときは、まず `.opencode/notes/INDEX.md` だけを読む
+- 関連する行のノートだけを開く。フォルダを走査したり全ノートを読んだりしない
+- INDEX が存在しない場合はノートなしとして扱う
 
 ## 注意
 
@@ -85,4 +101,4 @@ description: 現在のコード仕様や作業状態をリポジトリ内のノ�
 
 ## 参照
 
-- `references/templates.md` — spec / handoff の雛形
+- `references/templates.md` — INDEX / spec / handoff の雛形
