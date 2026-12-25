@@ -36,23 +36,23 @@ description: 現在のコード仕様や作業状態をリポジトリ内のノ�
 
 ## 保存先
 
-リポジトリ内に置き、すべてコミット対象とする（gitignore には入れない）。
+`spec/` と `INDEX.md` はリポジトリ内に置きコミット対象とする。`handoff/` は gitignore 対象（ローカル管理、コミットしない）とし、プロジェクトの `.gitignore` に `.opencode/notes/handoff/` を追加する。
 
-- `.opencode/notes/INDEX.md` — ノートの入口（索引）
-- `.opencode/notes/spec/<feature>/<topic>.md`
-- `.opencode/notes/handoff/<feature>/<topic>.md`
+- `.opencode/notes/INDEX.md` — ノートの入口（索引。コミット対象）
+- `.opencode/notes/spec/<feature>/<topic>.md` — 現在の仕様（コミット対象）
+- `.opencode/notes/handoff/<feature>/<topic>.md` — 進行中の作業状態（gitignore 対象・ローカル管理、コミットしない）
 
 `<feature>` は機能の塊を表す短い kebab-case（例: `auth`, `zsh-completion`）。ブランチの目的やコンポーネントから決め、既存 feature に合うものがあればそこへ、なければ新規作成する。
 `<topic>` は feature 内の細目を表す短い kebab-case。
 
 ## INDEX.md のルール
 
-- `.opencode/notes/INDEX.md` はノートの入口。Markdown の見出し＋テーブルで「## 進行中の作業（handoff）」「## 仕様（spec）」の2セクションを持つ。列は 機能 / トピック / パス / 一言。
+- `.opencode/notes/INDEX.md` は spec 専用の索引。Markdown の見出し＋テーブルで「## 仕様（spec）」の1セクションのみを持つ。列は 機能 / トピック / パス / 一言。handoff は載せない。
 - 「パス」列は `.opencode/notes/` からの相対パスで書く。
 - 項目がないセクションは見出しを残して「なし」と書く。
-- 各1行の「一言」は現在の仕様（または現在の作業状態）の要約にする。古い情報を書かない。
-- ノートの作成・更新・削除時に、同じコミットで INDEX も更新する。要約も最新化し、削除したノートの行は消す。
-- `handoff` は存在する間だけ「進行中の作業」に載せ、完了・削除時に INDEX からも消す。
+- 各1行の「一言」は現在の仕様の要約にする。古い情報を書かない。
+- spec の作成・更新・削除時に、同じコミットで INDEX も更新する。要約も最新化し、削除したノートの行は消す。handoff は INDEX を更新しない。
+- `handoff` は INDEX に載せない（`.opencode/notes/handoff/` にファイルが存在すること自体が進行中の印）。
 
 ## 発動条件
 
@@ -95,24 +95,24 @@ description: 現在のコード仕様や作業状態をリポジトリ内のノ�
 
 ### Step 5: INDEX を更新する
 
-追加・更新・削除を反映し、要約を最新化する。
+spec の作成・更新・削除時のみ INDEX を更新し、追加・更新・削除を反映して要約を最新化する。handoff では INDEX を更新しない。
 
 ### Step 6: コミットする
 
-`git-commit` スキルに従ってコミットする。ノートと INDEX の変更を同じコミットに含める。
+`git-commit` スキルに従ってコミットする。`spec` と `INDEX.md` を同じコミットに含める。`handoff` は gitignore 対象なのでコミットしない。
 
 ## handoff の完了時
 
 1. `spec` に現在の仕様を反映する
 2. 経緯が要るなら `spec` の注釈へ移す
 3. `handoff` ファイルを削除する
-4. INDEX の進行中の作業から該当行を削除する
 
 ## 読み戻し
 
-- 作業を再開するときは、まず `.opencode/notes/INDEX.md` だけを読む
-- 関連する行のノートだけを開く。フォルダを走査したり全ノートを読んだりしない
-- INDEX が存在しない場合はノートなしとして扱う
+- 作業を再開するときは、まず `.opencode/notes/INDEX.md` だけを読む（spec の索引）
+- 関連する行のノートだけを開く。フォルダを走査したり全 spec を読んだりしない
+- 進行中の作業は `.opencode/notes/handoff/` のファイル一覧で確認し、あれば読む（gitignore 対象なので手元に存在するもの＝進行中）
+- INDEX が存在しない場合は spec なしとして扱う（handoff はディレクトリで確認する）
 
 ## 注意
 

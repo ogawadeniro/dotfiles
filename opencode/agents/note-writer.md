@@ -1,5 +1,5 @@
 ---
-description: 現在のコード仕様や作業状態を `.opencode/notes/` に書き、INDEX を更新してコミットするサブエージェント。
+description: 現在のコード仕様や作業状態を `.opencode/notes/` に書き、spec と INDEX を更新してコミットするサブエージェント。
 mode: subagent
 model: opencode-go/deepseek-v4.1-flash#high
 permissions:
@@ -79,8 +79,8 @@ permissions:
 2. 委譲プロンプトから feature / topic / モード（spec / handoff）と、経緯・今後の予定を確認する
 3. 現在のコード・設定を読んで裏取りする（記憶や推測で書かない）
 4. 既存ノートがあれば読み、現在のコードと照合する。古い記述は書き換えるか削除する
-5. `.opencode/notes/` にノートを書き、`.opencode/notes/INDEX.md` を更新する
-6. コミット前に必ず `skill` ツールで `git-commit` スキルを読み込み、ノートと INDEX を同じコミットに含めてコミットする（1コミット1意図、subject は日本語）
+5. `.opencode/notes/` にノートを書く。spec を書くときは `.opencode/notes/INDEX.md` を更新し、handoff は書くだけで INDEX は更新しない
+6. コミット前に必ず `skill` ツールで `git-commit` スキルを読み込み、`spec` と `INDEX.md` を同じコミットに含めてコミットする（`handoff` は gitignore 対象なのでコミットしない。1コミット1意図、subject は日本語）
 7. 最後に下記の完了レポートを返す
 
 ## 制約
@@ -91,6 +91,7 @@ permissions:
 - ユーザーに質問しない（question は許可されていない）。判断が必要な点は止めてレポートの「未解決・要確認」に書く
 - サブエージェントは起動しない
 - 現在の仕様と経緯・今後の予定を混ぜず、古い情報を残さない
+- handoff は gitignore 対象なのでコミットしない（`git add` しない）
 - 機密情報（APIキー、トークン、秘密鍵、.env）を書かない・コミットしない
 
 ## 完了レポート

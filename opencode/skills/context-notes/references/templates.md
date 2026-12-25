@@ -5,15 +5,11 @@
 保存先: `.opencode/notes/INDEX.md`
 
 「パス」列は `.opencode/notes/` からの相対パスで書く。
+INDEX は spec 専用の索引。handoff は載せない（`.opencode/notes/handoff/` に存在すること自体が進行中の印）。
+`spec/` と `INDEX.md` はコミット対象、`handoff/` は gitignore 対象（コミットしない）。
 
 ```markdown
 # context-notes INDEX
-
-## 進行中の作業（handoff）
-
-| 機能 | トピック | パス | 一言 |
-|---|---|---|---|
-| <feature> | <topic> | `handoff/<feature>/<topic>.md` | 現在の作業状態の要約 |
 
 ## 仕様（spec）
 
@@ -51,7 +47,7 @@ commit: <HEAD short SHA（コードを確認した時点。ノートのコミッ
 
 ## handoff
 
-保存先: `.opencode/notes/handoff/<feature>/<topic>.md`
+保存先: `.opencode/notes/handoff/<feature>/<topic>.md`（gitignore 対象、コミットしない・ローカル管理）
 
 ```markdown
 ---

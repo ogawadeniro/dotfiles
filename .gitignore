@@ -29,3 +29,6 @@ opencode/tui.jsonc
 
 # 個人用TODO（ローカル管理）
 TODO.md
+
+# context-notes の handoff（ローカル管理）
+.opencode/notes/handoff/
