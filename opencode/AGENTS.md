@@ -10,6 +10,7 @@
 - ファイルを編集する前に `work-intake` スキルに従う（ブランチは `git-branch`、コミットは `git-commit`）
 - 実装は `delegate-implementation` スキルに従い `implementer` サブエージェントへ委譲する
 - git操作のルールは `git` スキルを参照すること
+- 作業を再開するときは `.opencode/notes/` の handoff（`status: active`）と関連する spec を確認すること（`context-notes` スキル）
 
 ## コード生成
 
