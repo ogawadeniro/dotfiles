@@ -40,10 +40,13 @@ permissions:
     effect: allow
   # allow の後に置く（最後マッチ優先）
   - action: shell
-    resource: "git commit --amend*"
+    resource: "git commit *--amend*"
     effect: deny
   - action: shell
-    resource: "git commit --no-verify*"
+    resource: "git commit *--no-verify*"
+    effect: deny
+  - action: shell
+    resource: "git commit * -a*"
     effect: deny
   # ユーザーへの確認は親の役割。子は不明点をレポートで返す
   - action: question
