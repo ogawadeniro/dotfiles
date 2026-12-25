@@ -9,7 +9,7 @@
 topic: <topic>
 kind: spec
 updated: YYYY-MM-DD
-commit: <HEAD short SHA>
+commit: <HEAD short SHA（コードを確認した時点。ノートのコミット前でよい）>
 ---
 
 # <topic>

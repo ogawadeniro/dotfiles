@@ -19,6 +19,8 @@ description: 現在のコード仕様や作業状態をリポジトリ内のノ�
 
 調査結果や設計判断も独立ファイルにせず `spec` に書く。経緯は注釈へ逃がす。
 
+存在する `handoff` は常に `status: active`（完了時はファイルごと削除）。
+
 ## 保存先
 
 リポジトリ内に置き、すべてコミット対象とする（gitignore には入れない）。
@@ -61,11 +63,11 @@ description: 現在のコード仕様や作業状態をリポジトリ内のノ�
 
 ### Step 4: 書く
 
-`references/templates.md` の雛形に沿って書く。
+`references/templates.md` の雛形に沿って書き、`spec` の `updated`（YYYY-MM-DD）と `commit`（コードを確認した時点の HEAD 短縮 SHA。ノートのコミット前でよい）を埋める。
 
-### Step 5: frontmatter を更新する
+### Step 5: コミットする
 
-`spec` の `updated`（YYYY-MM-DD）と `commit`（確認した時点の HEAD 短縮 SHA）を更新する。
+`git-commit` スキルに従ってコミットする。`.opencode/notes/` はコミット対象。
 
 ## handoff の完了時
 
@@ -80,3 +82,7 @@ description: 現在のコード仕様や作業状態をリポジトリ内のノ�
 ## 注意
 
 - トークン・パスワード等の秘匿情報は書かない
+
+## 参照
+
+- `references/templates.md` — spec / handoff の雛形
